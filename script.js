@@ -234,12 +234,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const operative = {
                 id: node.getAttribute('id'),
-                               name: profileNode.getAttribute('name'),
-                               stats: {},
-                               weapons: [],
-                               abilities: [],
-                               uniqueActions: [],
-                               keywords: ''
+                name: profileNode.getAttribute('name'),
+                stats: {},
+                weapons: [],
+                abilities: [],
+                uniqueActions: [],
+                keywords: ''
             };
 
             profileNode.querySelectorAll('characteristic').forEach(char => {
@@ -256,7 +256,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 if(charNode) {
                     operative.abilities.push({
                         name: p.getAttribute('name'),
-                                             description: charNode.textContent.replace(/\*\*/g, '<strong>')
+                        description: charNode.textContent.replace(/\*\*/g, '<strong>')
                     });
                 }
             });
@@ -274,24 +274,47 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             });
 
-        const linkNodes = node.querySelectorAll('entryLink[targetId], selectionEntry[type="upgrade"]');
-        linkNodes.forEach(link => {
-            const targetId = link.getAttribute('targetId');
-            const weaponNode = targetId ? xmlDoc.querySelector(`selectionEntry[id="${targetId}"]`) : link;
-            if (weaponNode) {
-                weaponNode.querySelectorAll('profile[typeName="Weapons"]').forEach(p => {
-                    const weapon = { name: p.getAttribute('name').replace(/⌖|⚔/g, '').trim(), stats: {}, type: p.getAttribute('name').includes('⌖') ? 'ranged' : 'melee' };
-                    p.querySelectorAll('characteristic').forEach(char => {
-                        weapon.stats[char.getAttribute('name')] = char.textContent;
-                    });
-                    operative.weapons.push(weapon);
-                });
-            }
-        });
+            // --- FIXED WEAPON PARSING LOGIC ---
+            const foundWeaponEntries = new Set();
 
-        operatives.push(operative);
+            const addWeaponsFromEntry = (entryNode) => {
+                if (!entryNode || (entryNode.id && foundWeaponEntries.has(entryNode.id))) return;
+
+                const weaponProfiles = entryNode.querySelectorAll('profile[typeName="Weapons"]');
+                if (weaponProfiles.length > 0) {
+                    if (entryNode.id) foundWeaponEntries.add(entryNode.id);
+
+                    weaponProfiles.forEach(profile => {
+                        const weapon = {
+                            name: profile.getAttribute('name').replace(/⌖|⚔/g, '').trim(),
+                            stats: {},
+                            type: profile.getAttribute('name').includes('⌖') ? 'ranged' : 'melee'
+                        };
+                        profile.querySelectorAll('characteristic').forEach(char => {
+                            weapon.stats[char.getAttribute('name')] = char.textContent;
+                        });
+                        operative.weapons.push(weapon);
+                    });
+                }
+            };
+
+            // Find all links and nested entries that could be weapons
+            node.querySelectorAll('entryLink, selectionEntry[type="upgrade"]').forEach(linkOrEntry => {
+                if (linkOrEntry.matches('entryLink')) {
+                    const targetId = linkOrEntry.getAttribute('targetId');
+                    if (targetId) {
+                        const targetNode = xmlDoc.querySelector(`selectionEntry[id="${targetId}"]`);
+                        addWeaponsFromEntry(targetNode);
+                    }
+                } else {
+                    addWeaponsFromEntry(linkOrEntry);
+                }
+            });
+            // --- END FIXED WEAPON PARSING LOGIC ---
+
+            operatives.push(operative);
         });
-return operatives;
+        return operatives;
     }
 
     function renderOperatives(operatives) {
@@ -300,7 +323,68 @@ return operatives;
             return;
         }
 
-        let html = operatives.map(op => `
+        let html = operatives.map(op => {
+            const weaponGroups = op.weapons.reduce((acc, weapon) => {
+                const baseName = weapon.name.split('(')[0].trim();
+                if (!acc[baseName]) {
+                    acc[baseName] = [];
+                }
+                acc[baseName].push(weapon);
+                return acc;
+            }, {});
+
+            const weaponsHtml = Object.entries(weaponGroups).map(([baseName, weapons]) => {
+                if (weapons.length === 1) {
+                    const w = weapons[0];
+                    const profileNameMatch = w.name.match(/\(([^)]+)\)/);
+                    const displayName = profileNameMatch ? `- ${profileNameMatch[1]}` : w.name;
+                    const isSubProfile = !!profileNameMatch;
+
+                    if (isSubProfile) {
+                         return `<tr class="weapon-group-header">
+                                    <td><i class="bi bi-${w.type === 'ranged' ? 'crosshair' : 'hammer'} weapon-icon"></i></td>
+                                    <td colspan="5">${baseName}</td>
+                                </tr>
+                                <tr class="weapon-profile-row multi-profile">
+                                    <td></td>
+                                    <td class="weapon-name">${displayName}</td>
+                                    <td class="text-center">${w.stats.ATK || w.stats.A || '-'}</td>
+                                    <td class="text-center">${w.stats.HIT || w.stats['WS/BS'] || '-'}</td>
+                                    <td class="text-center">${w.stats.DMG || w.stats.D || '-'}</td>
+                                    <td>${w.stats.WR || w.stats.SR || w.stats['!'] || '-'}</td>
+                                </tr>`;
+                    } else {
+                        return `<tr class="weapon-profile-row">
+                            <td><i class="bi bi-${w.type === 'ranged' ? 'crosshair' : 'hammer'} weapon-icon"></i></td>
+                            <td class="weapon-name">${w.name}</td>
+                            <td class="text-center">${w.stats.ATK || w.stats.A || '-'}</td>
+                            <td class="text-center">${w.stats.HIT || w.stats['WS/BS'] || '-'}</td>
+                            <td class="text-center">${w.stats.DMG || w.stats.D || '-'}</td>
+                            <td>${w.stats.WR || w.stats.SR || w.stats['!'] || '-'}</td>
+                        </tr>`;
+                    }
+                } else {
+                    let groupHtml = `<tr class="weapon-group-header">
+                        <td><i class="bi bi-${weapons[0].type === 'ranged' ? 'crosshair' : 'hammer'} weapon-icon"></i></td>
+                        <td colspan="5">${baseName} <span class="text-muted" style="font-size: 0.8em;">Select one of the profiles below to use:</span></td>
+                    </tr>`;
+                    
+                    weapons.forEach(w => {
+                        const profileName = w.name.match(/\(([^)]+)\)/) ? w.name.match(/\(([^)]+)\)/)[1] : w.name;
+                        groupHtml += `<tr class="weapon-profile-row multi-profile">
+                            <td></td>
+                            <td class="weapon-name">- ${profileName}</td>
+                            <td class="text-center">${w.stats.ATK || w.stats.A || '-'}</td>
+                            <td class="text-center">${w.stats.HIT || w.stats['WS/BS'] || '-'}</td>
+                            <td class="text-center">${w.stats.DMG || w.stats.D || '-'}</td>
+                            <td>${w.stats.WR || w.stats.SR || w.stats['!'] || '-'}</td>
+                        </tr>`;
+                    });
+                    return groupHtml;
+                }
+            }).join('');
+
+            return `
         <div id="operative-${op.id}" class="card-container col-12 col-lg-10 mt-4 mb-3 mx-auto">
         <div class="card-header position-relative">
         <!-- Placeholder for operative image. e.g., <img src="img/rosters/${op.id}.png"> -->
@@ -329,20 +413,7 @@ return operatives;
             <th>SR</th>
             </tr></thead>
             <tbody>
-            ${op.weapons.map(w => {
-                const weaponName = w.name.split('(')[0].trim();
-                const profileName = w.name.includes('(') ? w.name.match(/\(([^)]+)\)/)[1] : null;
-                const rowClass = profileName ? 'weapon-profile-row multi-profile' : 'weapon-profile-row';
-
-                return `<tr class="${rowClass}">
-                <td><!-- Placeholder: ${w.type}.svg --><i class="bi bi-${w.type === 'ranged' ? 'crosshair' : 'hammer'} weapon-icon"></i></td>
-                <td class="weapon-name">${profileName ? `- ${profileName}` : weaponName}</td>
-                <td class="text-center">${w.stats.ATK || w.stats.A || '-'}</td>
-                <td class="text-center">${w.stats.HIT || w.stats['WS/BS'] || '-'}</td>
-                <td class="text-center">${w.stats.DMG || w.stats.D || '-'}</td>
-                <td>${w.stats.WR || w.stats.SR || w.stats['!'] || '-'}</td>
-                </tr>`;
-            }).join('')}
+            ${weaponsHtml}
             </tbody>
             </table>
             </div>` : ''}
@@ -363,27 +434,26 @@ return operatives;
                         <div class="card-footer mt-2">
                         <span class="footer-text">${op.keywords}</span>
                         </div>
-                        </div>`
-                        ).join('');
-                        datacardsContainer.innerHTML = `<div class="row">${html}</div>`;
+                        </div>`;
+        }).join('');
+        datacardsContainer.innerHTML = `<div class="row">${html}</div>`;
     }
 
     function findPloys(xmlDoc) {
         const ploys = [];
-        // A robust selector to find ploys based on the example structure
-        const ployLinks = xmlDoc.querySelectorAll('entryLink[name*="Ploy"]');
-        ployLinks.forEach(link => {
-            const target = xmlDoc.querySelector(`selectionEntry[id="${link.getAttribute('targetId')}"]`);
-            if(target) {
-                const profile = target.querySelector('profile[typeName="Ploys"]');
-                if (profile) {
-                    ploys.push({
-                        name: profile.getAttribute('name'),
-                               cost: target.querySelector('cost[name="CP"]')?.getAttribute('value') + 'CP' || '1CP',
-                               type: link.getAttribute('name').toLowerCase().includes('strategic') ? 'Strategic' : 'Tactical',
-                               description: profile.querySelector('characteristic[name="Ploy"]').textContent
-                    });
-                }
+        // Ploys can be defined as rules. We need a way to distinguish them.
+        // A common pattern is that their description is in a profile of typeName="Ploys"
+        // This is a heuristic and might need adjustment for other factions.
+        const ruleNodes = xmlDoc.querySelectorAll('rule[name]');
+        ruleNodes.forEach(node => {
+            // Check if it looks like a ploy description
+            if (node.querySelector('description')?.textContent.toLowerCase().includes('ploy')) {
+                ploys.push({
+                    name: node.getAttribute('name'),
+                    cost: '1CP', // Assume 1CP as it's not in the data
+                    type: 'Strategic', // Assume Strategic as we can't tell from data
+                    description: node.querySelector('description').innerHTML
+                });
             }
         });
         return ploys;
@@ -442,22 +512,33 @@ return operatives;
 
     function parseFactionInfo(xmlDoc) {
         const info = [];
-        const tacticGroup = xmlDoc.querySelector('selectionEntryGroup[name="Chapter Tactics"]');
+        // Add faction-wide rules from the <rules> section
+        const factionRules = { name: "Faction Rules", abilities: [] };
+        xmlDoc.querySelectorAll('catalogue > rules > rule').forEach(rule => {
+             factionRules.abilities.push({
+                name: rule.getAttribute('name'),
+                description: rule.querySelector('description').innerHTML
+            });
+        });
+        if (factionRules.abilities.length > 0) info.push(factionRules);
+
+        // Add Chapter Tactics / similar selectable abilities
+        const tacticGroup = xmlDoc.querySelector('selectionEntryGroup[name*="Tactic"], selectionEntryGroup[name*="Doctrine"]');
         if (tacticGroup) {
-            const tactic = { name: "Chapter Tactics", abilities: [] };
-            tacticGroup.querySelectorAll('selectionEntry').forEach(node => {
+            const tacticInfo = { name: tacticGroup.getAttribute('name'), abilities: [] };
+             tacticGroup.querySelectorAll('selectionEntry, entryLink').forEach(node => {
                 const profileLink = node.querySelector('infoLink[type="profile"]');
                 if (profileLink) {
                     const profile = xmlDoc.querySelector(`profile[id="${profileLink.getAttribute('targetId')}"]`);
                     if (profile) {
-                        tactic.abilities.push({
+                        tacticInfo.abilities.push({
                             name: profile.getAttribute('name'),
-                                              description: profile.querySelector('characteristic').textContent
+                            description: profile.querySelector('characteristic').textContent
                         });
                     }
                 }
             });
-            info.push(tactic);
+            if (tacticInfo.abilities.length > 0) info.push(tacticInfo);
         }
         return info;
     }
