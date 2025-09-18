@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Kill Team BattleKit</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="navbar sticky-top bg-dark flex-md-nowrap p-0 shadow" data-bs-theme="dark">
+        <a class="navbar-brand col-md-3 col-lg-2 me-0 px-3 fs-6 text-white" href="#">Kill Team BattleKit</a>
+        <div class="d-flex align-items-center">
+            <button class="btn me-2" id="toggleDarkMode" aria-label="Toggle dark mode">
+                <i class="bi bi-moon-stars-fill text-white"></i>
+            </button>
+            <button class="navbar-toggler d-md-none collapsed me-2" type="button" data-bs-toggle="collapse" data-bs-target="#sidebarMenu" aria-controls="sidebarMenu" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+        </div>
+    </header>
+
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <nav id="sidebarMenu" class="col-md-3 col-lg-2 d-md-block bg-light sidebar collapse">
+                <div class="position-sticky pt-3">
+                    <ul class="nav nav-pills flex-column" id="main-nav" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="game-sequence-tab" data-bs-toggle="pill" data-bs-target="#game-sequence-pane" type="button" role="tab">
+                                <i class="bi bi-sort-numeric-down me-2"></i> Game Sequence
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="approved-ops-tab" data-bs-toggle="pill" data-bs-target="#approved-ops-pane" type="button" role="tab">
+                                <i class="bi bi-map me-2"></i> Approved Ops
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="tacops-tab" data-bs-toggle="pill" data-bs-target="#tacops-pane" type="button" role="tab">
+                                <i class="bi bi-bookmark-star me-2"></i> TacOps
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="factions-tab" data-bs-toggle="pill" data-bs-target="#factions-pane" type="button" role="tab">
+                                <i class="bi bi-person-vcard me-2"></i> Faction Rules
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="rules-tab" data-bs-toggle="pill" data-bs-target="#rules-pane" type="button" role="tab">
+                                <i class="bi bi-book me-2"></i> Game Rules
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <!-- Main Content -->
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+                <div class="tab-content pt-3" id="main-content">
+
+                    <div class="tab-pane fade" id="game-sequence-pane" role="tabpanel">...</div>
+                    <div class="tab-pane fade" id="approved-ops-pane" role="tabpanel">...</div>
+                    <div class="tab-pane fade" id="tacops-pane" role="tabpanel">...</div>
+
+                    <!-- Faction Rules Pane -->
+                    <div class="tab-pane fade show active" id="factions-pane" role="tabpanel">
+                        <h3>Faction Rules</h3>
+                        <div class="row align-items-center">
+                            <div class="col-md-6">
+                                <label for="faction-select" class="form-label">Select Kill Team:</label>
+                                <select class="form-select" id="faction-select">
+                                    <option selected>Choose a Kill Team...</option>
+                                </select>
+                            </div>
+                        </div>
+                        <hr>
+                        <!-- Sub-navigation for the selected faction -->
+                        <ul class="nav nav-tabs mt-4" id="faction-details-nav" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link active" id="faction-info-tab" data-bs-toggle="tab" data-bs-target="#faction-info-pane" type="button" role="tab">Faction Info</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="operatives-tab-btn" data-bs-toggle="tab" data-bs-target="#operatives-pane" type="button" role="tab">Operatives</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="ploys-tab-btn" data-bs-toggle="tab" data-bs-target="#ploys-pane" type="button" role="tab">Ploys</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="equipment-tab-btn" data-bs-toggle="tab" data-bs-target="#equipment-pane" type="button" role="tab">Equipment</button>
+                            </li>
+                        </ul>
+                        <div class="tab-content faction-pane-content" id="faction-details-content">
+                            <!-- Corrected Panes with IDs for JS to target -->
+                            <div class="tab-pane fade show active p-3" id="faction-info-pane" role="tabpanel"></div>
+                            <div class="tab-pane fade p-3" id="operatives-pane" role="tabpanel">
+                                <div id="datacards-container">
+                                    <div class="alert alert-info">Select a faction to view its operative datasheets.</div>
+                                </div>
+                            </div>
+                            <div class="tab-pane fade p-3" id="ploys-pane" role="tabpanel"></div>
+                            <div class="tab-pane fade p-3" id="equipment-pane" role="tabpanel"></div>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane fade" id="rules-pane" role="tabpanel">...</div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>

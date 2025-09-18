@@ -1,0 +1,193 @@
+/* Add these new styles to the end of your style.css file */
+
+/* --- Faction Page Specific Styles --- */
+.faction-pane-content {
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-top: none;
+}
+
+body.dark-mode .faction-pane-content {
+    background-color: #343a40;
+    border-color: #495057;
+}
+
+/* --- Datacard Styles --- */
+.card-container {
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    background-color: #fff;
+}
+
+body.dark-mode .card-container {
+    border-color: #555;
+    background-color: #2c3034;
+}
+
+.card-header {
+    background-color: #e9ecef;
+    padding: 0;
+}
+
+body.dark-mode .card-header {
+    background-color: #495057;
+}
+
+.header-image {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.card-title {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+    color: white;
+    padding: 1rem;
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-shadow: 1px 1px 3px black;
+}
+
+.card-stats {
+    padding: 0.5rem;
+    background-color: #f8f9fa;
+}
+
+body.dark-mode .card-stats {
+    background-color: #212529;
+}
+
+.stat-item {
+    text-align: center;
+    padding: 0.5rem;
+}
+
+.stat-label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: #6c757d;
+}
+
+body.dark-mode .stat-label {
+    color: #adb5bd;
+}
+
+.stat-icon-value {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.stat-icon {
+    width: 24px;
+    height: 24px;
+    margin-right: 8px;
+    filter: invert(30%);
+}
+body.dark-mode .stat-icon {
+    filter: invert(80%);
+}
+
+
+/* --- Weapon Table Styles --- */
+.weapons-table {
+    padding: 0 1rem;
+}
+
+.weapons-table table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.weapons-table th, .weapons-table td {
+    padding: 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid #dee2e6;
+}
+body.dark-mode .weapons-table th, body.dark-mode .weapons-table td {
+    border-bottom-color: #495057;
+}
+
+.weapons-table th {
+    font-weight: bold;
+    background-color: #f8f9fa;
+}
+body.dark-mode .weapons-table th {
+    background-color: #343a40;
+}
+
+.weapon-icon {
+    width: 24px;
+    height: 24px;
+    vertical-align: middle;
+    /* Invert colors to make them visible in both modes */
+    filter: invert(50%);
+}
+body.dark-mode .weapon-icon {
+    filter: invert(100%);
+}
+
+.weapon-profile-row.multi-profile td:first-child {
+    padding-left: 2rem;
+}
+
+/* --- Abilities & Actions Styles --- */
+.abilities-section, .unique-actions-section {
+    padding: 1rem;
+}
+.ability-card, .ploy-card {
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 5px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+body.dark-mode .ability-card, body.dark-mode .ploy-card {
+    background-color: #212529;
+    border-color: #495057;
+}
+.ability-card h5, .ploy-card h5 {
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+}
+.ploy-header {
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+}
+.ploy-type-strategic {
+    color: #0d6efd;
+}
+.ploy-type-tactical {
+    color: #fd7e14;
+}
+
+.card-footer {
+    padding: 0.75rem 1rem;
+    background-color: #e9ecef;
+    font-size: 0.75rem;
+    font-style: italic;
+    color: #6c757d;
+}
+body.dark-mode .card-footer {
+    background-color: #495057;
+    color: #adb5bd;
+}
+
+.faction {
+    font-weight: bold;
+    color: #d63384; /* Example color */
+}
+body.dark-mode .faction {
+    color: #ff85c6;
+}
