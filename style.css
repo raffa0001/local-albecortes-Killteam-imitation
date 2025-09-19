@@ -1,5 +1,9 @@
 /* Add these new styles to the end of your style.css file */
 
+#year-select {
+    margin-bottom: 1rem;
+}
+
 /* --- Faction Page Specific Styles --- */
 .faction-pane-content {
     background-color: #f8f9fa;

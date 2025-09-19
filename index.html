@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <!-- Custom CSS -->
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="timeline.css">
 </head>
 <body>
 
@@ -65,7 +66,70 @@
             <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
                 <div class="tab-content pt-3" id="main-content">
 
-                    <div class="tab-pane fade" id="game-sequence-pane" role="tabpanel">...</div>
+                    <div class="tab-pane fade" id="game-sequence-pane" role="tabpanel">
+                        <ul class="timeline">
+                            <li class="timeline-item">
+                                <div class="timeline-icon"><i class="bi bi-map-fill"></i></div>
+                                <div class="timeline-content">
+                                    <h5>1. Set up the Battle</h5>
+                                    <ul>
+                                        <li>Each player selects a kill team for the battle.</li>
+                                        <li>Determine the killzone and set up terrain features. Ensure terrain types are specified.</li>
+                                        <li>Determine one shared crit op and set up objective markers. Other than in Killzone: Bheta-Decima, all objective markers must be set up on the killzone floor.</li>
+                                        <li><b>Roll-off:</b> the winner decides who has initiative.</li>
+                                        <li>The player with initiative selects one drop zone. Their opponent has the other drop zone and gains the <i>Re-roll initiative</i> card (explained in step 4).</li>
+                                    </ul>
+                                </div>
+                            </li>
+                            <li class="timeline-item">
+                                <div class="timeline-icon"><i class="bi bi-diagram-3-fill"></i></div>
+                                <div class="timeline-content">
+                                    <h5>2. Select Operatives</h5>
+                                    <ul>
+                                        <li>Each player secretly selects their operatives for the battle, adhering to the selection requirements in their kill team’s rules. They then reveal their selections simultaneously.</li>
+                                        <li>Each player secretly selects up to four equipment options. Each option cannot be selected more than once per player. They then reveal their selections simultaneously.</li>
+                                        <li>Each player starts with 2CP.</li>
+                                        <li>Each player secretly selects a tac op from one of their kill team’s archetypes (Infiltration, Recon, Security or Seek & Destroy, as specified in their kill team’s rules).</li>
+                                    </ul>
+                                </div>
+                            </li>
+                            <li class="timeline-item">
+                                <div class="timeline-icon"><i class="bi bi-signpost-2-fill"></i></div>
+                                <div class="timeline-content">
+                                    <h5>3. Set Up Operatives</h5>
+                                    <ul>
+                                        <li>Each player alternates setting up an item of equipment that’s set up before the battle (ladders, etc.), starting with the player with initiative. Note: it’s item by item, not option by option.</li>
+                                        <li>Each player alternates setting up one third of their kill team (rounding up), starting with the player with initiative. When a player sets up an operative, it must be wholly within their drop zone and must be given a Conceal order.</li>
+                                    </ul>
+                                </div>
+                            </li>
+                            <li class="timeline-item">
+                                <div class="timeline-icon"><i class="bi bi-rocket-takeoff-fill"></i></div>
+                                <div class="timeline-content">
+                                    <h5>4. Play the battle</h5>
+                                    <ul>
+                                        <li>To determine initiative during each turning point (including the first), the players roll off (ties are not re-rolled). Starting with the player that lost the roll-off, each player alternates either using an initiative card to alter the result of their roll or passing, until they both pass in succession.</li>
+                                        <li>If player(s) would use their kill team rules to affect the roll-off, they must do so before playing initiative cards, starting with the player that’s losing the roll-off.</li>
+                                        <li>The Re-roll initiative card allows the player to re-roll their initiative roll. The remaining initiative cards all change the player’s roll result up or down (this can take it above 6 or below 1).</li>
+                                        <li>The winner of the roll-off decides who has initiative. Except during the fourth turning point, the loser of the roll-off gains an initiative card with a value equal to the turning point. If the roll-off is a tie, the player that didn’t have initiative at that time is the winner.</li>
+                                        <li>As a <b>Strategic Gambit</b> during the first turning point, each player secretly selects one of their three operations (critical, elimination or tactical) as their primary operation. Then, each player places a card with their choice face down, or uses a die or other method to indicate it.</li>
+                                        <li>Each player can score a maximum of 6VP for each operation.</li>
+                                    </ul>
+                                </div>
+                            </li>
+                            <li class="timeline-item">
+                                <div class="timeline-icon"><i class="bi bi-sign-stop-fill"></i></div>
+                                <div class="timeline-content">
+                                    <h5>5. End the Battle</h5>
+                                    <ul>
+                                        <li>The battle ends after four turning points have been completed. If a player has no operatives in the killzone but the battle has not ended, the other player completes the remaining turning points until the battle ends.</li>
+                                        <li>At the end of the battle, all players simultaneously reveal their primary operations. They score additional VP equal to half what they scored for that operation (rounding up).</li>
+                                        <li>The player with the most VP is the winner. If players are tied, the battle is a draw.</li>
+                                    </ul>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
                     <div class="tab-pane fade" id="approved-ops-pane" role="tabpanel">...</div>
                     <div class="tab-pane fade" id="tacops-pane" role="tabpanel">...</div>
 
@@ -73,6 +137,12 @@
                     <div class="tab-pane fade show active" id="factions-pane" role="tabpanel">
                         <h3>Faction Rules</h3>
                         <div class="row align-items-center">
+                            <div class="col-md-6">
+                                <label for="year-select" class="form-label">Filter by Edition:</label>
+                                <select class="form-select" id="year-select">
+                                    <option selected>All Years</option>
+                                </select>
+                            </div>
                             <div class="col-md-6">
                                 <label for="faction-select" class="form-label">Select Kill Team:</label>
                                 <select class="form-select" id="faction-select">
@@ -109,7 +179,47 @@
                         </div>
                     </div>
 
-                    <div class="tab-pane fade" id="rules-pane" role="tabpanel">...</div>
+                    <div class="tab-pane fade" id="rules-pane" role="tabpanel">
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="input-group mb-3">
+                                    <input type="text" id="rules-search-input" class="form-control" placeholder="Search rules...">
+                                    <button class="btn btn-outline-secondary" type="button" id="rules-search-button">Search</button>
+                                </div>
+                                <div id="search-results" class="list-group position-absolute" style="z-index: 1000;"></div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-3">
+                                <ul class="nav nav-pills flex-column" id="rules-nav" role="tablist">
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link active" id="principles-tab-button" data-bs-toggle="pill" data-bs-target="#principles-content" type="button" role="tab">Core Principles</button>
+                                    </li>
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link" id="actions-tab-button" data-bs-toggle="pill" data-bs-target="#actions-content" type="button" role="tab">Actions</button>
+                                    </li>
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link" id="weapons-tab-button" data-bs-toggle="pill" data-bs-target="#weapons-content" type="button" role="tab">Weapon Rules</button>
+                                    </li>
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link" id="terrain-tab-button" data-bs-toggle="pill" data-bs-target="#terrain-content" type="button" role="tab">Terrain</button>
+                                    </li>
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link" id="equipment-tab-button" data-bs-toggle="pill" data-bs-target="#equipment-content" type="button" role="tab">Equipment</button>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="col-md-9">
+                                <div class="tab-content" id="rules-content-container">
+                                    <div class="tab-pane fade show active" id="principles-content" role="tabpanel"></div>
+                                    <div class="tab-pane fade" id="actions-content" role="tabpanel"></div>
+                                    <div class="tab-pane fade" id="weapons-content" role="tabpanel"></div>
+                                    <div class="tab-pane fade" id="terrain-content" role="tabpanel"></div>
+                                    <div class="tab-pane fade" id="equipment-content" role="tabpanel"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </main>
         </div>
@@ -119,5 +229,6 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <!-- Custom JS -->
     <script src="script.js"></script>
+    <script src="rules.js"></script>
 </body>
 </html>

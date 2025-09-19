@@ -7,14 +7,17 @@ document.addEventListener('DOMContentLoaded', () => {
     const DB_VERSION = 1;
     const FILE_STORE_NAME = 'killTeamFiles';
 
-    // --- DOM Element References (CORRECTED) ---
+    // --- DOM Element References ---
+    const yearSelect = document.getElementById('year-select');
     const factionSelect = document.getElementById('faction-select');
     const datacardsContainer = document.getElementById('datacards-container');
     const ploysContainer = document.getElementById('ploys-pane');
     const equipmentContainer = document.getElementById('equipment-pane');
-    const racialContainer = document.getElementById('faction-info-pane'); // Corrected ID
+    const racialContainer = document.getElementById('faction-info-pane');
     const toggleDarkModeButton = document.getElementById('toggleDarkMode');
     const body = document.body;
+
+    let allFiles = []; // To store all files for filtering
 
     // --- IndexedDB Helper Functions ---
     function openDB() {
@@ -163,14 +166,9 @@ document.addEventListener('DOMContentLoaded', () => {
                     return;
                 }
 
-                factionSelect.innerHTML = '<option selected>Choose a Kill Team...</option>';
-                files.sort((a, b) => a.name.localeCompare(b.name)).forEach(file => {
-                    const displayName = file.name.replace('.cat', '').replace(/_/g, ' ');
-                    const option = document.createElement('option');
-                    option.value = file.name;
-                    option.textContent = displayName;
-                    factionSelect.appendChild(option);
-                });
+                allFiles = files; // Store files for filtering
+                populateYearFilter(allFiles);
+                populateFactionFilter(allFiles); // Initial population
                 console.log('Faction dropdown populated.');
             };
         } catch (error) {
@@ -178,8 +176,56 @@ document.addEventListener('DOMContentLoaded', () => {
             factionSelect.innerHTML = '<option>Error loading local data.</option>';
         }
 
+        yearSelect.addEventListener('change', () => populateFactionFilter(allFiles));
         factionSelect.addEventListener('change', handleFactionSelection);
     }
+
+    function populateYearFilter(files) {
+        const years = new Set();
+        files.forEach(file => {
+            const match = file.name.match(/^(\d{4})\s-/);
+            if (match) {
+                years.add(match[1]);
+            }
+        });
+
+        const sortedYears = Array.from(years).sort((a, b) => b - a); // Sort descending
+        yearSelect.innerHTML = '<option value="all" selected>All Years</option>';
+        sortedYears.forEach(year => {
+            const option = document.createElement('option');
+            option.value = year;
+            option.textContent = year;
+            yearSelect.appendChild(option);
+        });
+        const option = document.createElement('option');
+        option.value = 'generic';
+        option.textContent = 'Generic';
+        yearSelect.appendChild(option);
+    }
+
+    function populateFactionFilter(files) {
+        const selectedYear = yearSelect.value;
+        factionSelect.innerHTML = '<option selected>Choose a Kill Team...</option>';
+
+        const filteredFiles = files.filter(file => {
+            const match = file.name.match(/^(\d{4})\s-/);
+            const year = match ? match[1] : 'generic';
+            if (selectedYear === 'all') {
+                return true;
+            } else {
+                return year === selectedYear;
+            }
+        });
+
+        filteredFiles.sort((a, b) => a.name.localeCompare(b.name)).forEach(file => {
+            const displayName = file.name.replace('.cat', '').replace(/_/g, ' ');
+            const option = document.createElement('option');
+            option.value = file.name;
+            option.textContent = displayName;
+            factionSelect.appendChild(option);
+        });
+    }
+
 
     // --- UI Interaction & Rendering ---
 
@@ -254,9 +300,14 @@ document.addEventListener('DOMContentLoaded', () => {
             node.querySelectorAll('profile[typeName="Abilities"]').forEach(p => {
                 const charNode = p.querySelector('characteristic[name="Ability"]');
                 if(charNode) {
+                    let isBold = false;
+                    const formattedText = charNode.textContent.replace(/\*\*/g, () => {
+                        isBold = !isBold;
+                        return isBold ? '<strong>' : '</strong>';
+                    });
                     operative.abilities.push({
                         name: p.getAttribute('name'),
-                        description: charNode.textContent.replace(/\*\*/g, '<strong>')
+                        description: formattedText
                     });
                 }
             });
@@ -552,13 +603,20 @@ document.addEventListener('DOMContentLoaded', () => {
             <div class="col-12 col-lg-8 mx-auto mb-3">
             <div class="ability-card">
             <h3>${info.name}</h3>
-            ${info.abilities.map(a => `<div class="mt-3">
-                <h5>${a.name}</h5>
-                <p>${a.description.replace(/\*\*/g, '<strong>')}</p>
-                </div>`).join('')}
-                </div>
-                </div>
-                `).join('')}</div>`;
+            ${info.abilities.map(a => {
+                let isBold = false;
+                const formattedDescription = a.description.replace(/\*\*/g, () => {
+                    isBold = !isBold;
+                    return isBold ? '<strong>' : '</strong>';
+                });
+                return `<div class="mt-3">
+                    <h5>${a.name}</h5>
+                    <p>${formattedDescription}</p>
+                </div>`;
+            }).join('')}
+            </div>
+            </div>
+            `).join('')}</div>`;
     }
 
     // --- Start the process ---
