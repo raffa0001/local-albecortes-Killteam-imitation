@@ -105,7 +105,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <div class="section">Datacards</div>
                     <div class="col-12 intro">
                         <p>Datacards contain specific rules for each operative, including key stats.</p>
-                        <img src="./test/game_rules_files/datacard-example.png" class="datacard-img img-fluid rounded" alt="Datacard">
+                        <img src="./resources/game_rules_files/datacard-example.png" class="datacard-img img-fluid rounded" alt="Datacard">
                     </div>
                     <div class="col-12 datacards-rule">
                         <h3 id="datacards-title-2" class="rules-title mt-3"><i class="bi bi-1-circle-fill"></i> Agent type</h3>
@@ -171,7 +171,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         <p><em>Imagine control range as an area of interaction the operative has with things close to it.</em></p>
                         <div class="row rules-examples">
                             <div class="col-12 col-md-6 col-lg-3 rules-example">
-                                <figure class="figure"><img src="./test/game_rules_files/control-range-1.png" class="figure-img img-fluid rounded" alt="Control Range Example">
+                                <figure class="figure"><img src="./resources/game_rules_files/control-range-1.png" class="figure-img img-fluid rounded" alt="Control Range Example">
                                     <p>Operatives A and B are within each other’s control range.</p>
                                     <p>The terrain is within both operative B and C’s control range.</p>
                                     <p>Because of the terrain, operative B is not visible to operative C, and vice versa, therefore they are not within each other’s control range.</p>
@@ -185,16 +185,16 @@ document.addEventListener('DOMContentLoaded', () => {
                         <p><em>An operative in cover with a Conceal order is not a valid target. An operative in cover with an Engage order is a valid target, but has a cover save (see <b>Shoot</b> action <a href="#" class="goToTabAndSection" data-tab="actions-tab" data-target="#shoot-action">here</a>).</em></p>
                         <div class="row rules-examples">
                             <div class="col-12 col-md-6 col-lg-3 rules-example">
-                                <figure class="figure"><img src="./test/game_rules_files/cover-example-1.png" class="figure-img img-fluid rounded" alt="Cover Example">There’s intervening terrain within operative A’s control range, therefore it’s in cover.</figure>
+                                <figure class="figure"><img src="./resources/game_rules_files/cover-example-1.png" class="figure-img img-fluid rounded" alt="Cover Example">There’s intervening terrain within operative A’s control range, therefore it’s in cover.</figure>
                             </div>
                             <div class="col-12 col-md-6 col-lg-3 rules-example">
-                                <figure class="figure"><img src="./test/game_rules_files/cover-example-2.png" class="figure-img img-fluid rounded" alt="Cover Example">There’s intervening terrain, but it’s not within operative A’s control range, therefore it’s not in cover.</figure>
+                                <figure class="figure"><img src="./resources/game_rules_files/cover-example-2.png" class="figure-img img-fluid rounded" alt="Cover Example">There’s intervening terrain, but it’s not within operative A’s control range, therefore it’s not in cover.</figure>
                             </div>
                             <div class="col-12 col-md-6 col-lg-3 rules-example">
-                                <figure class="figure"><img src="./test/game_rules_files/cover-example-3.png" class="figure-img img-fluid rounded" alt="Cover Example">There’s terrain within operative A’s control range, but the terrain is not intervening, therefore it’s not in cover.</figure>
+                                <figure class="figure"><img src="./resources/game_rules_files/cover-example-3.png" class="figure-img img-fluid rounded" alt="Cover Example">There’s terrain within operative A’s control range, but the terrain is not intervening, therefore it’s not in cover.</figure>
                             </div>
                             <div class="col-12 col-md-6 col-lg-3 rules-example">
-                                <figure class="figure"><img src="./test/game_rules_files/cover-example-4.png" class="figure-img img-fluid rounded" alt="Cover Example">There’s intervening terrain within operative A’s control range, but operative B is within 2" of operative A, therefore it’s not in cover.</figure>
+                                <figure class="figure"><img src="./resources/game_rules_files/cover-example-4.png" class="figure-img img-fluid rounded" alt="Cover Example">There’s intervening terrain within operative A’s control range, but operative B is within 2" of operative A, therefore it’s not in cover.</figure>
                             </div>
                         </div>
                     </div>
@@ -222,7 +222,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         <p><em>Operatives within a certain distance of an operative that’s carrying a marker are also within the same distance of that marker.</em></p>
                         <div class="row rules-examples">
                             <div class="col-12 col-md-6 col-lg-3 rules-example">
-                                <figure class="figure"><img src="./test/game_rules_files/distances-example-1.png" class="figure-img img-fluid rounded" alt="Distance Example">Distance measuring example: Operative B is within 2" of operative A. The objective marker is within 2" of operative A. Operative C is wholly within 2" of operative A.</figure>
+                                <figure class="figure"><img src="./resources/game_rules_files/distances-example-1.png" class="figure-img img-fluid rounded" alt="Distance Example">Distance measuring example: Operative B is within 2" of operative A. The objective marker is within 2" of operative A. Operative C is wholly within 2" of operative A.</figure>
                             </div>
                         </div>
                     </div>
@@ -238,13 +238,13 @@ document.addEventListener('DOMContentLoaded', () => {
                         <p><em>Intervening is usually determined from one operative to another, but some rare rules will require you to determine it from other things such as markers. In such instances, treat all parts of that thing as the ‘base’ when determining this.</em></p>
                         <div class="row rules-examples">
                             <div class="col-12 col-md-6 col-lg-3 rules-example">
-                                <figure class="figure"><img src="./test/game_rules_files/intervening-example-1.png" class="figure-img img-fluid rounded" alt="Intervening Example">Targeting lines cross terrain, therefore it’s intervening.</figure>
+                                <figure class="figure"><img src="./resources/game_rules_files/intervening-example-1.png" class="figure-img img-fluid rounded" alt="Intervening Example">Targeting lines cross terrain, therefore it’s intervening.</figure>
                             </div>
                             <div class="col-12 col-md-6 col-lg-3 rules-example">
-                                <figure class="figure"><img src="./test/game_rules_files/intervening-example-2.png" class="figure-img img-fluid rounded" alt="Intervening Example">Due to where operative A’s player has decided to draw the targeting lines from, the terrain is not intervening.</figure>
+                                <figure class="figure"><img src="./resources/game_rules_files/intervening-example-2.png" class="figure-img img-fluid rounded" alt="Intervening Example">Due to where operative A’s player has decided to draw the targeting lines from, the terrain is not intervening.</figure>
                             </div>
                             <div class="col-12 col-md-6 col-lg-3 rules-example">
-                                <figure class="figure"><img src="./test/game_rules_files/intervening-example-3.png" class="figure-img img-fluid rounded" alt="Intervening Example">
+                                <figure class="figure"><img src="./resources/game_rules_files/intervening-example-3.png" class="figure-img img-fluid rounded" alt="Intervening Example">
                                     <p>Most commonly, targeting lines can be drawn in a two-dimensional (top down) manner for ease. However, if there’s a difference in height between the operatives (e.g., one of them is on Vantage terrain), targeting lines should be drawn in a three-dimensional manner.</p>
                                     <p>None of these targeting lines cross terrain feature A, therefore it’s not intervening.</p>
                                 </figure>
@@ -259,12 +259,12 @@ document.addEventListener('DOMContentLoaded', () => {
                     <div class="col-12 principles-rule">
                         <h3 id="principles-title-12" class="rules-title mt-3">Markers</h3>
                         <p class="intro">Markers are placed in precise locations (this must be a location in which they can be placed) and impact the game and operatives around them. They can be placed underneath operatives (temporarily remove operatives to do so), and operatives can be placed upon them. Objective markers are 40mm in diameter. All other markers are 20mm in diameter. Some markers are known as mission markers. This means nothing on its own, but other rules interact with it.</p>
-                        <p>Operatives contest markers within their control range. Friendly operatives control a marker if the total APL of those contesting it is greater than that of enemy operatives, but control cannot change during an action. While an operative is carrying a marker (see <b>Pick Up Marker</b> <a href="#" class="goToTabAndSection" data-tab="actions-tab" data-target="#pick-up-marker-action">here</a>), it contests and controls that marker, and is the only operative that can.</p>
+                        <p>Operatives conresources markers within their control range. Friendly operatives control a marker if the total APL of those conresourcesing it is greater than that of enemy operatives, but control cannot change during an action. While an operative is carrying a marker (see <b>Pick Up Marker</b> <a href="#" class="goToTabAndSection" data-tab="actions-tab" data-target="#pick-up-marker-action">here</a>), it conresourcess and controls that marker, and is the only operative that can.</p>
                         <p><em>Objective markers are the most common marker, representing vital locations in the killzone. Controlling them is often required to achieve victory.</em></p>
                         <p><em>It’s fine to use a miniature to represent a marker, but have a normal marker available if it creates rules issues (e.g., it’s too big).</em></p>
                         <div class="row rules-examples">
                             <div class="col-12 col-md-6 col-lg-3 rules-example">
-                                <figure class="figure"><img src="./test/game_rules_files/markers-example-1.png" class="figure-img img-fluid rounded" alt="Markers Example">Example of markers in play. Only three operatives contest the objective marker, as it isn’t within control range of the orange operative on the left (the terrain feature prevents it from being visible). The total APL of the orange operatives contesting the objective marker is 2. The total APL of the white operatives contesting it is 4, so they control it.</figure>
+                                <figure class="figure"><img src="./resources/game_rules_files/markers-example-1.png" class="figure-img img-fluid rounded" alt="Markers Example">Example of markers in play. Only three operatives conresources the objective marker, as it isn’t within control range of the orange operative on the left (the terrain feature prevents it from being visible). The total APL of the orange operatives conresourcesing the objective marker is 2. The total APL of the white operatives conresourcesing it is 4, so they control it.</figure>
                             </div>
                         </div>
                     </div>
@@ -279,13 +279,13 @@ document.addEventListener('DOMContentLoaded', () => {
                         <p><em>Obscured is when an operative is a valid target, but intervening obstacles (usually terrain) make it a less efficient target. Imagine the operative having to target the enemy through a ruin or distant window.</em></p>
                         <div class="row rules-examples">
                             <div class="col-12 col-md-6 col-lg-3 rules-example">
-                                <figure class="figure"><img src="./test/game_rules_files/obscured-example-1.png" class="figure-img img-fluid rounded" alt="Obscured Example">Operative B is visible to operative A through a window. However, there’s intervening Heavy terrain more than 1” from both operatives, therefore operative B is obscured.</figure>
+                                <figure class="figure"><img src="./resources/game_rules_files/obscured-example-1.png" class="figure-img img-fluid rounded" alt="Obscured Example">Operative B is visible to operative A through a window. However, there’s intervening Heavy terrain more than 1” from both operatives, therefore operative B is obscured.</figure>
                             </div>
                             <div class="col-12 col-md-6 col-lg-3 rules-example">
-                                <figure class="figure"><img src="./test/game_rules_files/obscured-example-2.png" class="figure-img img-fluid rounded" alt="Obscured Example">There’s intervening Heavy terrain, but it’s within 1” of A, therefore operative B is not obscured.</figure>
+                                <figure class="figure"><img src="./resources/game_rules_files/obscured-example-2.png" class="figure-img img-fluid rounded" alt="Obscured Example">There’s intervening Heavy terrain, but it’s within 1” of A, therefore operative B is not obscured.</figure>
                             </div>
                             <div class="col-12 col-md-6 col-lg-3 rules-example">
-                                <figure class="figure"><img src="./test/game_rules_files/obscured-example-3.png" class="figure-img img-fluid rounded" alt="Obscured Example">There’s intervening Heavy terrain. Whilst parts of it are within 1” of the operatives, part of it isn’t, therefore operative B is obscured.<p><em>In other words, an operative being within 1" of a terrain feature doesn’t prevent the whole terrain feature from being obscuring, only the part within 1" of the operative.</em></p>
+                                <figure class="figure"><img src="./resources/game_rules_files/obscured-example-3.png" class="figure-img img-fluid rounded" alt="Obscured Example">There’s intervening Heavy terrain. Whilst parts of it are within 1” of the operatives, part of it isn’t, therefore operative B is obscured.<p><em>In other words, an operative being within 1" of a terrain feature doesn’t prevent the whole terrain feature from being obscuring, only the part within 1" of the operative.</em></p>
                                 </figure>
                             </div>
                         </div>
@@ -297,11 +297,11 @@ document.addEventListener('DOMContentLoaded', () => {
                     <div class="col-12 principles-rule">
                         <h3 id="principles-title-15" class="rules-title mt-3">Orders</h3>
                         <div class="row">
-                            <div class="col-2"><img src="./test/game_rules_files/order-engage.png" class="figure-img img-fluid rounded" alt="Order"></div>
+                            <div class="col-2"><img src="./resources/game_rules_files/order-engage.png" class="figure-img img-fluid rounded" alt="Order"></div>
                             <div class="col-10">Engage: The operative can perform actions as normal and can counteract.</div>
                         </div>
                         <div class="row">
-                            <div class="col-2"><img src="./test/game_rules_files/order-conceal.png" class="figure-img img-fluid rounded" alt="Order"></div>
+                            <div class="col-2"><img src="./resources/game_rules_files/order-conceal.png" class="figure-img img-fluid rounded" alt="Order"></div>
                             <div class="col-10">Conceal: The operative cannot perform <b>Shoot</b> and <b>Charge</b> actions, and it cannot <a href="#" class="goToTabAndSection" data-tab="actions-tab" data-target="#counteract-action">counteract</a>. However, it’s not a valid target while it’s in cover.</div>
                         </div>
                         <div class="row">
@@ -354,10 +354,10 @@ document.addEventListener('DOMContentLoaded', () => {
                         <p class="intro">For something to be visible, the operative must be able to see it. To check visibility, look from behind the operative and determine if you can draw an unobstructed straight line 1mm in diameter from its head to any part of what it’s trying to see. Ignore operatives’ bases when determining this. An operative is always visible to itself. The enemy operative is visible in both images below, even when partially behind the nearby ruin.</p>
                         <div class="row rules-examples">
                             <div class="col-12 col-md-6 col-lg-3 rules-example">
-                                <figure class="figure"><img src="./test/game_rules_files/visible-example-1.png" class="figure-img img-fluid rounded" alt="Visible Example">Full visibility example.</figure>
+                                <figure class="figure"><img src="./resources/game_rules_files/visible-example-1.png" class="figure-img img-fluid rounded" alt="Visible Example">Full visibility example.</figure>
                             </div>
                             <div class="col-12 col-md-6 col-lg-3 rules-example">
-                                <figure class="figure"><img src="./test/game_rules_files/visible-example-2.png" class="figure-img img-fluid rounded" alt="Visible Example">Partial visibility example.</figure>
+                                <figure class="figure"><img src="./resources/game_rules_files/visible-example-2.png" class="figure-img img-fluid rounded" alt="Visible Example">Partial visibility example.</figure>
                             </div>
                         </div>
                     </div>
@@ -408,12 +408,12 @@ document.addEventListener('DOMContentLoaded', () => {
                                 </div>
                                 <div class="row mt-3">
                                     <div class="col-12 col-md-6">
-                                        <figure class="figure"><img src="./test/game_rules_files/reposition-example-1.png" class="figure-img img-fluid rounded" alt="Heavy terrain">The operative has a Move stat of 6”. It first moves in a straight-line increment of 2” to clear the corner of a wall. It then moves in a straight-line increment of 4” — the remaining distance it can move without exceeding its Move stat.
+                                        <figure class="figure"><img src="./resources/game_rules_files/reposition-example-1.png" class="figure-img img-fluid rounded" alt="Heavy terrain">The operative has a Move stat of 6”. It first moves in a straight-line increment of 2” to clear the corner of a wall. It then moves in a straight-line increment of 4” — the remaining distance it can move without exceeding its Move stat.
                                             <p><em>These movements are made in straight-line increments, instead of curving around the corner.</em></p>
                                         </figure>
                                     </div>
                                     <div class="col-12 col-md-6">
-                                        <figure class="figure"><img src="./test/game_rules_files/reposition-example-2.png" class="figure-img img-fluid rounded" alt="Heavy terrain">The operative first moves in a straight-line increment of 0.5” to clear the corner of a wall, but as increments are rounded up, this is treated as 1”. It then moves in a straight-line increment of 2.75”, but again, this is rounded up to 3”. It has moved 4” in total.</figure>
+                                        <figure class="figure"><img src="./resources/game_rules_files/reposition-example-2.png" class="figure-img img-fluid rounded" alt="Heavy terrain">The operative first moves in a straight-line increment of 0.5” to clear the corner of a wall, but as increments are rounded up, this is treated as 1”. It then moves in a straight-line increment of 2.75”, but again, this is rounded up to 3”. It has moved 4” in total.</figure>
                                     </div>
                                 </div>
                             </div>
@@ -484,7 +484,7 @@ document.addEventListener('DOMContentLoaded', () => {
                                 </div>
                                 <div class="content">
                                     <ul>
-                                        <li><span class="icon-yes"></span> Remove a marker the active operative controls that the <b>Pick Up</b> Marker action can be performed upon. That operative is now carrying, contesting and controlling that marker.</li>
+                                        <li><span class="icon-yes"></span> Remove a marker the active operative controls that the <b>Pick Up</b> Marker action can be performed upon. That operative is now carrying, conresourcesing and controlling that marker.</li>
                                         <li><span class="icon-no"></span> An operative cannot perform this action while within control range of an enemy operative, or while it’s already carrying a marker.</li>
                                     </ul>
                                     <p><em>If the <b>Pick Up</b> Marker action can be performed on a marker, it will be specified elsewhere, such as in your mission pack.</em></p>
@@ -775,15 +775,15 @@ document.addEventListener('DOMContentLoaded', () => {
                         <p><em>Jumping means agents can move across gaps up to 4" wide and over things that are below them.</em></p>
                         <div class="row rules-examples">
                             <div class="col-12 col-md-6 col-lg-3 rules-example">
-                                <figure class="figure"><img src="./test/game_rules_files/jumping-1.png" class="figure-img img-fluid rounded"><p>The operative moves up 4” until it’s above the highest point it must climb over. It moves across 2” until its base is fully past the rampart, then drops down for 0” (as the drop is less than 2”).</p><p><em>Remember that increments are rounded up, so if the operative moves 3.5”, this is treated as 4”</em></p>
+                                <figure class="figure"><img src="./resources/game_rules_files/jumping-1.png" class="figure-img img-fluid rounded"><p>The operative moves up 4” until it’s above the highest point it must climb over. It moves across 2” until its base is fully past the rampart, then drops down for 0” (as the drop is less than 2”).</p><p><em>Remember that increments are rounded up, so if the operative moves 3.5”, this is treated as 4”</em></p>
                                 </figure>
                             </div>
                             <div class="col-12 col-md-6 col-lg-3 rules-example">
-                                <figure class="figure"><img src="./test/game_rules_files/jumping-2.png" class="figure-img img-fluid rounded"><p>The operative moves across 2” until it’s fully off the ledge, then drops down for 2” (a 4” distance, but the first 2” is ignored). The operative could also jump off the terrain, moving 4” from one edge before it drops down.</p>
+                                <figure class="figure"><img src="./resources/game_rules_files/jumping-2.png" class="figure-img img-fluid rounded"><p>The operative moves across 2” until it’s fully off the ledge, then drops down for 2” (a 4” distance, but the first 2” is ignored). The operative could also jump off the terrain, moving 4” from one edge before it drops down.</p>
                                 </figure>
                             </div>
                             <div class="col-12 col-md-6 col-lg-3 rules-example">
-                                <figure class="figure"><img src="./test/game_rules_files/jumping-3.png" class="figure-img img-fluid rounded"><p>The operative moves up for 2” (a 1” distance, but treated as the minimum 2”) until it’s above the highest point it must climb over. It moves across 3” until its base is fully past the terrain feature, then drops down for 0” (as the drop is less than 2”).</p>
+                                <figure class="figure"><img src="./resources/game_rules_files/jumping-3.png" class="figure-img img-fluid rounded"><p>The operative moves up for 2” (a 1” distance, but treated as the minimum 2”) until it’s above the highest point it must climb over. It moves across 3” until its base is fully past the terrain feature, then drops down for 0” (as the drop is less than 2”).</p>
                                 </figure>
                             </div>
                         </div>
@@ -803,7 +803,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         <p class="intro">Larger terrain is Heavy. It can obscure operatives.</p>
                         <div class="row rules-examples">
                             <div class="col-12 col-md-6 col-lg-3 rules-example">
-                                <figure class="figure"><img src="./test/game_rules_files/terrain-heavy-1.png" class="figure-img img-fluid rounded" alt="Heavy terrain"><em>It’s good to have a mixture of Light and Heavy terrain in your killzone, as some other rules interact with each type differently.</em></figure>
+                                <figure class="figure"><img src="./resources/game_rules_files/terrain-heavy-1.png" class="figure-img img-fluid rounded" alt="Heavy terrain"><em>It’s good to have a mixture of Light and Heavy terrain in your killzone, as some other rules interact with each type differently.</em></figure>
                             </div>
                         </div>
                     </div>
@@ -812,10 +812,10 @@ document.addEventListener('DOMContentLoaded', () => {
                         <p class="intro">Smaller terrain is Light. It doesn’t have any additional rules, but other rules interact with it differently (e.g., Vantage terrain <a href="#" class="goToSection" data-target="#principles-title-5">here</a>).</p>
                         <div class="row rules-examples">
                             <div class="col-12 col-md-6 col-lg-3 rules-example">
-                                <figure class="figure"><img src="./test/game_rules_files/terrain-light-1.png" class="figure-img img-fluid rounded" alt="Light terrain">Light terrain.</figure>
+                                <figure class="figure"><img src="./resources/game_rules_files/terrain-light-1.png" class="figure-img img-fluid rounded" alt="Light terrain">Light terrain.</figure>
                             </div>
                             <div class="col-12 col-md-6 col-lg-3 rules-example">
-                                <figure class="figure"><img src="./test/game_rules_files/terrain-light-2.png" class="figure-img img-fluid rounded" alt="Light terrain">Light terrain.</figure>
+                                <figure class="figure"><img src="./resources/game_rules_files/terrain-light-2.png" class="figure-img img-fluid rounded" alt="Light terrain">Light terrain.</figure>
                             </div>
                         </div>
                     </div>
@@ -824,11 +824,11 @@ document.addEventListener('DOMContentLoaded', () => {
                         <p class="intro">Blocking terrain is usually attributed to gaps between or underneath a terrain feature. Visibility cannot be drawn through such gaps, and for the purposes of cover and obscured, the gaps are intervening like the terrain around it.</p>
                         <div class="row rules-examples">
                             <div class="col-12 col-md-6 col-lg-3 rules-example">
-                                <figure class="figure"><img src="./test/game_rules_files/terrain-blocking-1.png" class="figure-img img-fluid rounded" alt="Blocking terrain">The gap under this pipe is blocking terrain.<p><em>Technically, Blocking terrain isn’t actually physical terrain, but rather the gaps operatives shouldn’t be able to see through. Blocking terrain is rare, but it exists for the necessary instances.</em></p>
+                                <figure class="figure"><img src="./resources/game_rules_files/terrain-blocking-1.png" class="figure-img img-fluid rounded" alt="Blocking terrain">The gap under this pipe is blocking terrain.<p><em>Technically, Blocking terrain isn’t actually physical terrain, but rather the gaps operatives shouldn’t be able to see through. Blocking terrain is rare, but it exists for the necessary instances.</em></p>
                                 </figure>
                             </div>
                             <div class="col-12 col-md-6 col-lg-3 rules-example">
-                                <figure class="figure"><img src="./test/game_rules_files/terrain-blocking-2.png" class="figure-img img-fluid rounded" alt="Blocking terrain">The door’s viewpoint or the broken vent is blocking terrain.</figure>
+                                <figure class="figure"><img src="./resources/game_rules_files/terrain-blocking-2.png" class="figure-img img-fluid rounded" alt="Blocking terrain">The door’s viewpoint or the broken vent is blocking terrain.</figure>
                             </div>
                         </div>
                     </div>
@@ -842,14 +842,14 @@ document.addEventListener('DOMContentLoaded', () => {
                         </ul>
                         <div class="row rules-examples">
                             <div class="col-12 col-md-6 col-lg-3 rules-example">
-                                <figure class="figure"><img src="./test/game_rules_files/terrain-vantage-1.png" class="figure-img img-fluid rounded" alt="Vantage terrain"><em>
+                                <figure class="figure"><img src="./resources/game_rules_files/terrain-vantage-1.png" class="figure-img img-fluid rounded" alt="Vantage terrain"><em>
                                         <p>As Vantage terrain is also Light, an operative on Vantage terrain will often be in cover from operatives lower than them — imagine them crouching down to gain a cover save or avoid being a valid target.</p>
                                         <p>An operative on Vantage terrain can target an operative with a Conceal order that’s 2” lower than them and only in cover from Light terrain.</p>
                                         <p>If an operative is obstructed from moving across Vantage terrain by enemy operatives or other terrain features, it can move around these obstructions (without dropping off) so long as part of its base is always on the Vantage terrain.</p>
                                     </em></figure>
                             </div>
                             <div class="col-12 col-md-6 col-lg-3 rules-example">
-                                <figure class="figure"><img src="./test/game_rules_files/terrain-vantage-2.png" class="figure-img img-fluid rounded" alt="Vantage terrain">Operative B has a Conceal order and is in cover from Light terrain, but since operative A is on Vantage terrain and at least 2” higher, operative B is a valid target.</figure>
+                                <figure class="figure"><img src="./resources/game_rules_files/terrain-vantage-2.png" class="figure-img img-fluid rounded" alt="Vantage terrain">Operative B has a Conceal order and is in cover from Light terrain, but since operative A is on Vantage terrain and at least 2” higher, operative B is a valid target.</figure>
                             </div>
                         </div>
                     </div>
@@ -858,7 +858,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         <p class="intro">Operatives can move through Accessible terrain (this takes precedence over <a href="#" class="goToTabAndSection" data-tab="principles-tab" data-target="#principles-title-1">Bases</a>, and <a href="#" class="goToTabAndSection" data-tab="terrain-tab" data-target="#section-movement">Terrain and Movement</a>), but it counts as an additional 1" to do so. Only the centre of an operative’s base needs to move through Accessible terrain, so base sizes are irrelevant.</p>
                         <div class="row rules-examples">
                             <div class="col-12 col-md-6 col-lg-3 rules-example">
-                                <figure class="figure"><img src="./test/game_rules_files/terrain-accessible-1.png" class="figure-img img-fluid rounded" alt="Accessible terrain">The door is accessible terrain.</figure>
+                                <figure class="figure"><img src="./resources/game_rules_files/terrain-accessible-1.png" class="figure-img img-fluid rounded" alt="Accessible terrain">The door is accessible terrain.</figure>
                             </div>
                         </div>
                     </div>
@@ -867,7 +867,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         <p class="intro">Insignificant terrain is usually very small. For the purposes of climbing and dropping, ignore it.</p>
                         <div class="row rules-examples">
                             <div class="col-12 col-md-6 col-lg-3 rules-example">
-                                <figure class="figure"><img src="./test/game_rules_files/terrain-insignificant-1.png" class="figure-img img-fluid rounded">Small piles of rubble are insignificant terrain.<p><em>An operative can move over and across Insignificant terrain without going up and down.</em></p>
+                                <figure class="figure"><img src="./resources/game_rules_files/terrain-insignificant-1.png" class="figure-img img-fluid rounded">Small piles of rubble are insignificant terrain.<p><em>An operative can move over and across Insignificant terrain without going up and down.</em></p>
                                 </figure>
                             </div>
                         </div>
@@ -877,7 +877,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         <p class="intro">Exposed terrain is usually very small, or terrain with large gaps that operatives shouldn’t be able to take cover behind.</p>
                         <div class="row rules-examples">
                             <div class="col-12 col-md-6 col-lg-3 rules-example">
-                                <figure class="figure"><img src="./test/game_rules_files/terrain-exposed-1.png" class="figure-img img-fluid rounded" alt="Exposed terrain">This ladder and these hanging chains are exposed terrain.<p><em>It’s particularly important to identify Insignificant and Exposed terrain before the battle, to prevent misunderstandings later on.</em></p>
+                                <figure class="figure"><img src="./resources/game_rules_files/terrain-exposed-1.png" class="figure-img img-fluid rounded" alt="Exposed terrain">This ladder and these hanging chains are exposed terrain.<p><em>It’s particularly important to identify Insignificant and Exposed terrain before the battle, to prevent misunderstandings later on.</em></p>
                                 </figure>
                             </div>
                         </div>
@@ -903,32 +903,32 @@ document.addEventListener('DOMContentLoaded', () => {
                         <ul>
                             <li>Operatives cannot move over or through Wall terrain (this takes precedence over all other rules).</li>
                             <li>Visibility cannot be determined over or through Wall terrain.</li>
-                            <li>Other than to areas of the killzone (centre of the killzone, drop zones, etc.), distances cannot be measured over or through Wall terrain; they must be measured around it using the shortest possible route.</li>
+                            <li>Other than to areas of the killzone (centre of the killzone, drop zones, etc.), distances cannot be measured over or through Wall terrain; they must be measured around it using the shorresources possible route.</li>
                             <li>For the purposes of cover and obscured, only the corners and ends of Wall terrain can intervene, unless the active operative has passed it (see examples on pages 67-68).</li>
                         </ul>
                         <div class="row rules-examples">
                             <div class="col-12 col-md-6 col-lg-3 rules-example">
-                                <figure class="figure"><img src="./test/game_rules_files/walls-example-1.png" class="figure-img img-fluid rounded"><p>Operative A would usually be within 3” of operative B, but as distances cannot be measured over or through Wall terrain, it must be measured around the Gallowdark wall. This would make operative A more than 3” from operative B.</p>
+                                <figure class="figure"><img src="./resources/game_rules_files/walls-example-1.png" class="figure-img img-fluid rounded"><p>Operative A would usually be within 3” of operative B, but as distances cannot be measured over or through Wall terrain, it must be measured around the Gallowdark wall. This would make operative A more than 3” from operative B.</p>
                                 </figure>
                             </div>
                             <div class="col-12 col-md-6 col-lg-3 rules-example">
-                                <figure class="figure"><img src="./test/game_rules_files/walls-example-2.png" class="figure-img img-fluid rounded"><p>Operative B is not in cover as a corner or end of the wall is not intervening. Note that minor parts of the wall that protrude do not make a corner or end alone; it must be the main structure of the wall that turns a corner or ends, as shown in the following diagrams.</p>
+                                <figure class="figure"><img src="./resources/game_rules_files/walls-example-2.png" class="figure-img img-fluid rounded"><p>Operative B is not in cover as a corner or end of the wall is not intervening. Note that minor parts of the wall that protrude do not make a corner or end alone; it must be the main structure of the wall that turns a corner or ends, as shown in the following diagrams.</p>
                                 </figure>
                             </div>
                             <div class="col-12 col-md-6 col-lg-3 rules-example">
-                                <figure class="figure"><img src="./test/game_rules_files/walls-example-3.png" class="figure-img img-fluid rounded"><p>A corner of the wall is intervening, therefore operative B is in cover.</p>
+                                <figure class="figure"><img src="./resources/game_rules_files/walls-example-3.png" class="figure-img img-fluid rounded"><p>A corner of the wall is intervening, therefore operative B is in cover.</p>
                                 </figure>
                             </div>
                             <div class="col-12 col-md-6 col-lg-3 rules-example">
-                                <figure class="figure"><img src="./test/game_rules_files/walls-example-4.png" class="figure-img img-fluid rounded"><p>Operative A has passed the corner of the wall, therefore it’s not intervening and operative B is not in cover. Note that if operative A was wholly on the left side of the dotted black line, the wall would be intervening and operative B would be in cover.</p>
+                                <figure class="figure"><img src="./resources/game_rules_files/walls-example-4.png" class="figure-img img-fluid rounded"><p>Operative A has passed the corner of the wall, therefore it’s not intervening and operative B is not in cover. Note that if operative A was wholly on the left side of the dotted black line, the wall would be intervening and operative B would be in cover.</p>
                                 </figure>
                             </div>
                             <div class="col-12 col-md-6 col-lg-3 rules-example">
-                                <figure class="figure"><img src="./test/game_rules_files/walls-example-5.png" class="figure-img img-fluid rounded"><p>An end of the wall is intervening, therefore operative B is in cover.</p>
+                                <figure class="figure"><img src="./resources/game_rules_files/walls-example-5.png" class="figure-img img-fluid rounded"><p>An end of the wall is intervening, therefore operative B is in cover.</p>
                                 </figure>
                             </div>
                             <div class="col-12 col-md-6 col-lg-3 rules-example">
-                                <figure class="figure"><img src="./test/game_rules_files/walls-example-6.png" class="figure-img img-fluid rounded"><p>As the hatchway is open, an end of the wall is intervening. It’s more than 1” from both operatives, therefore operative B is obscured.</p>
+                                <figure class="figure"><img src="./resources/game_rules_files/walls-example-6.png" class="figure-img img-fluid rounded"><p>As the hatchway is open, an end of the wall is intervening. It’s more than 1” from both operatives, therefore operative B is obscured.</p>
                                 </figure>
                             </div>
                         </div>
@@ -953,7 +953,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         <p><em>Opening a hatchway can cause the operative to be within control range of an enemy operative, in which case its Dash or Reposition action would immediately end (unless it has rules that allow it to move within control range of an enemy operative).</em></p>
                         <div class="row rules-examples">
                             <div class="col-12 col-md-6 col-lg-3 rules-example">
-                                <figure class="figure"><img src="./test/game_rules_files/walls-hatchway-1.png" class="figure-img img-fluid rounded">
+                                <figure class="figure"><img src="./resources/game_rules_files/walls-hatchway-1.png" class="figure-img img-fluid rounded">
                                     <div class="sub-header">Closed</div>
                                     While a hatchway is closed:
                                     <ul>
@@ -963,7 +963,7 @@ document.addEventListener('DOMContentLoaded', () => {
                                 </figure>
                             </div>
                             <div class="col-12 col-md-6 col-lg-3 rules-example">
-                                <figure class="figure"><img src="./test/game_rules_files/walls-hatchway-2.png" class="figure-img img-fluid rounded">
+                                <figure class="figure"><img src="./resources/game_rules_files/walls-hatchway-2.png" class="figure-img img-fluid rounded">
                                     <div class="sub-header">Open</div>
                                     While a hatchway is open:
                                     <ul>
@@ -1031,7 +1031,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         <p><em>This action allows an operative to fight across an open hatchway — useful if the enemy is obstructing it and preventing your operatives from moving through.</em></p>
                         <div class="row rules-examples">
                             <div class="col-12 col-md-6 col-lg-3 rules-example">
-                                <figure class="figure"><img src="./test/game_rules_files/hatchwayfight-example-1.png" class="figure-img img-fluid rounded"><p>Operative A’s base is touching an open hatchway’s access point. It can perform the <b>Hatchway Fight</b> action to fight against either operative B or C.</p>
+                                <figure class="figure"><img src="./resources/game_rules_files/hatchwayfight-example-1.png" class="figure-img img-fluid rounded"><p>Operative A’s base is touching an open hatchway’s access point. It can perform the <b>Hatchway Fight</b> action to fight against either operative B or C.</p>
                                 </figure>
                             </div>
                         </div>
@@ -1039,7 +1039,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <div class="col-12 gallowdark-rule">
                         <h3 id="gallowdark-title-7" class="rules-title mt-3">Key Reference</h3>
                         <p class="intro"></p>
-                        <figure class="figure"><img src="./test/game_rules_files/gallowdark-esceno.png" class="figure-img img-fluid rounded"></figure>
+                        <figure class="figure"><img src="./resources/game_rules_files/gallowdark-esceno.png" class="figure-img img-fluid rounded"></figure>
                     </div>
                 </div>`
             },
@@ -1061,7 +1061,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         </ul>
                         <div class="row rules-examples">
                             <div class="col-12 col-md-6 col-lg-3 rules-example">
-                                <figure class="figure"><img src="./test/game_rules_files/gantry-example-1.png" class="figure-img img-fluid rounded"></figure>
+                                <figure class="figure"><img src="./resources/game_rules_files/gantry-example-1.png" class="figure-img img-fluid rounded"></figure>
                             </div>
                         </div>
                     </div>
@@ -1076,7 +1076,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         </ul>
                         <div class="row rules-examples">
                             <div class="col-12 col-md-6 col-lg-3 rules-example">
-                                <figure class="figure"><img src="./test/game_rules_files/condenser-example-1.png" class="figure-img img-fluid rounded"></figure>
+                                <figure class="figure"><img src="./resources/game_rules_files/condenser-example-1.png" class="figure-img img-fluid rounded"></figure>
                             </div>
                         </div>
                     </div>
@@ -1096,19 +1096,19 @@ document.addEventListener('DOMContentLoaded', () => {
                         <p><em>Relentless waves, sea mist, and industrial smog make it harder for operatives to see targets over the ocean’s surface.</em></p>
                         <div class="row rules-examples">
                             <div class="col-12 col-md-6 col-lg-3 rules-example">
-                                <figure class="figure"><img src="./test/game_rules_files/targeting-example-1.png" class="figure-img img-fluid rounded"><p>In both cases, use targeting lines to determine if a hazardous area or the footprint of a gantry is between them.</p><p><em>Restricted targeting only matters if one or more of the operatives in question are on the killzone floor; if they are both on Vantage terrain, it has no effect.</em></p>
+                                <figure class="figure"><img src="./resources/game_rules_files/targeting-example-1.png" class="figure-img img-fluid rounded"><p>In both cases, use targeting lines to determine if a hazardous area or the footprint of a gantry is between them.</p><p><em>Restricted targeting only matters if one or more of the operatives in question are on the killzone floor; if they are both on Vantage terrain, it has no effect.</em></p>
                                 </figure>
                             </div>
                             <div class="col-12 col-md-6 col-lg-3 rules-example">
-                                <figure class="figure"><img src="./test/game_rules_files/targeting-example-2.png" class="figure-img img-fluid rounded"><p>A gantry’s footprint is the gantry itself, plus the area underneath it.</p>
+                                <figure class="figure"><img src="./resources/game_rules_files/targeting-example-2.png" class="figure-img img-fluid rounded"><p>A gantry’s footprint is the gantry itself, plus the area underneath it.</p>
                                 </figure>
                             </div>
                             <div class="col-12 col-md-6 col-lg-3 rules-example">
-                                <figure class="figure"><img src="./test/game_rules_files/targeting-example-3.png" class="figure-img img-fluid rounded"><p>4” of hazardous area is between operatives A and B, therefore operative B is not a valid target (and neither would operative A be in reverse).</p>
+                                <figure class="figure"><img src="./resources/game_rules_files/targeting-example-3.png" class="figure-img img-fluid rounded"><p>4” of hazardous area is between operatives A and B, therefore operative B is not a valid target (and neither would operative A be in reverse).</p>
                                 </figure>
                             </div>
                             <div class="col-12 col-md-6 col-lg-3 rules-example">
-                                <figure class="figure"><img src="./test/game_rules_files/targeting-example-4.png" class="figure-img img-fluid rounded"><p>The footprint of a gantry is between operatives A and B, therefore operative B is not a valid target (and neither would operative A be in reverse). Note that the left gantry is ignored when determining this, as operative A is on it.</p>
+                                <figure class="figure"><img src="./resources/game_rules_files/targeting-example-4.png" class="figure-img img-fluid rounded"><p>The footprint of a gantry is between operatives A and B, therefore operative B is not a valid target (and neither would operative A be in reverse). Note that the left gantry is ignored when determining this, as operative A is on it.</p>
                                 </figure>
                             </div>
                         </div>
@@ -1146,10 +1146,10 @@ usual restrictions).</p>
                         </ul>
                         <div class="row rules-examples">
                             <div class="col-12 col-md-6 col-lg-3 rules-example">
-                                <figure class="figure"><img src="./test/game_rules_files/stronghold-example-1.png" class="figure-img img-fluid rounded"></figure>
+                                <figure class="figure"><img src="./resources/game_rules_files/stronghold-example-1.png" class="figure-img img-fluid rounded"></figure>
                             </div>
                             <div class="col-12 col-md-6 col-lg-3 rules-example">
-                                <figure class="figure"><img src="./test/game_rules_files/stronghold-example-2.png" class="figure-img img-fluid rounded"></figure>
+                                <figure class="figure"><img src="./resources/game_rules_files/stronghold-example-2.png" class="figure-img img-fluid rounded"></figure>
                             </div>
                         </div>
                     </div>
@@ -1167,7 +1167,7 @@ usual restrictions).</p>
                         </ul>
                         <div class="row rules-examples">
                             <div class="col-12 col-md-6 col-lg-3 rules-example">
-                                <figure class="figure"><img src="./test/game_rules_files/largeruin-example-1.png" class="figure-img img-fluid rounded"></figure>
+                                <figure class="figure"><img src="./resources/game_rules_files/largeruin-example-1.png" class="figure-img img-fluid rounded"></figure>
                             </div>
                         </div>
                     </div>
@@ -1176,7 +1176,7 @@ usual restrictions).</p>
                         <p class="intro">This is Heavy terrain.</p>
                         <div class="row rules-examples">
                             <div class="col-12 col-md-6 col-lg-3 rules-example">
-                                <figure class="figure"><img src="./test/game_rules_files/smallruin-example-1.png" class="figure-img img-fluid rounded"></figure>
+                                <figure class="figure"><img src="./resources/game_rules_files/smallruin-example-1.png" class="figure-img img-fluid rounded"></figure>
                             </div>
                         </div>
                     </div>
@@ -1185,7 +1185,7 @@ usual restrictions).</p>
                         <p class="intro">This is Heavy terrain.</p>
                         <div class="row rules-examples">
                             <div class="col-12 col-md-6 col-lg-3 rules-example">
-                                <figure class="figure"><img src="./test/game_rules_files/heavyrubble-example-1.png" class="figure-img img-fluid rounded"></figure>
+                                <figure class="figure"><img src="./resources/game_rules_files/heavyrubble-example-1.png" class="figure-img img-fluid rounded"></figure>
                             </div>
                         </div>
                     </div>
@@ -1194,7 +1194,7 @@ usual restrictions).</p>
                         <p class="intro">This is Light terrain.</p>
                         <div class="row rules-examples">
                             <div class="col-12 col-md-6 col-lg-3 rules-example">
-                                <figure class="figure"><img src="./test/game_rules_files/lightrubble-example-1.png" class="figure-img img-fluid rounded"></figure>
+                                <figure class="figure"><img src="./resources/game_rules_files/lightrubble-example-1.png" class="figure-img img-fluid rounded"></figure>
                             </div>
                         </div>
                     </div>
@@ -1247,33 +1247,33 @@ usual restrictions).</p>
                         <ul>
                             <li>Operatives cannot move over or through Wall terrain (this takes precedence over all other rules).</li>
                             <li>Visibility cannot be determined over or through Wall terrain.</li>
-                            <li>Other than to areas of the killzone (centre of the killzone, drop zones, etc.), distances cannot be measured over or through Wall terrain; they must be measured around it using the shortest possible route.</li>
+                            <li>Other than to areas of the killzone (centre of the killzone, drop zones, etc.), distances cannot be measured over or through Wall terrain; they must be measured around it using the shorresources possible route.</li>
                             <li>For the purposes of cover and obscured, only the corners and ends of Wall terrain can intervene, unless the active operative has passed it (see examples on pg 54).</li>
                         </ul>
-                        <figure class="figure"><img src="./test/game_rules_files/tomb-world-walls-1.png" class="figure-img img-fluid rounded"></figure>
+                        <figure class="figure"><img src="./resources/game_rules_files/tomb-world-walls-1.png" class="figure-img img-fluid rounded"></figure>
                         <div class="row rules-examples">
                             <div class="col-12 col-md-6 col-lg-3 rules-example">
-                                <figure class="figure"><img src="./test/game_rules_files/tw-walls-example-1.png" class="figure-img img-fluid rounded"><p>Operative A would usually be within 3” of operative B, but as distances cannot be measured over or through Wall terrain, it must be measured around the Tomb World wall. This would make operative A more than 3” from operative B.</p>
+                                <figure class="figure"><img src="./resources/game_rules_files/tw-walls-example-1.png" class="figure-img img-fluid rounded"><p>Operative A would usually be within 3” of operative B, but as distances cannot be measured over or through Wall terrain, it must be measured around the Tomb World wall. This would make operative A more than 3” from operative B.</p>
                                 </figure>
                             </div>
                             <div class="col-12 col-md-6 col-lg-3 rules-example">
-                                <figure class="figure"><img src="./test/game_rules_files/tw-walls-example-2.png" class="figure-img img-fluid rounded"><p>Operative B is not in cover as a corner or end of the wall is not intervening. Note that minor parts of the wall that protrude do not make a corner or end alone; it must be the main structure of the wall that turns a corner or ends, as shown in the following diagrams.</p>
+                                <figure class="figure"><img src="./resources/game_rules_files/tw-walls-example-2.png" class="figure-img img-fluid rounded"><p>Operative B is not in cover as a corner or end of the wall is not intervening. Note that minor parts of the wall that protrude do not make a corner or end alone; it must be the main structure of the wall that turns a corner or ends, as shown in the following diagrams.</p>
                                 </figure>
                             </div>
                             <div class="col-12 col-md-6 col-lg-3 rules-example">
-                                <figure class="figure"><img src="./test/game_rules_files/tw-walls-example-3.png" class="figure-img img-fluid rounded"><p>A corner of the wall is intervening, therefore operative B is in cover.</p>
+                                <figure class="figure"><img src="./resources/game_rules_files/tw-walls-example-3.png" class="figure-img img-fluid rounded"><p>A corner of the wall is intervening, therefore operative B is in cover.</p>
                                 </figure>
                             </div>
                             <div class="col-12 col-md-6 col-lg-3 rules-example">
-                                <figure class="figure"><img src="./test/game_rules_files/tw-walls-example-4.png" class="figure-img img-fluid rounded"><p>Operative A has passed the corner of the wall, therefore it’s not intervening and operative B is not in cover. Note that if operative A was wholly on the left side of the dotted black line, the wall would be intervening and operative B would be in cover.</p>
+                                <figure class="figure"><img src="./resources/game_rules_files/tw-walls-example-4.png" class="figure-img img-fluid rounded"><p>Operative A has passed the corner of the wall, therefore it’s not intervening and operative B is not in cover. Note that if operative A was wholly on the left side of the dotted black line, the wall would be intervening and operative B would be in cover.</p>
                                 </figure>
                             </div>
                             <div class="col-12 col-md-6 col-lg-3 rules-example">
-                                <figure class="figure"><img src="./test/game_rules_files/tw-walls-example-5.png" class="figure-img img-fluid rounded"><p>An end of the wall is intervening, therefore operative B is in cover.</p>
+                                <figure class="figure"><img src="./resources/game_rules_files/tw-walls-example-5.png" class="figure-img img-fluid rounded"><p>An end of the wall is intervening, therefore operative B is in cover.</p>
                                 </figure>
                             </div>
                             <div class="col-12 col-md-6 col-lg-3 rules-example">
-                                <figure class="figure"><img src="./test/game_rules_files/tw-walls-example-6.png" class="figure-img img-fluid rounded"><p>As the hatchway is open, an end of the wall is intervening. It’s more than 1” from both operatives, therefore operative B is obscured.</p>
+                                <figure class="figure"><img src="./resources/game_rules_files/tw-walls-example-6.png" class="figure-img img-fluid rounded"><p>As the hatchway is open, an end of the wall is intervening. It’s more than 1” from both operatives, therefore operative B is obscured.</p>
                                 </figure>
                             </div>
                         </div>
@@ -1298,7 +1298,7 @@ usual restrictions).</p>
                         <p><em>Opening a hatchway can cause the operative to be within control range of an enemy operative, in which case its Dash or Reposition action would immediately end (unless it has rules that allow it to move within control range of an enemy operative).</em></p>
                         <div class="row rules-examples">
                             <div class="col-12 col-md-6 col-lg-3 rules-example">
-                                <figure class="figure"><img src="./test/game_rules_files/tw-walls-hatchway-1.png" class="figure-img img-fluid rounded">
+                                <figure class="figure"><img src="./resources/game_rules_files/tw-walls-hatchway-1.png" class="figure-img img-fluid rounded">
                                     <div class="sub-header">Closed</div>
                                     While a hatchway is closed:
                                     <ul>
@@ -1308,7 +1308,7 @@ usual restrictions).</p>
                                 </figure>
                             </div>
                             <div class="col-12 col-md-6 col-lg-3 rules-example">
-                                <figure class="figure"><img src="./test/game_rules_files/tw-walls-hatchway-2.png" class="figure-img img-fluid rounded">
+                                <figure class="figure"><img src="./resources/game_rules_files/tw-walls-hatchway-2.png" class="figure-img img-fluid rounded">
                                     <div class="sub-header">Open</div>
                                     While a hatchway is open:
                                     <ul>
@@ -1340,7 +1340,7 @@ usual restrictions).</p>
                         <p><em>The elite operatives that form kill teams are specially equipped to overcome all manner of barriers. Some draw upon esoteric traits and adaptable skills to inventively force a route to their target. From point-blank firepower and atomic destabilisers to bio-acids and raw strength fuelled by faith, operatives have a variety of methods at their disposal to breach weak points. The forces involved can result in extreme damage, with whizzing debris and violent shock waves hitting those unlucky enough to be on the other side.</em></p>
                         <div class="row rules-examples">
                             <div class="col-12 col-md-6 col-lg-3 rules-example">
-                                <figure class="figure"><img src="./test/game_rules_files/tw-breachpoint-1.png" class="figure-img img-fluid rounded">
+                                <figure class="figure"><img src="./resources/game_rules_files/tw-breachpoint-1.png" class="figure-img img-fluid rounded">
                                     <div class="sub-header">Closed</div>
                                     While a breach point is closed:
                                     <ul>
@@ -1350,7 +1350,7 @@ usual restrictions).</p>
                                 </figure>
                             </div>
                             <div class="col-12 col-md-6 col-lg-3 rules-example">
-                                <figure class="figure"><img src="./test/game_rules_files/tw-breachpoint-2.png" class="figure-img img-fluid rounded">
+                                <figure class="figure"><img src="./resources/game_rules_files/tw-breachpoint-2.png" class="figure-img img-fluid rounded">
                                     <div class="sub-header">Open</div>
                                     While a breach point is open:
                                     <ul>
@@ -1365,7 +1365,7 @@ usual restrictions).</p>
                     <div class="col-12 tomb_world-rule">
                         <h3 id="tomb_world-title-5" class="rules-title mt-3">Teleport pad</h3>
                         <p class="intro">A teleport pad is Exposed, Insignificant and Vantage. Only one operative can be on it at once, and while an operative is on it, that operative cannot touch the killzone floor (in other words, an operative can’t be both on the teleport pad and on the killzone floor).</p>
-                        <figure class="figure"><img src="./test/game_rules_files/tw-teleport_pad-1.png" class="figure-img img-fluid rounded"></figure>
+                        <figure class="figure"><img src="./resources/game_rules_files/tw-teleport_pad-1.png" class="figure-img img-fluid rounded"></figure>
                         <p>From the start of the second turning point, whenever a friendly operative on a teleport pad performs the <b>Charge</b>, <b>Fall Back</b> or <b>Reposition</b> action, you can teleport it. If you do, don’t move it. Instead, remove it from the killzone and set it back up on the other teleport pad. It must still fulfil all other requirements of that action, otherwise it cannot teleport (e.g. if it’s the <b>Charge</b> action, the operative must finish that action within control range of an enemy operative). If another operative is on the other teleport pad when an operative teleports, swap them around (if it’s an enemy operative, its controlling player sets it up).</p>
                     </div>
                     <div class="col-12 tomb_world-rule">
@@ -1373,7 +1373,7 @@ usual restrictions).</p>
                         <p class="intro">This is Light terrain.</p>
                         <div class="row rules-examples">
                             <div class="col-12 col-md-6 col-lg-3 rules-example">
-                                <figure class="figure"><img src="./test/game_rules_files/tw-lightrubble-example-1.png" class="figure-img img-fluid rounded"></figure>
+                                <figure class="figure"><img src="./resources/game_rules_files/tw-lightrubble-example-1.png" class="figure-img img-fluid rounded"></figure>
                             </div>
                         </div>
                     </div>
@@ -1431,7 +1431,7 @@ usual restrictions).</p>
                         <p><em>This action allows an operative to fight across an open hatchway — useful if the enemy is obstructing it and preventing your operatives from moving through.</em></p>
                         <div class="row rules-examples">
                             <div class="col-12 col-md-6 col-lg-3 rules-example">
-                                <figure class="figure"><img src="./test/game_rules_files/hatchwayfight-example-1.png" class="figure-img img-fluid rounded"><p>Operative A’s base is touching an open hatchway’s access point. It can perform the <b>Hatchway Fight</b> action to fight against either operative B or C.</p>
+                                <figure class="figure"><img src="./resources/game_rules_files/hatchwayfight-example-1.png" class="figure-img img-fluid rounded"><p>Operative A’s base is touching an open hatchway’s access point. It can perform the <b>Hatchway Fight</b> action to fight against either operative B or C.</p>
                                 </figure>
                             </div>
                         </div>
@@ -1451,7 +1451,7 @@ usual restrictions).</p>
                     <div class="col-12 gequipment-rule">
                         <h3 id="gequipment-title-0" class="rules-title mt-3">1x Ammo Cache</h3>
                         <div class="row intro mb-2">
-                            <div class="col-sm-3 col-4 text-center pe-0 equipment-image-container"><img class="mx-auto" src="./test/game_rules_files/ammo-cache.png"></div>
+                            <div class="col-sm-3 col-4 text-center pe-0 equipment-image-container"><img class="mx-auto" src="./resources/game_rules_files/ammo-cache.png"></div>
                             <div class="col-sm-9 col-8">
                                 <p>Before the battle, you can set up one of your Ammo Cache markers wholly within your territory. Friendly operatives can perform the following mission action during the battle.</p>
                             </div>
@@ -1475,7 +1475,7 @@ usual restrictions).</p>
                     <div class="col-12 gequipment-rule">
                         <h3 id="gequipment-title-1" class="rules-title mt-3">1x Comms Device</h3>
                         <div class="row intro mb-2">
-                            <div class="col-sm-3 col-4 text-center pe-0 equipment-image-container"><img class="mx-auto" src="./test/game_rules_files/comms-device.png"></div>
+                            <div class="col-sm-3 col-4 text-center pe-0 equipment-image-container"><img class="mx-auto" src="./resources/game_rules_files/comms-device.png"></div>
                             <div class="col-sm-9 col-8">
                                 <p>Before the battle, you can set up one of your Comms Device markers wholly within your territory. While a friendly operative controls this marker, add 3" to the distance requirements of its <b>SUPPORT</b> rules that refer to friendly operatives (e.g., "select a friendly operative within 6" would be "within 9" instead"). Note you cannot benefit from your opponent’s Comms Device markers.</p>
                             </div>
@@ -1484,7 +1484,7 @@ usual restrictions).</p>
                     <div class="col-12 gequipment-rule">
                         <h3 id="gequipment-title-2" class="rules-title mt-3">1x Mines</h3>
                         <div class="row intro mb-2">
-                            <div class="col-sm-3 col-4 text-center pe-0 equipment-image-container"><img class="mx-auto" src="./test/game_rules_files/mines.png"></div>
+                            <div class="col-sm-3 col-4 text-center pe-0 equipment-image-container"><img class="mx-auto" src="./resources/game_rules_files/mines.png"></div>
                             <div class="col-sm-9 col-8">
                                 <p>Before the battle, you can set up up to one of your Mines markers wholly within your territory and more than 2" from other markers, access points and accesible terrain. The first time that marker is within an operative’s control range, remove that marker and inflict D3+3 damage on that operative.</p>
                             </div>
@@ -1493,7 +1493,7 @@ usual restrictions).</p>
                     <div class="col-12 gequipment-rule">
                         <h3 id="gequipment-title-3" class="rules-title mt-3">1x Razor Wire</h3>
                         <div class="row intro mb-2">
-                            <div class="col-sm-3 col-4 text-center pe-0 equipment-image-container"><img class="mx-auto" src="./test/game_rules_files/razor-wire.png"></div>
+                            <div class="col-sm-3 col-4 text-center pe-0 equipment-image-container"><img class="mx-auto" src="./resources/game_rules_files/razor-wire.png"></div>
                             <div class="col-sm-9 col-8">
                                 <p>Razor wire is Exposed and Obstructing terrain. Before the battle, you can set it up wholly within your territory, on the killzone floor and more than 2" from all other equipment terrain features, access points and accesible terrain.</p>
                                 <p><strong>Obstructing:</strong> Whenever an operative would cross over this terrain feature within 1" of it, treat the distance as an additional 1".</p>
@@ -1503,7 +1503,7 @@ usual restrictions).</p>
                     <div class="col-12 gequipment-rule">
                         <h3 id="gequipment-title-4" class="rules-title mt-3">2x Light Barricades</h3>
                         <div class="row intro mb-2">
-                            <div class="col-sm-3 col-4 text-center pe-0 equipment-image-container"><img class="mx-auto" src="./test/game_rules_files/light-barricade.png"></div>
+                            <div class="col-sm-3 col-4 text-center pe-0 equipment-image-container"><img class="mx-auto" src="./resources/game_rules_files/light-barricade.png"></div>
                             <div class="col-sm-9 col-8">
                                 <p>Light barricades are Light terrain, except the feet, which are Insignificant and Exposed. Before the battle, you can set up any number of them wholly within your territory, on the killzone floor and more than 2" from other equipment terrain features, access points and accesible terrain.</p>
                             </div>
@@ -1512,7 +1512,7 @@ usual restrictions).</p>
                     <div class="col-12 gequipment-rule">
                         <h3 id="gequipment-title-5" class="rules-title mt-3">1x Heavy Barricade</h3>
                         <div class="row intro mb-2">
-                            <div class="col-sm-3 col-4 text-center pe-0 equipment-image-container"><img class="mx-auto" src="./test/game_rules_files/heavy-barricade.png"></div>
+                            <div class="col-sm-3 col-4 text-center pe-0 equipment-image-container"><img class="mx-auto" src="./resources/game_rules_files/heavy-barricade.png"></div>
                             <div class="col-sm-9 col-8">
                                 <p>A heavy barricade is Heavy terrain. Before the battle, you can set it up wholly within <span class="text-info-emphasis">4"</span> of your drop zone, on the killzone floor and more than 2” from other equipment terrain features, access points and accesible terrain.</p>
                             </div>
@@ -1521,7 +1521,7 @@ usual restrictions).</p>
                     <div class="col-12 gequipment-rule">
                         <h3 id="gequipment-title-6" class="rules-title mt-3">2x Ladders</h3>
                         <div class="row intro mb-2">
-                            <div class="col-sm-3 col-4 text-center pe-0 equipment-image-container"><img class="mx-auto" src="./test/game_rules_files/ladder.png"></div>
+                            <div class="col-sm-3 col-4 text-center pe-0 equipment-image-container"><img class="mx-auto" src="./resources/game_rules_files/ladder.png"></div>
                             <div class="col-sm-9 col-8">
                                 <p>Ladders are Exposed terrain. Before the battle, you can set up any number of them as follows:</p>
                                 <ul>
@@ -1537,7 +1537,7 @@ usual restrictions).</p>
                     <div class="col-12 gequipment-rule">
                         <h3 id="gequipment-title-7" class="rules-title mt-3">1x Portable Barricade</h3>
                         <div class="row intro mb-2">
-                            <div class="col-sm-3 col-4 text-center pe-0 equipment-image-container"><img class="mx-auto" src="./test/game_rules_files/portable-barricade.png"></div>
+                            <div class="col-sm-3 col-4 text-center pe-0 equipment-image-container"><img class="mx-auto" src="./resources/game_rules_files/portable-barricade.png"></div>
                             <div class="col-sm-9 col-8">
                                 <p>A portable barricade is Light, Protective and Portable terrain. Before the battle, you can set it up wholly within your territory, on the killzone floor and more than 2" from all other equipment terrain features, access points and accesible terrain.</p>
                                 <p><b>Protective:</b> While an operative is in Cover behind this terrain feature, improve its Save stat by 1 (to a maximum of 2+).</p>
@@ -1561,7 +1561,7 @@ usual restrictions).</p>
                         </div>
                         <div class="row rules-examples">
                             <div class="col-12 col-md-6 col-lg-3 rules-example">
-                                <figure class="figure"><img src="./test/game_rules_files/portable_barricade-1.png" class="figure-img img-fluid rounded"><p>The operative must contact both feet of the inside of the protable barricade to be connected to it.</p>
+                                <figure class="figure"><img src="./resources/game_rules_files/portable_barricade-1.png" class="figure-img img-fluid rounded"><p>The operative must contact both feet of the inside of the protable barricade to be connected to it.</p>
                                 </figure>
                             </div>
                         </div>
@@ -1583,7 +1583,7 @@ usual restrictions).</p>
                                             <li><span class="icon icon-yes"></span>In the Ready Step of the next Strategy Phase, roll a D3. Remove that smoke grenade marker once a number of activations equal to the result of that D3 is completed, or at the end of the turning point (whichever occurs first).</li>
                                             <li><span class="icon icon-no"></span>An operative cannot perform this action while within the control range of an enemy operative, or if the total number of times your kill team can perform it has been reached.</li>
                                         </ul>
-                                        <figure class="figure"><img src="./test/game_rules_files/utilitygrenades-example-1.png" class="figure-img img-fluid rounded"></figure>
+                                        <figure class="figure"><img src="./resources/game_rules_files/utilitygrenades-example-1.png" class="figure-img img-fluid rounded"></figure>
                                     </div>
                                 </div>
                             </div>
@@ -1598,7 +1598,7 @@ usual restrictions).</p>
                                             <li><span class="icon icon-yes"></span>Select an enemy operative within 6" of this operative and visible to it. That operative and each other operative within 1" of it makes a stun check. To make a stun check, roll a D6: if the result is 3+, subtract 1 from its APL stat until the end of its next activation.</li>
                                             <li><span class="icon icon-no"></span>An operative cannot perform this action while within control range of an enemy operative, or if you have reached the total number of times your kill team can perform it.</li>
                                         </ul>
-                                        <figure class="figure"><img src="./test/game_rules_files/utilitygrenades-example-2.png" class="figure-img img-fluid rounded"></figure>
+                                        <figure class="figure"><img src="./resources/game_rules_files/utilitygrenades-example-2.png" class="figure-img img-fluid rounded"></figure>
                                     </div>
                                 </div>
                             </div>
@@ -1633,7 +1633,7 @@ usual restrictions).</p>
                                             </tr>
                                         </tbody>
                                     </table>
-                                    <figure class="figure"><img src="./test/game_rules_files/explosivegrenades-example-1.png" class="figure-img img-fluid rounded"></figure>
+                                    <figure class="figure"><img src="./resources/game_rules_files/explosivegrenades-example-1.png" class="figure-img img-fluid rounded"></figure>
                                 </div>
                             </div>
                             <div class="col-12 col-md-6 col-lg-3 rules-example">
@@ -1660,7 +1660,7 @@ usual restrictions).</p>
                                             </tr>
                                         </tbody>
                                     </table>
-                                    <figure class="figure"><img src="./test/game_rules_files/explosivegrenades-example-2.png" class="figure-img img-fluid rounded"></figure>
+                                    <figure class="figure"><img src="./resources/game_rules_files/explosivegrenades-example-2.png" class="figure-img img-fluid rounded"></figure>
                                 </div>
                             </div>
                         </div>
