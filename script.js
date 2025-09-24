@@ -13,18 +13,21 @@ document.addEventListener('DOMContentLoaded', () => {
     const datacardsContainer = document.getElementById('datacards-container');
     const ploysContainer = document.getElementById('ploys-pane');
     const equipmentContainer = document.getElementById('equipment-pane');
+    const tacopsContainer = document.getElementById('faction-tacops-pane');
     const racialContainer = document.getElementById('faction-info-pane');
     const toggleDarkModeButton = document.getElementById('toggleDarkMode');
     const body = document.body;
 
     let allFiles = []; // To store all files from IndexedDB for filtering
     let allPloys = []; // To store data from ploys.json
-    let localFactionsData = {}; // To store data from all_factions_data.json
+    let localFactionsData = {}; // To store data from racial.json
+    let allTacops = {}; // To store data from tacops.json
+    let genericTacopsData = null; // To cache the parsed generic Tac Ops data
 
     // --- Faction Name Mapping ---
     const specialNameMappings = {
         'Hand of the Archon': 'kabalite',
-        'Veteran Guardsmen': 'veteran-guardsmen', // Explicit mapping
+        'Veteran Guardsmen': 'veteran-guardsmen',
         'Elucidian Starstriders': 'elucidian-starstrider',
         'Gellerpox Infected': 'gellerpox',
         'Hearthkyn Salvagers': 'hearthkyn-salvager',
@@ -41,7 +44,7 @@ document.addEventListener('DOMContentLoaded', () => {
         'Nemesis Claw': 'nemesis-claw',
         'Wrecka Krew': 'wrecka-krew',
         'Scout Squad': 'scouts',
-        'Strike Force Justian': 'intercessors', // Assuming they are a type of intercessor
+        'Strike Force Justian': 'intercessors',
         'Angels of Death': 'intercessors',
         'Plague Marines': 'plague-marines',
         'Tempestus Aquilons': 'tempestus-aquilons',
@@ -65,8 +68,8 @@ document.addEventListener('DOMContentLoaded', () => {
         'Exaction Squad': 'exaction-squad',
         'Kasrkin': 'kasrkin',
         'Deathwatch': 'deathwatch',
-        'Thousand Sons': 'warpcoven', // Often fall under Warpcoven
-        'Tomb World': 'hierotek' // Or other Necron variants
+        'Thousand Sons': 'warpcoven',
+        'Tomb World': 'hierotek'
     };
 
     function mapCatNameToFactionKey(catName) {
@@ -80,21 +83,18 @@ document.addEventListener('DOMContentLoaded', () => {
         if (localFactionsData[key] || allPloys.some(p => p.faction === key)) {
             return key;
         }
-        
-        // Fallback for partial matches (e.g., 'Canoptek Circle' -> 'canoptek')
+
         const keys = Object.keys(localFactionsData);
         for(const k of keys) {
             if (key.includes(k)) return k;
         }
 
-        return key; // Return the transformed key as a last resort
+        return key;
     }
 
-    // --- Data Loading and Initialization ---
     async function initializeApp() {
         console.log('Initializing application...');
 
-        // Setup dark mode
         const isDarkMode = localStorage.getItem('darkMode') === 'true';
         if (isDarkMode) body.classList.add('dark-mode');
         toggleDarkModeButton.addEventListener('click', () => {
@@ -103,10 +103,10 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         try {
-            // First, try to load local JSON files
-            const [ploysResponse, factionsResponse] = await Promise.all([
+            const [ploysResponse, factionsResponse, tacopsResponse] = await Promise.all([
                 fetch('ploys.json').catch(e => console.warn('Could not fetch ploys.json', e)),
-                fetch('all_factions_data.json').catch(e => console.warn('Could not fetch all_factions_data.json', e))
+                                                                                        fetch('racial.json').catch(e => console.warn('Could not fetch racial.json', e)),
+                                                                                        fetch('tacops.json').catch(e => console.warn('Could not fetch tacops.json', e))
             ]);
 
             if (ploysResponse && ploysResponse.ok) {
@@ -117,11 +117,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 localFactionsData = await factionsResponse.json();
                 console.log(`Successfully loaded local data for ${Object.keys(localFactionsData).length} factions.`);
             }
+            if (tacopsResponse && tacopsResponse.ok) {
+                allTacops = await tacopsResponse.json();
+                console.log(`Successfully loaded tac ops data for ${Object.keys(allTacops).length} factions.`);
+            }
 
-            // Then, proceed with the original GitHub sync and IndexedDB logic
             await synchronizeData();
 
-            // Finally, populate UI from IndexedDB
             const db = await openDB();
             const transaction = db.transaction(FILE_STORE_NAME, 'readonly');
             const store = transaction.objectStore(FILE_STORE_NAME);
@@ -147,7 +149,6 @@ document.addEventListener('DOMContentLoaded', () => {
         factionSelect.addEventListener('change', handleFactionSelection);
     }
 
-    // --- UI Interaction & Rendering ---
     async function handleFactionSelection(event) {
         const selectedFile = event.target.value;
         if (!selectedFile || selectedFile === 'Choose a Kill Team...') {
@@ -158,17 +159,17 @@ document.addEventListener('DOMContentLoaded', () => {
         console.log(`Loading data for: ${selectedFile}`);
         clearContentPanes();
 
-        // --- NEW LOGIC: Map name and get data from local JSONs ---
         const factionKey = mapCatNameToFactionKey(selectedFile);
         console.log(`Mapped "${selectedFile}" to faction key: "${factionKey}"`);
 
         const ploysForFaction = allPloys.filter(p => p.faction === factionKey);
-        const racialTraits = localFactionsData[factionKey]?.racial || [];
+        const racialTraits = localFactionsData[factionKey] || [];
+        const tacopsData = allTacops[factionKey];
 
         renderPloys(ploysForFaction);
-        renderFactionInfo(racialTraits);
+        renderFactionInfo(racialTraits, factionKey);
+        renderTacops(tacopsData, tacopsContainer);
 
-        // --- Original logic to parse .cat file for operatives/equipment ---
         try {
             const db = await openDB();
             const transaction = db.transaction(FILE_STORE_NAME, 'readonly');
@@ -182,13 +183,95 @@ document.addEventListener('DOMContentLoaded', () => {
                     const xmlDoc = parser.parseFromString(fileData.content, "application/xml");
                     renderOperatives(parseOperatives(xmlDoc));
                     renderEquipment(findEquipment(xmlDoc));
-                    // Note: We are now using local JSON for Faction Info and Ploys, so we don't call their parsers here.
                 }
             };
         } catch (error) {
             console.error(`Failed to retrieve ${selectedFile} from DB`, error);
             datacardsContainer.innerHTML = `<div class="alert alert-danger">Could not load operative data for ${selectedFile}.</div>`;
         }
+    }
+
+    async function getGenericTacopsData() {
+        if (genericTacopsData) {
+            return genericTacopsData;
+        }
+
+        try {
+            const response = await fetch('test/factions page example.html');
+            const htmlString = await response.text();
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(htmlString, 'text/html');
+            const tacopElements = doc.querySelectorAll('.tacop.card');
+
+            const tacops = [];
+            tacopElements.forEach(el => {
+                const nameElement = el.querySelector('h2.name');
+                if (nameElement) {
+                    const archetype = el.classList.contains('recon') ? 'recon' :
+                    el.classList.contains('seek-destroy') ? 'seek-destroy' :
+                    el.classList.contains('security') ? 'security' :
+                    el.classList.contains('infiltration') ? 'infiltration' : '';
+                    const name = nameElement.textContent;
+                    let rules = el.querySelector('.mission-container').innerHTML;
+                    rules = rules.replace(/Killteam%20BattleKit_files\//g, './resources/game_rules_files/');
+                    const id = el.id;
+                    tacops.push({ id, name, archetype, rules });
+                }
+            });
+
+            genericTacopsData = tacops;
+            return genericTacopsData;
+        } catch (error) {
+            console.error("Failed to fetch and parse generic tacops data", error);
+            return [];
+        }
+    }
+
+    async function renderTacops(factionTacops, contentDiv) {
+        if (!factionTacops || !factionTacops.archetypes) {
+            contentDiv.innerHTML = '<div class="alert alert-warning">No Tac Ops found for this faction.</div>';
+            return;
+        }
+
+        const genericTacops = await getGenericTacopsData();
+        const factionArchetypes = factionTacops.archetypes;
+        const filteredTacops = genericTacops.filter(tacop => factionArchetypes.includes(tacop.archetype));
+
+        // De-duplicate the filtered list based on Tac Op ID
+        const uniqueTacops = [];
+        const seenIds = new Set();
+        filteredTacops.forEach(tacop => {
+            if (!seenIds.has(tacop.id)) {
+                uniqueTacops.push(tacop);
+                seenIds.add(tacop.id);
+            }
+        });
+
+        if (uniqueTacops.length === 0) {
+            contentDiv.innerHTML = '<div class="alert alert-info">No matching Tac Ops found for this faction\'s archetypes.</div>';
+            return;
+        }
+
+        let tacopsHTML = '<div class="row justify-content-center">';
+        uniqueTacops.forEach(tacop => {
+            tacopsHTML += `
+            <div class="col-xs-12 col-md-6 col-lg-4 text-center p-2">
+            <div id="${tacop.id}" class="tacop card ${tacop.archetype}-icon">
+            <div class="archetype position-relative">
+            ${tacop.archetype.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase())}
+            <i class="gototacops bi bi-heart tc-white position-absolute translate-middle"></i>
+            </div>
+            <div class="middle">
+            <h2 class="name">${tacop.name}</h2>
+            <div class="mission-container pt-0">
+            ${tacop.rules}
+            </div>
+            </div>
+            </div>
+            </div>`;
+        });
+        tacopsHTML += '</div>';
+        contentDiv.innerHTML = tacopsHTML;
     }
 
     function renderPloys(ployList) {
@@ -206,41 +289,67 @@ document.addEventListener('DOMContentLoaded', () => {
 
         ploysContainer.innerHTML = `<div class="row">${ployList.map(p => `
             <div class="col-12 col-md-6 mb-3">
-                <div class="ploy-card">
-                    <div class="ploy-header">
-                        <span class="ploy-type-${p.type ? p.type.toLowerCase() : ''}">${p.name}</span>
-                        <span>${p.cps || ''}</span>
-                    </div>
-                    <hr>
-                    <p>${p.description}</p>
-                </div>
+            <div class="ploy-card">
+            <div class="ploy-header">
+            <span class="ploy-type-${p.type ? p.type.toLowerCase() : ''}">${p.name}</span>
+            <span>${p.cps || ''}</span>
+            </div>
+            <hr>
+            <p>${p.description}</p>
+            </div>
             </div>`).join('')}</div>`;
     }
 
-    function renderFactionInfo(racialTraits) {
-        if (!racialTraits || racialTraits.length === 0) {
-            racialContainer.innerHTML = '<div class="alert alert-info">No Faction Rules found for this faction in local data.</div>';
+    function renderFactionInfo(racialTraits, factionKey) {
+        let archetypeHtml = '';
+        const factionTacopsData = allTacops[factionKey];
+
+        if (factionTacopsData && factionTacopsData.archetypes && factionTacopsData.archetypes.length > 0) {
+            const archetypeNames = factionTacopsData.archetypes;
+            archetypeHtml = `
+            <div class="col-12 col-lg-10 mx-auto mb-3">
+            <div class="ability-card">
+            <h3>Archetype</h3>
+            <div class="middle d-flex justify-left flex-wrap">
+            ${archetypeNames.map(name => {
+                const archetypeKey = name.toLowerCase().replace(/\s/g, '-');
+                const displayName = name.replace(/-/g, ' ');
+                return `
+                <div class="archetype-item text-center" style="background-color: var(--colour-${archetypeKey}); padding: 10px; width: 100px; margin: 5px;">
+                <img src="./resources/game_rules_files/${archetypeKey}.svg" alt="${displayName}" style="width: 60px; height: 60px; margin-bottom: 5px; filter: brightness(0) saturate(100%) invert(1);">
+                <span class="archetype-label" style="color: white; font-size: 1em; text-transform: uppercase; display: block; hyphens: auto;">${displayName}</span>
+                </div>
+                `;
+            }).join('')}
+            </div>
+            </div>
+            </div>
+            `;
+        }
+
+        const otherTraits = (racialTraits || []).filter(trait => trait.name.toLowerCase() !== 'archetype' && trait.name.toLowerCase() !== 'archetypes');
+        const traitsHtml = otherTraits.map(info => `
+        <div class="col-12 col-lg-10 mx-auto mb-3">
+        <div class="ability-card">
+        <h3>${info.name}</h3>
+        <div>${info.description}</div>
+        </div>
+        </div>`).join('');
+
+        if (!archetypeHtml && !traitsHtml) {
+            racialContainer.innerHTML = '<div class="alert alert-info">No Faction Rules or Archetype found for this faction in local data.</div>';
             return;
         }
-        racialContainer.innerHTML = `<div class="row">${racialTraits.map(info => `
-            <div class="col-12 col-lg-10 mx-auto mb-3">
-                <div class="ability-card">
-                    <h3>${info.name}</h3>
-                    <div>${info.description}</div>
-                </div>
-            </div>`).join('')}</div>`;
-    }
 
-    // --- All other functions from the original script remain here ---
-    // (synchronizeData, openDB, performDBTransaction, getDBFileCount, 
-    //  populateYearFilter, populateFactionFilter, clearContentPanes, 
-    //  parseOperatives, renderOperatives, findEquipment, renderEquipment, etc.)
+        racialContainer.innerHTML = `<div class="row">${archetypeHtml}${traitsHtml}</div>`;
+    }
 
     function clearContentPanes() {
         datacardsContainer.innerHTML = '<div class="alert alert-info">Select a faction to view its operative datasheets.</div>';
         if(ploysContainer) ploysContainer.innerHTML = '';
         if(equipmentContainer) equipmentContainer.innerHTML = '';
         if(racialContainer) racialContainer.innerHTML = '';
+        if(tacopsContainer) tacopsContainer.innerHTML = '';
     }
 
     function populateYearFilter(files) {
@@ -252,7 +361,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
 
-        const sortedYears = Array.from(years).sort((a, b) => b - a); // Sort descending
+        const sortedYears = Array.from(years).sort((a, b) => b - a);
         yearSelect.innerHTML = '<option value="all" selected>All Years</option>';
         sortedYears.forEach(year => {
             const option = document.createElement('option');
@@ -288,7 +397,7 @@ document.addEventListener('DOMContentLoaded', () => {
             factionSelect.appendChild(option);
         });
     }
-    
+
     function parseOperatives(xmlDoc) {
         const operatives = [];
         const operativeNodes = xmlDoc.querySelectorAll('selectionEntry[type="model"]');
@@ -299,12 +408,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const operative = {
                 id: node.getAttribute('id'),
-                name: profileNode.getAttribute('name'),
-                stats: {},
-                weapons: [],
-                abilities: [],
-                uniqueActions: [],
-                keywords: ''
+                               name: profileNode.getAttribute('name'),
+                               stats: {},
+                               weapons: [],
+                               abilities: [],
+                               uniqueActions: [],
+                               keywords: ''
             };
 
             profileNode.querySelectorAll('characteristic').forEach(char => {
@@ -326,7 +435,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     });
                     operative.abilities.push({
                         name: p.getAttribute('name'),
-                        description: formattedText
+                                             description: formattedText
                     });
                 }
             });
@@ -339,48 +448,48 @@ document.addEventListener('DOMContentLoaded', () => {
                     operative.uniqueActions.push({
                         name: name,
                         cost: cost,
-                        description: actionChar.textContent.replace(/◆/g, '<span class="text-danger">&diams;</span>').replace(/▶/g, '<span class="text-success">&diams;</span>')
+                        description: actionChar.textContent.replace(/â—†/g, '<span class="text-danger">&diams;</span>').replace(/â–¶/g, '<span class="text-success">&diams;</span>')
                     });
                 }
             });
 
-            const foundWeaponEntries = new Set();
-            const addWeaponsFromEntry = (entryNode) => {
-                if (!entryNode || (entryNode.id && foundWeaponEntries.has(entryNode.id))) return;
+        const foundWeaponEntries = new Set();
+        const addWeaponsFromEntry = (entryNode) => {
+            if (!entryNode || (entryNode.id && foundWeaponEntries.has(entryNode.id))) return;
 
-                const weaponProfiles = entryNode.querySelectorAll('profile[typeName="Weapons"]');
-                if (weaponProfiles.length > 0) {
-                    if (entryNode.id) foundWeaponEntries.add(entryNode.id);
+            const weaponProfiles = entryNode.querySelectorAll('profile[typeName="Weapons"]');
+            if (weaponProfiles.length > 0) {
+                if (entryNode.id) foundWeaponEntries.add(entryNode.id);
 
-                    weaponProfiles.forEach(profile => {
-                        const weapon = {
-                            name: profile.getAttribute('name').replace(/⌖|⚔/g, '').trim(),
-                            stats: {},
-                            type: profile.getAttribute('name').includes('⌖') ? 'ranged' : 'melee'
-                        };
-                        profile.querySelectorAll('characteristic').forEach(char => {
-                            weapon.stats[char.getAttribute('name')] = char.textContent;
-                        });
-                        operative.weapons.push(weapon);
+                weaponProfiles.forEach(profile => {
+                    const weapon = {
+                        name: profile.getAttribute('name').replace(/âŒ–|âš”/g, '').trim(),
+                                       stats: {},
+                                       type: profile.getAttribute('name').includes('âŒ–') ? 'ranged' : 'melee'
+                    };
+                    profile.querySelectorAll('characteristic').forEach(char => {
+                        weapon.stats[char.getAttribute('name')] = char.textContent;
                     });
-                }
-            };
+                    operative.weapons.push(weapon);
+                });
+            }
+        };
 
-            node.querySelectorAll('entryLink, selectionEntry[type="upgrade"]').forEach(linkOrEntry => {
-                if (linkOrEntry.matches('entryLink')) {
-                    const targetId = linkOrEntry.getAttribute('targetId');
-                    if (targetId) {
-                        const targetNode = xmlDoc.querySelector(`selectionEntry[id="${targetId}"]`);
-                        addWeaponsFromEntry(targetNode);
-                    }
-                } else {
-                    addWeaponsFromEntry(linkOrEntry);
+        node.querySelectorAll('entryLink, selectionEntry[type="upgrade"]').forEach(linkOrEntry => {
+            if (linkOrEntry.matches('entryLink')) {
+                const targetId = linkOrEntry.getAttribute('targetId');
+                if (targetId) {
+                    const targetNode = xmlDoc.querySelector(`selectionEntry[id="${targetId}"]`);
+                    addWeaponsFromEntry(targetNode);
                 }
-            });
-
-            operatives.push(operative);
+            } else {
+                addWeaponsFromEntry(linkOrEntry);
+            }
         });
-        return operatives;
+
+        operatives.push(operative);
+        });
+return operatives;
     }
 
     function renderOperatives(operatives) {
@@ -403,17 +512,17 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (weapons.length === 1) {
                     const w = weapons[0];
                     const profileNameMatch = w.name.match(/\(([^)]+)\)/);
-                    const displayName = profileNameMatch ? `- ${profileNameMatch[1]}` : w.name;
-                    const isSubProfile = !!profileNameMatch;
+            const displayName = profileNameMatch ? `- ${profileNameMatch[1]}` : w.name;
+            const isSubProfile = !!profileNameMatch;
 
-                    if (isSubProfile) {
-                         return `<tr class="weapon-group-header"><td><i class="bi bi-${w.type === 'ranged' ? 'crosshair' : 'hammer'} weapon-icon"></i></td><td colspan="5">${baseName}</td></tr><tr class="weapon-profile-row multi-profile"><td></td><td class="weapon-name">${displayName}</td><td class="text-center">${w.stats.ATK || w.stats.A || '-'}</td><td class="text-center">${w.stats.HIT || w.stats['WS/BS'] || '-'}</td><td class="text-center">${w.stats.DMG || w.stats.D || '-'}</td><td>${w.stats.WR || w.stats.SR || w.stats['!'] || '-'}</td></tr>`;
-                    } else {
-                        return `<tr class="weapon-profile-row"><td><i class="bi bi-${w.type === 'ranged' ? 'crosshair' : 'hammer'} weapon-icon"></i></td><td class="weapon-name">${w.name}</td><td class="text-center">${w.stats.ATK || w.stats.A || '-'}</td><td class="text-center">${w.stats.HIT || w.stats['WS/BS'] || '-'}</td><td class="text-center">${w.stats.DMG || w.stats.D || '-'}</td><td>${w.stats.WR || w.stats.SR || w.stats['!'] || '-'}</td></tr>`;
-                    }
+            if (isSubProfile) {
+                return `<tr class="weapon-group-header"><td><i class="bi bi-${w.type === 'ranged' ? 'crosshair' : 'hammer'} weapon-icon"></i></td><td colspan="5">${baseName}</td></tr><tr class="weapon-profile-row multi-profile"><td></td><td class="weapon-name">${displayName}</td><td class="text-center">${w.stats.ATK || w.stats.A || '-'}</td><td class="text-center">${w.stats.HIT || w.stats['WS/BS'] || '-'}</td><td class="text-center">${w.stats.DMG || w.stats.D || '-'}</td><td>${w.stats.WR || w.stats.SR || w.stats['!'] || '-'}</td></tr>`;
+            } else {
+                return `<tr class="weapon-profile-row"><td><i class="bi bi-${w.type === 'ranged' ? 'crosshair' : 'hammer'} weapon-icon"></i></td><td class="weapon-name">${w.name}</td><td class="text-center">${w.stats.ATK || w.stats.A || '-'}</td><td class="text-center">${w.stats.HIT || w.stats['WS/BS'] || '-'}</td><td class="text-center">${w.stats.DMG || w.stats.D || '-'}</td><td>${w.stats.WR || w.stats.SR || w.stats['!'] || '-'}</td></tr>`;
+            }
                 } else {
                     let groupHtml = `<tr class="weapon-group-header"><td><i class="bi bi-${weapons[0].type === 'ranged' ? 'crosshair' : 'hammer'} weapon-icon"></i></td><td colspan="5">${baseName} <span class="text-muted" style="font-size: 0.8em;">Select one of the profiles below to use:</span></td></tr>`;
-                    
+
                     weapons.forEach(w => {
                         const profileName = w.name.match(/\(([^)]+)\)/) ? w.name.match(/\(([^)]+)\)/)[1] : w.name;
                         groupHtml += `<tr class="weapon-profile-row multi-profile"><td></td><td class="weapon-name">- ${profileName}</td><td class="text-center">${w.stats.ATK || w.stats.A || '-'}</td><td class="text-center">${w.stats.HIT || w.stats['WS/BS'] || '-'}</td><td class="text-center">${w.stats.DMG || w.stats.D || '-'}</td><td>${w.stats.WR || w.stats.SR || w.stats['!'] || '-'}</td></tr>`;
@@ -423,18 +532,18 @@ document.addEventListener('DOMContentLoaded', () => {
             }).join('');
 
             return `
-        <div id="operative-${op.id}" class="card-container col-12 col-lg-10 mt-4 mb-3 mx-auto">
-        <div class="card-header position-relative"><div style="height: 200px; background: #6c757d; display:flex; align-items:center; justify-content:center; color:white; font-style:italic;">Operative Art</div><div class="card-title"><span>${op.name}</span></div></div>
-        <div class="card-stats d-flex flex-wrap">
-        <div class="stat-item col-6 col-md-3"><span class="stat-label">APL</span><div class="stat-icon-value"><span class="stat-icon">&#9679;</span> ${op.stats.APL || '?'}</div></div>
-        <div class="stat-item col-6 col-md-3"><span class="stat-label">Move</span><div class="stat-icon-value"><span class="stat-icon">&#9650;</span> ${op.stats.MOVE || '?'}</div></div>
-        <div class="stat-item col-6 col-md-3"><span class="stat-label">Save</span><div class="stat-icon-value"><span class="stat-icon">&#9632;</span> ${op.stats.SAVE || '?'}</div></div>
-        <div class="stat-item col-6 col-md-3"><span class="stat-label">Wounds</span><div class="stat-icon-value"><span class="stat-icon">&#10084;</span> ${op.stats.WOUNDS || '?'}</div></div>
-        </div>
-        ${op.weapons.length > 0 ? `<div class="weapons-table"><table><thead><tr><th></th><th>Name</th><th class="text-center">A</th><th class="text-center">BS/WS</th><th class="text-center">D</th><th>SR</th></tr></thead><tbody>${weaponsHtml}</tbody></table></div>` : ''}
-        ${op.abilities.length > 0 ? `<div class="abilities-section">${op.abilities.map(a => `<div class="ability-card"><h5>${a.name}</h5><p>${a.description}</p></div>`).join('')}</div>` : ''}
-        ${op.uniqueActions.length > 0 ? `<div class="unique-actions-section">${op.uniqueActions.map(a => `<div class="ability-card"><div class="d-flex justify-content-between"><h5>${a.name}</h5><span>${a.cost}</span></div><div class="mt-2">${a.description}</div></div>`).join('')}</div>` : ''}
-        <div class="card-footer mt-2"><span class="footer-text">${op.keywords}</span></div></div>`;
+            <div id="operative-${op.id}" class="card-container col-12 col-lg-10 mt-4 mb-3 mx-auto">
+            <div class="card-header position-relative"><div style="height: 200px; background: #6c757d; display:flex; align-items:center; justify-content:center; color:white; font-style:italic;">Operative Art</div><div class="card-title"><span>${op.name}</span></div></div>
+            <div class="card-stats d-flex flex-wrap">
+            <div class="stat-item col-6 col-md-3"><span class="stat-label">APL</span><div class="stat-icon-value"><span class="stat-icon">&#9679;</span> ${op.stats.APL || '?'}</div></div>
+            <div class="stat-item col-6 col-md-3"><span class="stat-label">Move</span><div class="stat-icon-value"><span class="stat-icon">&#9650;</span> ${op.stats.MOVE || '?'}</div></div>
+            <div class="stat-item col-6 col-md-3"><span class="stat-label">Save</span><div class="stat-icon-value"><span class="stat-icon">&#9632;</span> ${op.stats.SAVE || '?'}</div></div>
+            <div class="stat-item col-6 col-md-3"><span class="stat-label">Wounds</span><div class="stat-icon-value"><span class="stat-icon">&#10084;</span> ${op.stats.WOUNDS || '?'}</div></div>
+            </div>
+            ${op.weapons.length > 0 ? `<div class="weapons-table"><table><thead><tr><th></th><th>Name</th><th class="text-center">A</th><th class="text-center">BS/WS</th><th class="text-center">D</th><th>SR</th></tr></thead><tbody>${weaponsHtml}</tbody></table></div>` : ''}
+            ${op.abilities.length > 0 ? `<div class="abilities-section">${op.abilities.map(a => `<div class="ability-card"><h5>${a.name}</h5><p>${a.description}</p></div>`).join('')}</div>` : ''}
+            ${op.uniqueActions.length > 0 ? `<div class="unique-actions-section">${op.uniqueActions.map(a => `<div class="ability-card"><div class="d-flex justify-content-between"><h5>${a.name}</h5><span>${a.cost}</span></div><div class="mt-2">${a.description}</div></div>`).join('')}</div>` : ''}
+            <div class="card-footer mt-2"><span class="footer-text">${op.keywords}</span></div></div>`;
         }).join('');
         datacardsContainer.innerHTML = `<div class="row">${html}</div>`;
     }
@@ -449,7 +558,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (profile) {
                 equipment.push({
                     name: profile.getAttribute('name'),
-                    description: profile.querySelector('characteristic').textContent
+                               description: profile.querySelector('characteristic').textContent
                 });
             }
         });
@@ -554,7 +663,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     filesToStore.forEach((fileData, index) => {
                         const putRequest = store.put(fileData);
                         if (index === filesToStore.length - 1) {
-                            putRequest.onsuccess = () => resolve(); 
+                            putRequest.onsuccess = () => resolve();
                         }
                     });
                 };
