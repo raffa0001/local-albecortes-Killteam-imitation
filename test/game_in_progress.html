@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html style="--colour-player1: #ae0707; --colour-player2: #103252; --colour-player1-off: #dea9a9; --colour-player2-off: #8EAECB; --colour-platform-primary: #0b6be1;"><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, maximum-scale=1.0, maximum-scale=1.0">  
+    <link rel="manifest" href="https://kt3.albecortes.com/manifest-app.json">
+
+    <!-- Primary Meta Tags -->
+    <title>Killteam BattleKit</title>
+    <meta name="title" content="Killteam 3 BattleKit">
+    <meta name="author" content="albecortes">        
+    <meta name="description" content="With this tool, you can plan your games, select your TacOps, and keep a real-time tally of the victory points for both you and your opponent. With information about your factions and your opponents.">
+    <meta name="keywords" content="Kill Team, Killteam, Scorecard, Score, Planning, Tacops, Missions">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://kt3.albecortes.com/">
+    <meta property="og:title" content="Killteam 3 BattleKit">
+    <meta property="og:description" content="With this tool, you can plan your games, select your TacOps, and keep a real-time tally of the victory points for both you and your opponent. With information about your factions and your opponents.">
+    <meta property="og:image" itemprop="image" content="https://kt3.albecortes.com/img/Kill-Team-Logo.jpeg">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://kt3.albecortes.com/">
+    <meta property="twitter:title" content="Killteam 3 BattleKit">
+    <meta property="twitter:description" content="With this tool, you can plan your games, select your TacOps, and keep a real-time tally of the victory points for both you and your opponent. With information about your factions and your opponents.">
+    <meta property="twitter:image" content="https://kt3.albecortes.com/img/Kill-Team-Logo.jpeg">
+    <meta property="twitter:card" content="summary_large_image">
+
+    <link rel="apple-touch-icon" sizes="180x180" href="https://kt3.albecortes.com/img/favicon/apple-touch-icon.png">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="#023160">
+
+    <link rel="icon" type="image/png" sizes="32x32" href="https://kt3.albecortes.com/img/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="https://kt3.albecortes.com/img/favicon/favicon-16x16.png">
+    <link rel="manifest" href="https://kt3.albecortes.com/manifest-app.json">
+    <link rel="mask-icon" href="https://kt3.albecortes.com/img/favicon/safari-pinned-tab.svg" color="#5bbad5">
+    <link rel="shortcut icon" href="https://kt3.albecortes.com/img/favicon/favicon.ico">
+    <meta name="msapplication-TileColor" content="#da532c">
+    <meta name="msapplication-config" content="./img/favicon/browserconfig.xml">
+    <meta name="theme-color" content="#023160">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com/">
+    <link rel="stylesheet" href="game_in_progress_files/css2.css" type="text/css">
+    <link rel="stylesheet" href="game_in_progress_files/bootstrap-icons.css">
+    <link rel="stylesheet" href="game_in_progress_files/bootstrap.min.css">
+    <link rel="stylesheet" href="game_in_progress_files/bootstrap-table.min.css">
+    <link rel="stylesheet" href="game_in_progress_files/nano.min.css">
+    <link rel="stylesheet" href="game_in_progress_files/viewer.min.css">
+    <link rel="stylesheet" href="game_in_progress_files/dices.css" type="text/css">
+    <link rel="stylesheet" href="game_in_progress_files/factions.css" type="text/css">
+    <link rel="stylesheet" href="game_in_progress_files/killteam.css" type="text/css">
+    <script type="text/javascript" src="game_in_progress_files/jquery-3.6.0.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
+    <script type="text/javascript" src="game_in_progress_files/jquery-ui.min.js"></script>
+    <script type="text/javascript" src="game_in_progress_files/bootstrap.bundle.min.js"></script>
+    <script type="text/javascript" src="game_in_progress_files/bootstrap-table.min.js"></script>        
+    <script type="text/javascript" src="game_in_progress_files/jquery.ui.touch-punch.min.js"></script>
+    <script type="text/javascript" src="game_in_progress_files/pickr.min.js"></script>
+    <script type="text/javascript" src="game_in_progress_files/pusher.min.js"></script>
+    <script type="text/javascript" src="game_in_progress_files/chart.js"></script>
+    <script type="text/javascript" src="game_in_progress_files/viewer.min.js"></script>
+    <script type="text/javascript" src="game_in_progress_files/html2canvas.min.js"></script>
+
+
+</head>
+<body class="dark-mode" style="">
+           
+    <header id="app-header" class="navbar bd-navbar sticky-top" style="">
+        <nav class="container-fluid bd-gutter flex-wrap flex-lg-nowrap justify-content-between ps-1" aria-label="Main navigation">
+            <div class="d-flex align-items-center">
+                <div class="bd-navbar-toggle">
+                    <button class="navbar-toggler p-2" type="button" data-bs-toggle="offcanvas" data-bs-target="#bdSidebar" aria-controls="bdSidebar" aria-label="Toggle docs navigation">
+                       <i class="bi bi-list"></i>
+                    </button>
+                </div>
+                <a class="navbar-brand p-0 me-0 ms-3 mt-1 me-lg-2" href="https://kt3.albecortes.com/">
+                    Killteam 3 BattleKit                </a>
+            </div>
+            
+            <!-- Botón de cambio de modo oscuro -->
+            <div class="toggle-theme">
+                <button id="toggleDarkMode" class="btn" aria-label="Toggle dark mode" style="color: #ffffff;"><i class="bi bi-moon-stars-fill"></i></button>
+            </div>
+        </nav>
+    </header>
+
+
+    <div class="container-fluid m-0 p-0">
+        <!-- Sidebar Offcanvas -->
+        <aside class="bd-sidebar">
+            <div class="offcanvas offcanvas-start" tabindex="-1" id="bdSidebar" aria-labelledby="bdSidebarOffcanvasLabel">
+                <div class="offcanvas-header border-bottom">
+                    <h4 class="offcanvas-title" id="bdSidebarOffcanvasLabel">Killteam 3 BattleKit</h4>
+                    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                </div>
+
+                <div class="offcanvas-body">
+                    <nav class="position-relative bd-links w-100 pt-2" id="bd-docs-nav" aria-label="App menu">
+
+                        <div class="position-absolute text-end top-0 end-0">
+                            <a id="btn-paypal" href="https://paypal.me/albercortes" target="_blank"><button type="button" class="btn text-danger p-2"><i class="bi bi-cup-hot-fill"></i></button></a>
+                            <button type="button" id="btn-contact" class="btn text-primary-emphasis p-2"><i class="bi bi-envelope-paper-fill"></i></button>
+                        </div>
+
+                        <ul id="ktToolkitMainTab" class="nav nav-tabs bd-links-nav flex-column list-unstyled mb-0 pt-2 pb-3 pb-md-2 pe-lg-2 small" role="tablist">
+
+                            
+                            <!-- Opción para usuarios logueados -->
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link rounded py-2 pe-3" id="Planner-tab" data-bs-toggle="tab" data-bs-target="#planner-tab-pane" type="button" role="tab" aria-controls="planner-tab-pane" aria-selected="false" tabindex="-1">
+                                    <i class="bi bi-sort-numeric-down me-3 ms-2"></i>
+                                    Game Sequence                                </button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link rounded py-2 pe-3" id="Mission-tab" data-bs-toggle="tab" data-bs-target="#mission-tab-pane" type="button" role="tab" aria-controls="mission-tab-pane" aria-selected="false" tabindex="-1">
+                                    <i class="bi bi-map me-3 ms-2"></i>
+                                    Approved Ops.                                </button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link rounded py-2 pe-3" id="Tacops-tab" data-bs-toggle="tab" data-bs-target="#tacops-tab-pane" type="button" role="tab" aria-controls="tacops-tab-pane" aria-selected="false" tabindex="-1">
+                                    <i class="bi bi-bookmark-star me-3 ms-2"></i>
+                                    Tacops                                </button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link rounded py-2 pe-3 " id="Factions-tab" data-bs-toggle="tab" data-bs-target="#factions-tab-pane" type="button" role="tab" aria-controls="factions-tab-pane" aria-selected="false" tabindex="-1">
+                                    <i class="bi bi-person-vcard me-3 ms-2"></i>
+                                    Faction Rules                                                                    </button>
+                            </li>
+
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link rounded py-2 pe-3 " id="Ktrules-tab" data-bs-toggle="tab" data-bs-target="#ktrules-tab-pane" type="button" role="tab" aria-controls="ktrules-tab-pane" aria-selected="false" tabindex="-1">
+                                    <i class="bi bi-book me-3 ms-2"></i>
+                                    Game Rules                                                                        
+                                </button>
+                            </li>
+
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link rounded py-2 pe-3" id="Tierlist-tab" data-bs-toggle="tab" data-bs-target="#tierlist-tab-pane" type="button" role="tab" aria-controls="tierlist-tab-pane" aria-selected="false" tabindex="-1">
+                                    <i class="bi bi-star-half me-3 ms-2"></i>
+                                    See Tier list                                    <!-- <span class="badge rounded-pill text-bg-info ms-2 align-text-bottom">new</span>    -->                    
+                                </button>
+                            </li>
+
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link rounded py-2 pe-3 " id="Maps-tab" data-bs-toggle="tab" data-bs-target="#maps-tab-pane" type="button" role="tab" aria-controls="maps-tab-pane" aria-selected="false" tabindex="-1">
+                                    <i class="bi bi-bounding-box-circles me-3 ms-2"></i>
+                                    Maps                                                                    </button>
+                            </li>  
+                            
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link rounded py-2 pe-3 " id="Games-tab" data-bs-toggle="tab" data-bs-target="#games-tab-pane" type="button" role="tab" aria-controls="games-tab-pane" aria-selected="false" tabindex="-1">
+                                    <i class="bi bi-list-ol me-3 ms-2"></i>
+                                    Your Games                                                                
+                                </button>
+                            </li>
+ 
+                                                        <li class="nav-item" role="presentation">
+                                <button class="nav-link rounded py-2 pe-3 active" id="Match-tab" data-idpartida="0" data-bs-toggle="tab" data-bs-target="#match-tab-pane" type="button" role="tab" aria-controls="match-tab-pane" aria-selected="true">
+                                    <i class="bi bi-dice-5 me-3 ms-2"></i>
+                                    Game in progress                                </button>
+                            </li>      
+                            
+                            
+                            <li class="nav-item mt-5" role="presentation">
+                                <button class="nav-link rounded py-2 pe-3 " id="Dashboard-tab" data-bs-toggle="tab" data-bs-target="#dashboard-tab-pane" type="button" role="tab" aria-controls="dashboard-tab-pane" aria-selected="false" tabindex="-1">
+                                    <i class="bi bi-grid-1x2 me-3 ms-2"></i>
+                                    Dashboard                                                                        
+                                </button>
+                            </li>
+                            <!-- Opción para usuarios logueados -->
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link rounded py-2 pe-3" id="Settings-tab" data-bs-toggle="tab" data-bs-target="#settings-tab-pane" type="button" role="tab" aria-controls="settings-tab-pane" aria-selected="false" tabindex="-1">
+                                    <i class="bi bi-gear-fill me-3 ms-2"></i>
+                                    Profile settings                                </button>
+                            </li>
+
+                            <!-- Opción para usuarios logueados -->
+                            <li class="nav-item text-start" role="presentation">
+                                <a href="https://kt3.albecortes.com/logout.php" id="logout" class="nav-link rounded py-2 pe-3" aria-selected="false" tabindex="-1" role="tab">
+                                    <i class="bi bi-x-octagon-fill me-3 ms-2"></i>
+                                    Logout                                </a>
+                            </li>
+                            
+                            <li class="nav-item mt-5 mb-5">
+                                <div class="text-start">
+                                    <div class="d-inline ms-3">
+                                                                        
+        Selecciona idioma                                    </div>
+                                    <select class="lang-flags">
+                                        <option value="es" selected="selected">🇪🇸 Español</option>
+                                        <option value="en">🇺🇸 English</option>
+                                    </select>                    
+                                </div>
+                            </li>
+                        </ul>   
+                    </nav>
+                </div>
+            </div>
+        </aside>
+
+        <main class="bd-main order-1">
+
+            <div class="tab-content" id="myTabContent">
+                <div class="tab-pane container-fluid show" id="planner-tab-pane" role="tabpanel" aria-labelledby="planner-tab" tabindex="2" style="overflow-x: hidden;"><img src="game_in_progress_files/loading.gif" style="width:200px;display: block;margin-left: auto;margin-right: auto;"></div>
+                <div class="tab-pane container-fluid fade" id="mission-tab-pane" role="tabpanel" aria-labelledby="mission-tab" tabindex="3"><img src="game_in_progress_files/loading.gif" style="width:200px;display: block;margin-left: auto;margin-right: auto;"></div>
+                <div class="tab-pane container-fluid fade" id="tacops-tab-pane" role="tabpanel" aria-labelledby="tacops-tab" tabindex="4"><img src="game_in_progress_files/loading.gif" style="width:200px;display: block;margin-left: auto;margin-right: auto;"></div>
+                <div class="tab-pane container-fluid fade" id="factions-tab-pane" role="tabpanel" aria-labelledby="factions-tab" tabindex="4"><img src="game_in_progress_files/loading.gif" style="width:200px;display: block;margin-left: auto;margin-right: auto;"></div>
+                <div class="tab-pane container-fluid show" id="games-tab-pane" role="tabpanel" aria-labelledby="games-tab" tabindex="5"><img src="game_in_progress_files/loading.gif" style="width:200px;display: block;margin-left: auto;margin-right: auto;"></div>
+                <div class="tab-pane container-fluid show" id="maps-tab-pane" role="tabpanel" aria-labelledby="maps-tab" tabindex="8"><img src="game_in_progress_files/loading.gif" style="width:200px;display: block;margin-left: auto;margin-right: auto;"></div>                   
+                <div class="tab-pane container-fluid show" id="ktrules-tab-pane" role="tabpanel" aria-labelledby="ktrules-tab" tabindex="6"><img src="game_in_progress_files/loading.gif" style="width:200px;display: block;margin-left: auto;margin-right: auto;"></div>
+                <div class="tab-pane container-fluid show" id="tierlist-tab-pane" role="tabpanel" aria-labelledby="tierlist-tab" tabindex="6"><img src="game_in_progress_files/loading.gif" style="width:200px;display: block;margin-left: auto;margin-right: auto;"></div>
+                <div class="tab-pane container-fluid show" id="settings-tab-pane" role="tabpanel" aria-labelledby="settings-tab" tabindex="8"><img src="game_in_progress_files/loading.gif" style="width:200px;display: block;margin-left: auto;margin-right: auto;"></div>                        
+                <div class="tab-pane container-fluid show" id="dashboard-tab-pane" role="tabpanel" aria-labelledby="dashboard-tab" tabindex="1"><img src="game_in_progress_files/loading.gif" style="width:200px;display: block;margin-left: auto;margin-right: auto;"></div>  
+                <div class="tab-pane fade container-fluid m-0 p-3 active show" id="match-tab-pane" role="tabpanel" aria-labelledby="match-tab" tabindex="7" style="overflow-x: hidden; height: 915px; background-color: rgb(0, 0, 0);">
+
+                    <div class="row mb-1 align-items-center tourning-point" style="border: 1px solid rgb(11, 107, 225);">
+                        <div id="title_text_board" class="col-7 col-md-3 text-center mb-md-0">
+                            <div class="label" style="color: rgb(11, 107, 225);">Turning point</div>
+                        </div>
+                        <div class="col-5 col-md-3 text-center m-auto mb-md-0 order-2 order-md-3">
+                            <div id="small-results-panel" class="small-results-container pb-2 faction-shadow">
+                                <img class="faccion_player_img_1 faccion_player_img_small" src="game_in_progress_files/inquisitorial-agent.png">
+                                <div id="tutorial_scoreboard" class="scoreboard mt-2">
+                                    <div class="digit-container">
+                                        <div class="digit" id="digit-1">0</div>
+                                    </div>
+                                    <div class="digit-separator">-</div>
+                                    <div class="digit-container">
+                                        <div class="digit" id="digit-2">0</div>
+                                    </div>
+                                </div>
+                                <img class="faccion_player_img_2 faccion_player_img_small" src="game_in_progress_files/inquisitorial-agent.png">
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-6 p-1 text-center mb-2 mb-md-0 order-3 order-md-2">
+                            <div class="btn-group-md" role="group" aria-label="Basic radio toggle button group">
+                                <button id="Pause_play" type="button" class="btn btn-primary-platform me-4" style="display: none; background-color: rgb(11, 107, 225); border: 1px solid rgb(11, 107, 225);">Pause</button>
+                                <input type="radio" class="btn-check btntp" name="btnradio" id="btnradio1" autocomplete="off" checked="checked">
+                                <label id="labelRadio1" class="btn btn-primary-platform-outline" for="btnradio1" style="color: rgb(11, 107, 225); border: 1px solid rgb(11, 107, 225);">1</label>
+                                <input type="radio" class="btn-check btntp" name="btnradio" id="btnradio2" autocomplete="off">
+                                <label class="btn btn-primary-platform-outline" for="btnradio2" style="color: rgb(11, 107, 225); border: 1px solid rgb(11, 107, 225);">2</label>
+                                <input type="radio" class="btn-check btntp" name="btnradio" id="btnradio3" autocomplete="off">
+                                <label class="btn btn-primary-platform-outline" for="btnradio3" style="color: rgb(11, 107, 225); border: 1px solid rgb(11, 107, 225);">3</label>
+                                <input type="radio" class="btn-check btntp" name="btnradio" id="btnradio4" autocomplete="off">
+                                <label class="btn btn-primary-platform-outline" for="btnradio4" style="color: rgb(11, 107, 225); border: 1px solid rgb(11, 107, 225);">4</label>
+                                <input type="radio" class="btn-check btntpEnd" name="btnradio" id="btnradio5" autocomplete="off">
+                                <label class="btn btn-primary-platform-outline" for="btnradio5" style="color: rgb(11, 107, 225); border: 1px solid rgb(11, 107, 225);">End</label>
+                                <div id="btn_features" class="btn-group ms-2">
+                                    <button type="button" class="btn btn-primary-platform-outline dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false" style="color: rgb(11, 107, 225); border: 1px solid rgb(11, 107, 225);">
+                                        <i class="bi bi-gear-fill me-1"></i>Features                                    </button>
+                                    <ul class="dropdown-game dropdown-menu">
+                                        <li><a class="dropdown-item" href="#" id="dropdown_start_tutorial"><i class="bi bi-info-square me-2"></i>Start demo</a></li>
+                                        <li><a class="dropdown-item" href="#" id="dropdown_swap_players"><i class="bi bi-arrow-left-right me-2"></i>Swap players</a></li>
+                                        <li><a class="dropdown-item" href="#" id="dropdown_clock_settings"><i class="bi bi-stopwatch me-2"></i>Clock settings</a></li>
+                                        <li><a class="dropdown-item" href="#" id="dropdown_dice_generator"><i class="bi bi-dice-5 me-2"></i>Dice roller</a></li>
+                                        <li><a class="dropdown-item" href="#" id="share_results"><i class="bi bi-share-fill me-2"></i>Share result</a></li>
+                                        <li><a class="dropdown-item bg-info-subtle text-primary" href="#" id="dropdown_finish_game"><i class="bi bi-floppy me-2"></i>Finish game</a></li>
+                                    </ul>
+                                </div>
+                                <i id="lockedGame" class="bi bi-lock text-primary ms-2 d-none"></i>
+                            </div>   
+                        </div>
+                    </div>        
+                    <div class="row mb-1">
+                        <!-- Jugador 1 -->
+                        <div id="row_player_1" class="col-12 col-sm-6">
+                            <!-- Play button, Puntos de mando y Facción  -->
+                            <div class="col-12 ps-0 text-center">                                    
+                                <div class="row">
+                                    <div class="col-12 px-0">   
+                                        <div class="hex-name p-0 panel_player_1 position-relative">
+                                            <div class="col-12 text-end time tc-player1" style="color: rgb(174, 7, 7);">    
+                                                <span id="clock_1_h">00</span> : 
+                                                <span id="clock_1_m">00</span> : 
+                                                <span id="clock_1_s">00</span>
+                                            </div>
+                                            <div id="tutorial_player_1" class="faction fw-bold bg-player1 panel_player_1 position-relative" style="background-color: rgb(174, 7, 7);">
+                                                <select id="faccion_player_1" class="form-select text-end" aria-label=".form-select-sm example">
+                                                    <option value="blank">Select a faction</option>
+                                                                                                            <optgroup label="Imperium Factions">
+                                                                                                                            <option value="intercessors">Angels of Death</option>
+                                                                                                                            <option value="battleclade">Battleclade</option>
+                                                                                                                            <option value="veteran-guardsmen">Death Korps</option>
+                                                                                                                            <option value="deathwatch">Deathwatch</option>
+                                                                                                                            <option value="elucidian-starstrider">Elucidian Starstrider</option>
+                                                                                                                            <option value="exaction-squad">Exaction Squad</option>
+                                                                                                                            <option value="hunter-clade">Hunter Clade</option>
+                                                                                                                            <option value="imperial-navy-breachers">Imperial Navy Breachers</option>
+                                                                                                                            <option value="inquisitorial-agent" selected="selected">Inquisitorial Agents</option>
+                                                                                                                            <option value="kasrkin">Kasrkin Squad</option>
+                                                                                                                            <option value="novitiates">Novitiates</option>
+                                                                                                                            <option value="phobos">Phobos Strike Team</option>
+                                                                                                                            <option value="ratling">Ratling</option>
+                                                                                                                            <option value="sanctifiers">Sanctifiers</option>
+                                                                                                                            <option value="scouts">Scouts Squad</option>
+                                                                                                                            <option value="tempestus-aquilons">Tempestus Aquilons</option>
+                                                                                                                    </optgroup>
+                                                                                                            <optgroup label="Chaos Factions">
+                                                                                                                            <option value="blooded">Blooded</option>
+                                                                                                                            <option value="chaos-cult">Chaos Cult</option>
+                                                                                                                            <option value="fellgor-ravagers">Fellgor Ravagers</option>
+                                                                                                                            <option value="gellerpox">Gellerpox Infected</option>
+                                                                                                                            <option value="goremongers">Goremongers</option>
+                                                                                                                            <option value="legionary">Legionary</option>
+                                                                                                                            <option value="nemesis-claw">Nemesis Claw</option>
+                                                                                                                            <option value="plague-marines">Plague Marines</option>
+                                                                                                                            <option value="warpcoven">Warpcoven</option>
+                                                                                                                    </optgroup>
+                                                                                                            <optgroup label="Xenos Factions">
+                                                                                                                            <option value="blades-of-khaine">Blades of Khaine</option>
+                                                                                                                            <option value="brood-brothers">Brood Brother</option>
+                                                                                                                            <option value="canoptek">Canoptek Circle</option>
+                                                                                                                            <option value="corsair-voidscarred">Corsair Voidscarred</option>
+                                                                                                                            <option value="farstalker-kinband">Farstalker Kinband</option>
+                                                                                                                            <option value="kabalite">Hand of the Archon</option>
+                                                                                                                            <option value="hearthkyn-salvager">Hearthkyn Salvager</option>
+                                                                                                                            <option value="yaegirs">Hernkyn Yaegir</option>
+                                                                                                                            <option value="hierotek">Hierotek Circle</option>
+                                                                                                                            <option value="kommandos">Kommando</option>
+                                                                                                                            <option value="mandrakes">Mandrakes</option>
+                                                                                                                            <option value="pathfinders">Pathfinders</option>
+                                                                                                                            <option value="raveners">Raveners</option>
+                                                                                                                            <option value="vespid-stingwings">Vespid Stingwing</option>
+                                                                                                                            <option value="void-dancer-troupe">Void Dancer Troupe</option>
+                                                                                                                            <option value="wrecka-krew">Wrecka Krew</option>
+                                                                                                                            <option value="wyrmblade">Wyrmblade</option>
+                                                                                                                    </optgroup>
+                                                                                                    </select>
+                                                <div class="faction-img faction-shadow start-0 position-absolute">
+                                                    <img class="faccion_player_img_1" src="game_in_progress_files/inquisitorial-agent.png">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div id="player_1" class="hex-title time_counter bg-player1 play" style="background-color: rgb(174, 7, 7);"></div>
+                                    </div>
+                                    <!-- Puntuación Crit-ops, Tac-ops y Kill-ops -->
+                                    <div class="col-1 align-items-center bg-player1 titles-player1 panel_player_1 py-2 border-bottom border-white" style="background-color: rgb(174, 7, 7);"></div>
+                                    <div class="col-11 row text-center p-0 m-0 titles-player1 panel_player_1 border-bottom border-white">
+                                        <div class="col-2 py-2 flex-grow-1 bg-player1 col-tp1" style="background-color: rgb(174, 7, 7);"><span class="tp-text illuminated" data-tp-number="1">TP1</span></div>
+                                        <div class="col-3 py-2 flex-grow-1 bg-player1" style="background-color: rgb(174, 7, 7);"><span class="tp-text" data-tp-number="2">TP2</span></div>
+                                        <div class="col-3 py-2 flex-grow-1 bg-player1" style="background-color: rgb(174, 7, 7);"><span class="tp-text" data-tp-number="3">TP3</span></div>
+                                        <div class="col-3 py-2 flex-grow-1 bg-player1" style="background-color: rgb(174, 7, 7);"><span class="tp-text" data-tp-number="4">TP4</span></div>
+                                        <div class="col-3 py-2 bg-player1 container-end-points d-none" style="background-color: rgb(174, 7, 7);">END</div>                      
+                                    </div>
+                                    <!-- Crit-Ops -->
+                                    <div class="col-1 py-2 px-0 text-center bg-player1 titles-player1 border-bottom border-white" style="background-color: rgb(174, 7, 7);">Crit</div>
+                                    <div id="critop_player_1" class="col-11 row text-center p-0 m-0 border-top border-bottom">
+                                        <div class="col-2 py-2 flex-grow-1 checkbox-group px-auto tp-grey-crossed col-tp1"></div>
+                                        <div class="col-3 py-2 flex-grow-1 checkbox-group px-auto">
+                                            <input class="point-check border-0 visible-checkbox point-check-player point-check-player1" type="checkbox" id="tp-2_critop-1_player-1">
+                                            <input class="point-check border-0 visible-checkbox point-check-player point-check-player1" type="checkbox" id="tp-2_critop-2_player-1">
+                                        </div>
+                                        <div class="col-3 py-2 flex-grow-1 checkbox-group px-auto">
+                                            <input class="point-check border-0 visible-checkbox point-check-player point-check-player1" type="checkbox" id="tp-3_critop-1_player-1">
+                                            <input class="point-check border-0 visible-checkbox point-check-player point-check-player1" type="checkbox" id="tp-3_critop-2_player-1">
+                                        </div>
+                                        <div class="col-3 py-2 flex-grow-1 checkbox-group px-auto">
+                                            <input class="point-check border-0 visible-checkbox point-check-player point-check-player1" type="checkbox" id="tp-4_critop-1_player-1">
+                                            <input class="point-check border-0 visible-checkbox point-check-player point-check-player1" type="checkbox" id="tp-4_critop-2_player-1">
+                                        </div>
+                                        <div class="col-3 container-end-points py-2 checkbox-group px-auto d-none">
+                                            <input class="point-check border-0 visible-checkbox point-check-player point-check-player1" type="checkbox" id="end_critop-1_player-1" disabled="disabled">
+                                            <input class="point-check border-0 visible-checkbox point-check-player point-check-player1" type="checkbox" id="end_critop-2_player-1" disabled="disabled">
+                                            <input class="point-check border-0 visible-checkbox point-check-player point-check-player1" type="checkbox" id="end_critop-3_player-1" disabled="disabled">
+                                        </div>
+                                    </div>
+
+                                    <!-- Tac-Ops -->
+                                    <div class="col-1 py-2 px-0 text-center bg-player1 titles-player1" style="background-color: rgb(174, 7, 7);">Tac</div>
+                                    <div id="tacop_player_1" class="col-11 row text-center p-0 m-0">
+                                        <div class="col-2 py-2 flex-grow-1 checkbox-group px-auto tp-grey-crossed col-tp1"></div>
+                                        <div class="col-3 py-2 flex-grow-1 checkbox-group px-auto">
+                                            <input class="point-check border-0 visible-checkbox point-check-player point-check-player1" type="checkbox" id="tp-2_tacop-1_player-1">
+                                            <input class="point-check border-0 visible-checkbox point-check-player point-check-player1" type="checkbox" id="tp-2_tacop-2_player-1">
+                                        </div>
+                                        <div class="col-3 py-2 flex-grow-1 checkbox-group px-auto">
+                                            <input class="point-check border-0 visible-checkbox point-check-player point-check-player1" type="checkbox" id="tp-3_tacop-1_player-1">
+                                            <input class="point-check border-0 visible-checkbox point-check-player point-check-player1" type="checkbox" id="tp-3_tacop-2_player-1">
+                                        </div>
+                                        <div class="col-3 py-2 flex-grow-1 checkbox-group px-auto">
+                                            <input class="point-check border-0 visible-checkbox point-check-player point-check-player1" type="checkbox" id="tp-4_tacop-1_player-1">
+                                            <input class="point-check border-0 visible-checkbox point-check-player point-check-player1" type="checkbox" id="tp-4_tacop-2_player-1">
+                                        </div>
+                                        <div class="col-3 container-end-points py-2 checkbox-group px-auto d-none">
+                                            <input class="point-check border-0 visible-checkbox point-check-player point-check-player1" type="checkbox" id="end_tacop-1_player-1" disabled="disabled">
+                                            <input class="point-check border-0 visible-checkbox point-check-player point-check-player1" type="checkbox" id="end_tacop-2_player-1" disabled="disabled">
+                                            <input class="point-check border-0 visible-checkbox point-check-player point-check-player1" type="checkbox" id="end_tacop-3_player-1" disabled="disabled">
+                                        </div>
+                                    </div>
+
+                                    <!-- Kill-Ops -->
+                                    <div class="col-1 py-2 px-0 text-center bg-player1 titles-player1 border-top border-white" style="background-color: rgb(174, 7, 7);">Kill</div>
+                                    <div id="killop_player_1" class="col-11 row text-center p-0 m-0 border-top border-bottom">
+                                        <div class="col-6 flex-grow-1 checkbox-group px-auto">
+                                            <input class="point-check border-0 visible-checkbox point-check-player point-check-player1" type="checkbox" id="killop-1_player-1" disabled="disabled">
+                                            <input class="point-check border-0 visible-checkbox point-check-player point-check-player1" type="checkbox" id="killop-2_player-1" disabled="disabled">
+                                            <input class="point-check border-0 visible-checkbox point-check-player point-check-player1" type="checkbox" id="killop-3_player-1" disabled="disabled">
+                                            <input class="point-check border-0 visible-checkbox point-check-player point-check-player1" type="checkbox" id="killop-4_player-1" disabled="disabled">
+                                            <input class="point-check border-0 visible-checkbox point-check-player point-check-player1" type="checkbox" id="killop-5_player-1" disabled="disabled">
+                                        </div>
+                                        <div class="col-3 flex-grow-1 py-2 checkbox-group px-auto">
+                                            <input class="point-check border-0 visible-checkbox point-check-player point-check-player1" type="checkbox" id="killop-6_player-1" disabled="disabled">
+                                        </div>
+                                        <div class="col-3 container-end-points py-2 checkbox-group px-auto d-none">
+                                            <input class="point-check border-0 visible-checkbox point-check-player point-check-player1" type="checkbox" id="end_killop-1_player-1" disabled="disabled">
+                                            <input class="point-check border-0 visible-checkbox point-check-player point-check-player1" type="checkbox" id="end_killop-2_player-1" disabled="disabled">
+                                            <input class="point-check border-0 visible-checkbox point-check-player point-check-player1" type="checkbox" id="end_killop-3_player-1" disabled="disabled">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div> 
+                            <!-- Settings del jugador 1 -->
+                            <div class="col-12 px-0 text-center mt-2 mb-4">                                    
+                                <div class="row">
+                                    <div class="col-4 ps-0">
+                                        <div id="cps_p1" class="cps position-relative p-3 border-player1 border-radius-bl" style="border: 1px solid rgb(174, 7, 7);">
+                                            <span class="title position-absolute bg-player1" style="background-color: rgb(174, 7, 7);">CP</span>
+                                            <div id="cm_player_1" class="text tc-player1 m-2" style="color: rgb(174, 7, 7);">3</div>
+                                            <span data-pm="1" class="btn-rest bg-player1 position-absolute" style="background-color: rgb(174, 7, 7);">-</span>
+                                            <span data-pm="1" class="btn-add bg-player1 position-absolute" style="background-color: rgb(174, 7, 7);">+</span>
+                                        </div>                            
+                                    </div>
+                                    <div class="col-4 ps-0">
+                                        <div id="tac_p1" class="cps position-relative border-player1" style="border: 1px solid rgb(174, 7, 7);">
+                                            <select id="tc_1" role="button" class="title tc-select bg-player1 py-2" name="tc1" style="background-color: rgb(174, 7, 7);"><optgroup label="Default"><option value="0" selected="selected">Select a tacop</option></optgroup><optgroup label="Recon"><option value="170">Flank</option><option value="173">Retrieval</option><option value="178">Scout Enemy Movement</option></optgroup><optgroup label="Seek and Destroy"><option value="189">Dominate</option><option value="192">Rout</option><option value="183">Sweep &amp; Clear</option></optgroup><optgroup label="Security"><option value="202">Envoy</option><option value="199">Martyrs</option><option value="194">Plant Banner</option></optgroup><optgroup label="Infiltration"><option value="211">Plant Devices</option><option value="216">Steal Intelligence</option><option value="205">Track Enemy</option><option value="208">Track Enemy</option></optgroup></select>  
+                                        </div> 
+                                        <div id="primary_player_1" class="prim position-relative mt-2">
+                                            <span id="prim_p1" role="button" class="title text-start position-absolute border-player1 tc-player1 py-2" style="color: rgb(174, 7, 7); border: 1px solid rgb(174, 7, 7);">
+                                                <i class="bi bi-shield-fill-exclamation alert-primary fs-4 heartbeat-icon"></i>
+                                                Primary                                            </span>
+                                            <span id="prim_p1_res" class="title position-absolute border-player1 tc-player1 py-2 d-none" style="color: rgb(174, 7, 7); border: 1px solid rgb(174, 7, 7);"></span>
+                                        </div>                               
+                                    </div>
+                                    <div id="killop_container_player_1" class="col-4 ps-0 pe-2 pe-xs-0">
+                                        <div class="cps position-relative border-player1" style="border: 1px solid rgb(174, 7, 7);">
+                                            <select id="kill_target_p1" class="title tc-select bg-player1 py-2" name="tc1" role="button" style="background-color: rgb(174, 7, 7);">
+                                              <option value="0" selected="selected">Enemy operatives</option>
+                                              <option value="5">Operatives to kill: 5</option>
+                                              <option value="6">Operatives to kill: 6</option>
+                                              <option value="7">Operatives to kill: 7</option>
+                                              <option value="8">Operatives to kill: 8</option>
+                                              <option value="9">Operatives to kill: 9</option>
+                                              <option value="10">Operatives to kill: 10</option>
+                                              <option value="11">Operatives to kill: 11</option>
+                                              <option value="12">Operatives to kill: 12</option>
+                                              <option value="13">Operatives to kill: 13</option>
+                                              <option value="14">Operatives to kill: 14</option>
+                                            </select>  
+                                        </div> 
+                                        <div id="killop_opt_player_1" class="cps prim position-relative mt-2 border-player1" style="border: 1px solid rgb(174, 7, 7);">
+                                            <span id="miniatures-title-p1" class="title position-absolute bg-white tc-player1 lh-sm py-0" style="color: rgb(174, 7, 7);">Miniatures<br>killed</span>
+                                            <div id="kill_done_count_p1" class="text tc-player1 m-2" style="color: rgb(174, 7, 7);">0</div>
+                                            <span data-pm="1" class="btn-kill-done-rest bg-player1 position-absolute" style="background-color: rgb(174, 7, 7);">-</span>
+                                            <span data-pm="1" class="btn-kill-done-add bg-player1 position-absolute" style="background-color: rgb(174, 7, 7);">+</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Jugador 2 -->
+                        <div id="row_player_2" class="col-12 col-sm-6">
+                            <!-- Play button, Puntos de mando y Facción  -->
+                            <div class="col-12 text-center p-0"> 
+                                <div class="row"> 
+                                    <div class="col-12 px-0">                                        
+                                        <div id="player_2" class="hex-title time_counter bg-player2 play" style="background-color: rgb(16, 50, 82);"></div>
+                                        <div class="hex-name p-0 panel_player_2 position-relative">
+                                            <div class="col-12 text-start time tc-player2" style="color: rgb(16, 50, 82);">    
+                                                <span id="clock_2_h">00</span> :
+                                                <span id="clock_2_m">00</span> :
+                                                <span id="clock_2_s">00</span>
+                                            </div>
+                                            <div class="faction fw-bold bg-player2 panel_player_2 position-relative" style="background-color: rgb(16, 50, 82);">
+                                                <select id="faccion_player_2" class="form-select text-start" aria-label=".form-select-sm example">
+                                                    <option value="blank">Select a faction</option>
+                                                                                                            <optgroup label="Imperium Factions">
+                                                                                                                            <option value="intercessors">Angels of Death</option>
+                                                                                                                            <option value="battleclade">Battleclade</option>
+                                                                                                                            <option value="veteran-guardsmen">Death Korps</option>
+                                                                                                                            <option value="deathwatch">Deathwatch</option>
+                                                                                                                            <option value="elucidian-starstrider">Elucidian Starstrider</option>
+                                                                                                                            <option value="exaction-squad">Exaction Squad</option>
+                                                                                                                            <option value="hunter-clade">Hunter Clade</option>
+                                                                                                                            <option value="imperial-navy-breachers">Imperial Navy Breachers</option>
+                                                                                                                            <option value="inquisitorial-agent" selected="selected">Inquisitorial Agents</option>
+                                                                                                                            <option value="kasrkin">Kasrkin Squad</option>
+                                                                                                                            <option value="novitiates">Novitiates</option>
+                                                                                                                            <option value="phobos">Phobos Strike Team</option>
+                                                                                                                            <option value="ratling">Ratling</option>
+                                                                                                                            <option value="sanctifiers">Sanctifiers</option>
+                                                                                                                            <option value="scouts">Scouts Squad</option>
+                                                                                                                            <option value="tempestus-aquilons">Tempestus Aquilons</option>
+                                                                                                                    </optgroup>
+                                                                                                            <optgroup label="Chaos Factions">
+                                                                                                                            <option value="blooded">Blooded</option>
+                                                                                                                            <option value="chaos-cult">Chaos Cult</option>
+                                                                                                                            <option value="fellgor-ravagers">Fellgor Ravagers</option>
+                                                                                                                            <option value="gellerpox">Gellerpox Infected</option>
+                                                                                                                            <option value="goremongers">Goremongers</option>
+                                                                                                                            <option value="legionary">Legionary</option>
+                                                                                                                            <option value="nemesis-claw">Nemesis Claw</option>
+                                                                                                                            <option value="plague-marines">Plague Marines</option>
+                                                                                                                            <option value="warpcoven">Warpcoven</option>
+                                                                                                                    </optgroup>
+                                                                                                            <optgroup label="Xenos Factions">
+                                                                                                                            <option value="blades-of-khaine">Blades of Khaine</option>
+                                                                                                                            <option value="brood-brothers">Brood Brother</option>
+                                                                                                                            <option value="canoptek">Canoptek Circle</option>
+                                                                                                                            <option value="corsair-voidscarred">Corsair Voidscarred</option>
+                                                                                                                            <option value="farstalker-kinband">Farstalker Kinband</option>
+                                                                                                                            <option value="kabalite">Hand of the Archon</option>
+                                                                                                                            <option value="hearthkyn-salvager">Hearthkyn Salvager</option>
+                                                                                                                            <option value="yaegirs">Hernkyn Yaegir</option>
+                                                                                                                            <option value="hierotek">Hierotek Circle</option>
+                                                                                                                            <option value="kommandos">Kommando</option>
+                                                                                                                            <option value="mandrakes">Mandrakes</option>
+                                                                                                                            <option value="pathfinders">Pathfinders</option>
+                                                                                                                            <option value="raveners">Raveners</option>
+                                                                                                                            <option value="vespid-stingwings">Vespid Stingwing</option>
+                                                                                                                            <option value="void-dancer-troupe">Void Dancer Troupe</option>
+                                                                                                                            <option value="wrecka-krew">Wrecka Krew</option>
+                                                                                                                            <option value="wyrmblade">Wyrmblade</option>
+                                                                                                                    </optgroup>
+                                                                                                    </select>
+                                                <div class="faction-img faction-shadow end-0 position-absolute">
+                                                    <img class="faccion_player_img_2" src="game_in_progress_files/inquisitorial-agent.png">
+                                                </div>                                                    
+                                            </div>
+                                        </div> 
+                                    </div>
+                                    <!-- Puntuación Crit-ops, Tac-ops y Kill-ops -->
+                            
+                                    <div class="col-1 align-items-center bg-player2 titles-player2 panel_player_2 py-2 border-bottom border-start border-white" style="background-color: rgb(16, 50, 82);"></div>
+                                    <div class="col-11 row text-center p-0 m-0 titles-player2 panel_player_2 border-bottom border-white">
+                                        <div class="col-2 py-2 flex-grow-1 bg-player2 col-tp1" style="background-color: rgb(16, 50, 82);"><span class="tp-text" data-tp-number="1">TP1</span></div>
+                                        <div class="col-3 py-2 flex-grow-1 bg-player2" style="background-color: rgb(16, 50, 82);"><span class="tp-text" data-tp-number="2">TP2</span></div>
+                                        <div class="col-3 py-2 flex-grow-1 bg-player2" style="background-color: rgb(16, 50, 82);"><span class="tp-text" data-tp-number="3">TP3</span></div>
+                                        <div class="col-3 py-2 flex-grow-1 bg-player2" style="background-color: rgb(16, 50, 82);"><span class="tp-text" data-tp-number="4">TP4</span></div>
+                                        <div class="col-3 py-2 bg-player2 container-end-points d-none" style="background-color: rgb(16, 50, 82);">END</div>                      
+                                    </div>
+                                    <!-- Crit-Ops -->
+                                    <div class="col-1 py-2 px-0 text-center bg-player2 titles-player2 border-start border-bottom border-white" style="background-color: rgb(16, 50, 82);">Crit</div>
+                                    <div class="col-11 row text-center p-0 m-0 border-top border-bottom">
+                                        <div class="col-2 py-2 flex-grow-1 px-auto tp-grey-crossed col-tp1"></div>
+                                        <div class="col-3 py-2 flex-grow-1 checkbox-group px-auto">
+                                            <input class="point-check border-0 visible-checkbox point-check-player point-check-player2" type="checkbox" id="tp-2_critop-1_player-2">
+                                            <input class="point-check border-0 visible-checkbox point-check-player point-check-player2" type="checkbox" id="tp-2_critop-2_player-2">
+                                        </div>
+                                        <div class="col-3 py-2 flex-grow-1 checkbox-group px-auto">
+                                            <input class="point-check border-0 visible-checkbox point-check-player point-check-player2" type="checkbox" id="tp-3_critop-1_player-2">
+                                            <input class="point-check border-0 visible-checkbox point-check-player point-check-player2" type="checkbox" id="tp-3_critop-2_player-2">
+                                        </div>
+                                        <div class="col-3 py-2 flex-grow-1 checkbox-group px-auto">
+                                            <input class="point-check border-0 visible-checkbox point-check-player point-check-player2" type="checkbox" id="tp-4_critop-1_player-2">
+                                            <input class="point-check border-0 visible-checkbox point-check-player point-check-player2" type="checkbox" id="tp-4_critop-2_player-2">
+                                        </div>
+                                        <div class="col-3 container-end-points py-2 checkbox-group px-auto d-none">
+                                            <input class="point-check border-0 visible-checkbox point-check-player point-check-player2" type="checkbox" id="end_critop-1_player-2" disabled="disabled">
+                                            <input class="point-check border-0 visible-checkbox point-check-player point-check-player2" type="checkbox" id="end_critop-2_player-2" disabled="disabled">
+                                            <input class="point-check border-0 visible-checkbox point-check-player point-check-player2" type="checkbox" id="end_critop-3_player-2" disabled="disabled">
+                                        </div>
+                                    </div>
+
+                                    <!-- Tac-Ops -->
+                                    <div class="col-1 py-2 px-0 text-center bg-player2 titles-player2 border-start border-white" style="background-color: rgb(16, 50, 82);">Tac</div>
+                                    <div class="col-11 row text-center p-0 m-0">
+                                        <div class="col-2 py-2 flex-grow-1 checkbox-group px-auto tp-grey-crossed col-tp1"></div>
+                                        <div class="col-3 py-2 flex-grow-1 checkbox-group px-auto">
+                                            <input class="point-check border-0 visible-checkbox point-check-player point-check-player2" type="checkbox" id="tp-2_tacop-1_player-2">
+                                            <input class="point-check border-0 visible-checkbox point-check-player point-check-player2" type="checkbox" id="tp-2_tacop-2_player-2">
+                                        </div>
+                                        <div class="col-3 flex-grow-1 py-2 checkbox-group px-auto">
+                                            <input class="point-check border-0 visible-checkbox point-check-player point-check-player2" type="checkbox" id="tp-3_tacop-1_player-2">
+                                            <input class="point-check border-0 visible-checkbox point-check-player point-check-player2" type="checkbox" id="tp-3_tacop-2_player-2">
+                                        </div>
+                                        <div class="col-3 flex-grow-1 py-2 checkbox-group px-auto">
+                                            <input class="point-check border-0 visible-checkbox point-check-player point-check-player2" type="checkbox" id="tp-4_tacop-1_player-2">
+                                            <input class="point-check border-0 visible-checkbox point-check-player point-check-player2" type="checkbox" id="tp-4_tacop-2_player-2">
+                                        </div>
+                                        <div class="col-3 container-end-points py-2 checkbox-group px-auto d-none">
+                                            <input class="point-check border-0 visible-checkbox point-check-player point-check-player2" type="checkbox" id="end_tacop-1_player-2" disabled="disabled">
+                                            <input class="point-check border-0 visible-checkbox point-check-player point-check-player2" type="checkbox" id="end_tacop-2_player-2" disabled="disabled">
+                                            <input class="point-check border-0 visible-checkbox point-check-player point-check-player2" type="checkbox" id="end_tacop-3_player-2" disabled="disabled">
+                                        </div>
+                                    </div>
+
+                                    <!-- Kill-Ops -->
+                                    <div class="col-1 py-2 px-0 text-center bg-player2 titles-player2 border-top border-start border-white" style="background-color: rgb(16, 50, 82);">Kill</div>
+                                    <div class="col-11 row text-center p-0 m-0 border-top border-bottom">
+                                        <div class="col-6 flex-grow-1 checkbox-group px-auto">
+                                            <input class="point-check border-0 visible-checkbox point-check-player point-check-player2" type="checkbox" id="killop-1_player-2" disabled="disabled">
+                                            <input class="point-check border-0 visible-checkbox point-check-player point-check-player2" type="checkbox" id="killop-2_player-2" disabled="disabled">
+                                            <input class="point-check border-0 visible-checkbox point-check-player point-check-player2" type="checkbox" id="killop-3_player-2" disabled="disabled">
+                                            <input class="point-check border-0 visible-checkbox point-check-player point-check-player2" type="checkbox" id="killop-4_player-2" disabled="disabled">
+                                            <input class="point-check border-0 visible-checkbox point-check-player point-check-player2" type="checkbox" id="killop-5_player-2" disabled="disabled">
+                                        </div>
+                                        <div class="col-3 flex-grow-1 py-2 checkbox-group px-auto">
+                                            <input class="point-check border-0 visible-checkbox point-check-player point-check-player2" type="checkbox" id="killop-6_player-2" disabled="disabled">
+                                        </div>
+                                        <div class="col-3 container-end-points py-2 checkbox-group px-auto d-none">
+                                            <input class="point-check border-0 visible-checkbox point-check-player point-check-player2" type="checkbox" id="end_killop-1_player-2" disabled="disabled">
+                                            <input class="point-check border-0 visible-checkbox point-check-player point-check-player2" type="checkbox" id="end_killop-2_player-2" disabled="disabled">
+                                            <input class="point-check border-0 visible-checkbox point-check-player point-check-player2" type="checkbox" id="end_killop-3_player-2" disabled="disabled">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div> 
+                            <!-- Settings del jugador 2 -->
+                            <div class="col-12 px-0 text-center mt-2 mb-4">                                    
+                                <div class="row">
+                                    <div class="col-4 ps-0">
+                                        <div id="cps_p2" class="cps position-relative p-3 border-player2" style="border: 1px solid rgb(16, 50, 82);">
+                                            <span class="title position-absolute bg-player2" style="background-color: rgb(16, 50, 82);">CP</span>
+                                            <div id="cm_player_2" class="text tc-player2 m-2" style="color: rgb(16, 50, 82);">3</div>
+                                            <span data-pm="2" class="btn-rest bg-player2 position-absolute" style="background-color: rgb(16, 50, 82);">-</span>
+                                            <span data-pm="2" class="btn-add bg-player2 position-absolute" style="background-color: rgb(16, 50, 82);">+</span>
+                                        </div>                            
+                                    </div>
+                                    <div class="col-4 ps-0">
+                                        <div id="tac_p2" class="cps position-relative border-player2" style="border: 1px solid rgb(16, 50, 82);">
+                                            <select id="tc_2" class="title tc-select bg-player2 py-2" name="tc1" role="button" style="background-color: rgb(16, 50, 82);"><optgroup label="Default"><option value="0" selected="selected">Select a tacop</option></optgroup><optgroup label="Recon"><option value="170">Flank</option><option value="173">Retrieval</option><option value="178">Scout Enemy Movement</option></optgroup><optgroup label="Seek and Destroy"><option value="189">Dominate</option><option value="192">Rout</option><option value="183">Sweep &amp; Clear</option></optgroup><optgroup label="Security"><option value="202">Envoy</option><option value="199">Martyrs</option><option value="194">Plant Banner</option></optgroup><optgroup label="Infiltration"><option value="211">Plant Devices</option><option value="216">Steal Intelligence</option><option value="205">Track Enemy</option><option value="208">Track Enemy</option></optgroup></select>  
+                                        </div> 
+                                        <div class="prim position-relative mt-2">
+                                            <span id="prim_p2" role="button" class="title text-start position-absolute border-player2 tc-player2 py-2" style="color: rgb(16, 50, 82); border: 1px solid rgb(16, 50, 82);">
+                                                <i class="bi bi-shield-fill-exclamation alert-primary fs-4 heartbeat-icon"></i>
+                                                Primary                                            
+                                            </span>
+                                            <span id="prim_p2_res" class="title position-absolute border-player2 tc-player2 py-2 d-none" style="color: rgb(16, 50, 82); border: 1px solid rgb(16, 50, 82);"></span>                                            
+                                        </div>   
+                                    </div>
+                                    <div id="killop_container_player_2" class="col-4 ps-0 pe-0">
+                                        <div class="cps position-relative border-player2" style="border: 1px solid rgb(16, 50, 82);">
+                                            <select id="kill_target_p2" class="title tc-select bg-player2 py-2" name="tc2" role="button" style="background-color: rgb(16, 50, 82);">
+                                              <option value="0" selected="selected">Enemy operatives</option>
+                                              <option value="5">Operatives to kill: 5</option>
+                                              <option value="6">Operatives to kill: 6</option>
+                                              <option value="7">Operatives to kill: 7</option>
+                                              <option value="8">Operatives to kill: 8</option>
+                                              <option value="9">Operatives to kill: 9</option>
+                                              <option value="10">Operatives to kill: 10</option>
+                                              <option value="11">Operatives to kill: 11</option>
+                                              <option value="12">Operatives to kill: 12</option>
+                                              <option value="13">Operatives to kill: 13</option>
+                                              <option value="14">Operatives to kill: 14</option>
+                                            </select>  
+                                        </div> 
+                                        <div class="cps prim position-relative mt-2 border-player2 border-radius-br" style="border: 1px solid rgb(16, 50, 82);">
+                                            <span id="miniatures-title-p2" class="title position-absolute bg-white tc-player2 lh-sm py-0 border-radius-br" style="color: rgb(16, 50, 82);">Miniatures<br>killed</span>
+                                            <div id="kill_done_count_p2" class="text tc-player2 m-2 border-radius-br" style="color: rgb(16, 50, 82);">0</div>
+                                            <span data-pm="2" class="btn-kill-done-rest bg-player2 position-absolute" style="background-color: rgb(16, 50, 82);">-</span>
+                                            <span data-pm="2" class="btn-kill-done-add bg-player2 position-absolute border-radius-br" style="background-color: rgb(16, 50, 82);">+</span>
+                                        </div>                       
+                                    </div>
+                                </div>
+                            </div>                               
+                        </div>    
+                    </div>
+                </div>
+            </div>         
+
+            <!-- Modals -->
+            <div id="clockModal" class="modal modal-fullscreen fade" tabindex="-1" aria-labelledby="clockModalLabel" aria-hidden="true">
+              <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                  <div class="modal-body">
+                        <div class="clockModalMsg align-items-center tc-player2" style="color: rgb(16, 50, 82);">
+                            <div class="mb-1 mb-3 fw-semibold">What type of timer do you prefer?</div>
+                            <div class="row">
+                                <div class="col text-center p-3">
+                                    <span class="p-2 tc-player1" style="color: rgb(174, 7, 7);">Stopwatch</span>
+                                    <input type="checkbox" id="clock_type"><label class="switch-label" for="clock_type">Toggle</label>
+                                    <span class="p-2 tc-security">Countdown</span>
+                                </div>
+                            </div>
+                            <div class="row d-none">
+                                <div class="col text-center p-3">
+                                    <label for="basic-url" class="form-label">Game time</label>
+                                    <input id="count-down-time" type="text" class="form-control tc-recon" placeholder="" value="55" aria-describedby="button-addon2">
+                                    <div class="form-text" id="basic-addon4">Enter a value in minutes for the time per player</div>
+                                </div>
+                            </div>                        
+                        </div>
+                  </div>
+                  <div class="modal-footer">
+                    <button id="clockModalSave" type="button" class="btn btn-sm btn-primary">Save</button>
+                    <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Close</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+        </main>
+    </div>
+
+
+    <!-- Dice generator screen -->
+    <div class="modal-dices container-fill p-0 m-0 h-100" style="display:none;">
+        <button id="close-dice-modal" type="button" class="btn ms-4 position-relative"><i class="bi bi-x-circle-fill"></i></button>
+        <div class="row p-auto m-auto">
+            <div class="col-xs-12 p-3 ps-2 pe-2 text-center">
+                <h5 class="pe-2">Digital dice roller</h5>
+                <div class="mb-1 mt-3 fw-semibold">How many dices do you want to roll?</div>
+                <div class="btn-group-md mt-2" role="group" aria-label="Basic radio toggle button group">
+                    <input type="radio" class="btn-check btndice" name="btndice" id="btndice1" autocomplete="off">
+                    <label class="btn btn-outline-primary" for="btndice1">1</label>
+                    <input type="radio" class="btn-check btndice" name="btndice" id="btndice2" autocomplete="off">
+                    <label class="btn btn-outline-primary" for="btndice2">2</label>
+                    <input type="radio" class="btn-check btndice" name="btndice" id="btndice3" autocomplete="off">
+                    <label class="btn btn-outline-primary" for="btndice3">3</label>
+                    <input type="radio" class="btn-check btndice" name="btndice" id="btndice4" autocomplete="off">
+                    <label class="btn btn-outline-primary" for="btndice4">4</label>
+                    <input type="radio" class="btn-check btndice" name="btndice" id="btndice5" autocomplete="off">
+                    <label class="btn btn-outline-primary" for="btndice5">5</label>
+                    <input type="radio" class="btn-check btndice" name="btndice" id="btndice6" autocomplete="off">
+                    <label class="btn btn-outline-primary" for="btndice6">6</label>
+                    <input type="radio" class="btn-check btndice" name="btndice" id="btndice7" autocomplete="off">
+                    <label class="btn btn-outline-primary" for="btndice7">7</label>
+                    <input type="radio" class="btn-check btndice" name="btndice" id="btndice8" autocomplete="off">
+                    <label class="btn btn-outline-primary" for="btndice8">8</label>
+                    <input type="radio" class="btn-check btndice" name="btndice" id="btndice9" autocomplete="off">
+                    <label class="btn btn-outline-primary" for="btndice9">9</label>
+                    <input type="radio" class="btn-check btndice" name="btndice" id="btndice10" autocomplete="off">
+                    <label class="btn btn-outline-primary" for="btndice10">10</label>
+                    <input type="radio" class="btn-check btndice" name="btndice" id="btndice11" autocomplete="off">
+                    <label class="btn btn-outline-primary" for="btndice11">11</label>
+                    <input type="radio" class="btn-check btndice" name="btndice" id="btndice12" autocomplete="off">
+                    <label class="btn btn-outline-primary" for="btndice12">12</label>      
+                </div>
+                <div class="btn-group-md mt-2 mb-2 text-center" role="group" aria-label="Basic radio toggle button group">
+                    <button type="button" class="btn btn-primary mt-2 btnroll disabled">Roll the dices!</button>                                         
+                    <button type="button" class="btn btn-primary mt-2 btnrollreset" style="display: none;">Reset roll</button>                                         
+                </div>                                    
+            </div>
+        </div>               
+        <div class="row p-0 m-auto">
+            <div class="col-sm-12 col-md-7 order-md-2 mb-5">
+                <div class="row p-auto m-auto">
+                    <div class="col-sm-12">
+                        <div id="dice-main-container" class="row">
+                            <div id="dice-container" class="col-12 d-flex flex-wrap justify-content-center"></div>
+                        </div>                      
+                    </div>
+                    <div id="diceNumber1" class="col-2 m-0 p-auto d-flex flex-column"></div>
+                    <div id="diceNumber2" class="col-2 m-0 p-auto d-flex flex-column"></div>
+                    <div id="diceNumber3" class="col-2 m-0 p-auto d-flex flex-column"></div>
+                    <div id="diceNumber4" class="col-2 m-0 p-auto d-flex flex-column"></div>
+                    <div id="diceNumber5" class="col-2 m-0 p-auto d-flex flex-column"></div>
+                    <div id="diceNumber6" class="col-2 m-0 p-auto d-flex flex-column"></div>                    
+                </div>
+            </div>
+            <div id="diceLog" class="col-sm-12 col-md-5 text-left order-last order-md-1">
+                <p style="padding-bottom: 2px;"><b>Dice roll history: <span class="badge badge-pill badge-primary mt-2">check statistics</span></b></p>
+            </div>
+        </div>        
+
+    </div>
+    <!-- Alert ajax results -->
+    <div id="alertsContainer"></div>
+    <!-- Tutorial modal -->
+    <div id="tutorialOverlay" style="display:none;">
+        <div id="tutorialHighlight"></div>
+        <div id="tutorialSpeechBubble" class="text-center">
+            <img id="tutorialDone" src="game_in_progress_files/marine_Book.png" class="img-fluid d-none mx-auto" style="max-width: 200px;" alt="ok">
+            <p id="tutorialText">Aquí va el texto de tu tutorial.</p>
+            <button id="nextStep" class="btn btn-primary btn-sm">Continuar</button>
+            <button id="closeTutorial" class="btn btn-secondary btn-sm d-none">Cerrar</button>
+            <button id="skipTutorial" class="btn btn-secondary btn-sm">Saltar Demo</button>
+        </div>
+    </div>
+
+    <!-- Close game modal -->
+    <div class="modal fade" id="saveGameModal" tabindex="-1" aria-labelledby="messageModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title" id="saveGameModalLabel">
+                        Save game                    </h4>
+                </div>
+                <div class="modal-body">
+                    Are you sure you want to save the game?<br>Saving 
+the game means ending it and locking editing. Once finished, you will be
+ able to re-enter this screen, but not edit the scores.                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" id="confirmSaveButton">Accept</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- End game modal -->
+    <div class="modal fade" id="endGameModal" tabindex="-1" aria-labelledby="messageModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title" id="saveGameModalLabel">
+                        Count total points                    </h4>
+                </div>
+                <div class="modal-body">
+                    Do you want to show the primary selections and count the final points?                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" id="confirmEndGame">Accept</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal contacto -->
+    <div class="modal fade" id="contactModal" tabindex="-1" aria-labelledby="contactModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title" id="contactModalLabel">Contact form</h4>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="contactForm">
+                        <div class="form-floating mb-3">
+                            <input type="text" class="form-control" id="subject" placeholder="Message subject">
+                            <label for="subject">Message subject</label>
+                        </div>
+                        <div class="form-floating mb-3">
+                            <textarea class="form-control" id="message-text" placeholder="Tell us what" s="" on="" your="" mind"="" style="height: 100px;"></textarea>
+                            <label for="message-text">Tell us what"s on your mind</label>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" id="sendEmail">Send</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal data faction -->
+    <div id="modalFactionData" class="modal-faction-data" style="background-color: rgb(0, 0, 0);">
+        <div id="modal-faction-content"></div>
+    </div>
+
+
+    <!-- Modal de iniciativa -->
+    <div class="modal fade" id="iniciativaModal" tabindex="-1" aria-labelledby="iniciativaModalLabel" style="display: none;" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title" id="iniciativaModalLabel">Who got the initiative?</h4>
+                </div>
+                <div class="modal-body">
+                    Select the player who has the initiative this turn.                    <div class="pt-3 d-flex justify-content-center">
+                        <button type="button" class="btn p-2 px-3 text-white me-2" id="player1Iniciativa" style="background-color: rgb(174, 7, 7);">Inquisitorial Agents</button>
+                        <button type="button" class="btn p-2 px-3 text-white" id="player2Iniciativa" style="background-color: rgb(16, 50, 82);">Inquisitorial Agents</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Modal de primaria -->
+    <div class="modal fade" id="primaryModal" tabindex="-1" aria-labelledby="primaryModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title" id="contactModalLabel">Choose your primary</h4>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="modal-body-p">Choose how you want to approach this match: scoring <b>CRIT OP</b>, <b>TAC OP</b> o <b>KILL OP</b>. At the end of the match, you will earn half of the Victory Points achieved from your selection, rounded up.</p>
+                    <div class="my-3 d-flex justify-content-center">
+                        <div class="btn-group btn-group-md" role="group" aria-label="Basic radio toggle button group">
+                            <input type="radio" class="btn-check" name="btnradio" id="primarySelect1" autocomplete="off">
+                            <label class="btn btn-outline-primary" for="primarySelect1">CRIT OP</label>
+
+                            <input type="radio" class="btn-check" name="btnradio" id="primarySelect2" autocomplete="off">
+                            <label class="btn btn-outline-primary" for="primarySelect2">TAC OP</label>
+
+                            <input type="radio" class="btn-check" name="btnradio" id="primarySelect3" autocomplete="off">
+                            <label class="btn btn-outline-primary" for="primarySelect3">KILL OP</label>
+                        </div>
+                    </div>
+                    <div id="text_primarySelect1" class="alert alert-info d-none py-2 mt-3" role="alert">
+                        <p class="modal-body-p"><b>CRIT OP:</b> Score VP by performing mission actions and controlling objective markers.</p>
+                    </div>
+                    <div id="text_primarySelect2" class="alert alert-info d-none py-2 mt-3" role="alert">
+                        <p class="modal-body-p"><b>TAC OP:</b> Score VP 
+from a tac op they secretly select from one of their kill team’s 
+archetypes. Each tac op specifies when it should be revealed.</p>
+                    </div>
+                    <div id="text_primarySelect3" class="alert alert-info d-none py-2 mt-3" role="alert">
+                        <p class="modal-body-p"><b>KILL OP:</b> Score VP as enemy operatives are incapacitated.</p>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" id="saveprimary">Accept</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+  
+
+<script type="text/javascript" src="game_in_progress_files/killteam.js"></script>
+<script type="text/javascript" src="game_in_progress_files/kt_ajax.js"></script>
+<script type="text/javascript" src="game_in_progress_files/dices.js"></script>
+<script type="text/javascript" src="game_in_progress_files/tutorial.js"></script>
+<script type="text/javascript" src="game_in_progress_files/factions.js"></script>
+<script type="text/javascript" src="game_in_progress_files/ktrules.js"></script>
+<script type="text/javascript" src="game_in_progress_files/games_ajax.js"></script>
+<script type="text/javascript" src="game_in_progress_files/tierlist.js"></script>
+<script type="text/javascript" src="game_in_progress_files/maps_ajax.js"></script>
+<script type="text/javascript" src="game_in_progress_files/maps_creator.js"></script>
+
+<script type="text/javascript">
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('/serviceworker.js')
+            .then(function(registration) {
+                console.log('Service Worker registrado con éxito');
+            })
+            .catch(function(error) {
+                console.error('Error al registrar el Service Worker:', error);
+            });
+    }
+</script>
+
+
+</body></html>

@@ -195,3 +195,56 @@ body.dark-mode .card-footer {
 body.dark-mode .faction {
     color: #ff85c6;
 }
+.scoreboard {
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    font-size: 2rem;
+    line-height: 1;
+}
+
+.digit-container {
+    display: inline-block;
+    min-width: 1.5em;
+    text-align: center;
+}
+
+.digit {
+    display: inline-block;
+    background: linear-gradient(145deg, #1a1a1a, #0d0d0d);
+    color: #00ff00;
+    padding: 0.25rem 0.5rem;
+    border: 2px solid #00ff00;
+    border-radius: 4px;
+    box-shadow: 0 0 10px rgba(0, 255, 0, 0.3);
+}
+
+.digit-separator {
+    display: inline-block;
+    color: #00ff00;
+    font-size: 1.5rem;
+    margin: 0 0.25rem;
+}
+
+.card {
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.gip-scoring-table th {
+    font-size: 0.875rem;
+    padding: 0.5rem;
+}
+
+.gip-scoring-table td {
+    padding: 0.5rem;
+    vertical-align: middle;
+}
+
+@media (max-width: 768px) {
+    .scoreboard {
+        font-size: 1.5rem;
+    }
+
+    .digit {
+        padding: 0.2rem 0.4rem;
+    }
+}

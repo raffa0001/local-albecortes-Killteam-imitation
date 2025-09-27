@@ -58,6 +58,16 @@
                                 <i class="bi bi-book me-2"></i> Game Rules
                             </button>
                         </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="games-tab" data-bs-toggle="pill" data-bs-target="#games-pane" type="button" role="tab">
+                                <i class="bi bi-list-ol me-2"></i> Games
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation" id="game-in-progress-nav-item" style="display: none;">
+                            <button class="nav-link" id="game-in-progress-tab" data-bs-toggle="pill" data-bs-target="#game-in-progress-pane" type="button" role="tab">
+                                <i class="bi bi-dice-5 me-2"></i> Game in Progress
+                            </button>
+                        </li>
                     </ul>
                 </div>
             </nav>
@@ -86,10 +96,10 @@
                                 <div class="timeline-content">
                                     <h5>2. Select Operatives</h5>
                                     <ul>
-                                        <li>Each player secretly selects their operatives for the battle, adhering to the selection requirements in their kill team’s rules. They then reveal their selections simultaneously.</li>
+                                        <li>Each player secretly selects their operatives for the battle, adhering to the selection requirements in their kill teamâ€™s rules. They then reveal their selections simultaneously.</li>
                                         <li>Each player secretly selects up to four equipment options. Each option cannot be selected more than once per player. They then reveal their selections simultaneously.</li>
                                         <li>Each player starts with 2CP.</li>
-                                        <li>Each player secretly selects a tac op from one of their kill team’s archetypes (Infiltration, Recon, Security or Seek & Destroy, as specified in their kill team’s rules).</li>
+                                        <li>Each player secretly selects a tac op from one of their kill teamâ€™s archetypes (Infiltration, Recon, Security or Seek & Destroy, as specified in their kill teamâ€™s rules).</li>
                                     </ul>
                                 </div>
                             </li>
@@ -98,7 +108,7 @@
                                 <div class="timeline-content">
                                     <h5>3. Set Up Operatives</h5>
                                     <ul>
-                                        <li>Each player alternates setting up an item of equipment that’s set up before the battle (ladders, etc.), starting with the player with initiative. Note: it’s item by item, not option by option.</li>
+                                        <li>Each player alternates setting up an item of equipment thatâ€™s set up before the battle (ladders, etc.), starting with the player with initiative. Note: itâ€™s item by item, not option by option.</li>
                                         <li>Each player alternates setting up one third of their kill team (rounding up), starting with the player with initiative. When a player sets up an operative, it must be wholly within their drop zone and must be given a Conceal order.</li>
                                     </ul>
                                 </div>
@@ -109,9 +119,9 @@
                                     <h5>4. Play the battle</h5>
                                     <ul>
                                         <li>To determine initiative during each turning point (including the first), the players roll off (ties are not re-rolled). Starting with the player that lost the roll-off, each player alternates either using an initiative card to alter the result of their roll or passing, until they both pass in succession.</li>
-                                        <li>If player(s) would use their kill team rules to affect the roll-off, they must do so before playing initiative cards, starting with the player that’s losing the roll-off.</li>
-                                        <li>The Re-roll initiative card allows the player to re-roll their initiative roll. The remaining initiative cards all change the player’s roll result up or down (this can take it above 6 or below 1).</li>
-                                        <li>The winner of the roll-off decides who has initiative. Except during the fourth turning point, the loser of the roll-off gains an initiative card with a value equal to the turning point. If the roll-off is a tie, the player that didn’t have initiative at that time is the winner.</li>
+                                        <li>If player(s) would use their kill team rules to affect the roll-off, they must do so before playing initiative cards, starting with the player thatâ€™s losing the roll-off.</li>
+                                        <li>The Re-roll initiative card allows the player to re-roll their initiative roll. The remaining initiative cards all change the playerâ€™s roll result up or down (this can take it above 6 or below 1).</li>
+                                        <li>The winner of the roll-off decides who has initiative. Except during the fourth turning point, the loser of the roll-off gains an initiative card with a value equal to the turning point. If the roll-off is a tie, the player that didnâ€™t have initiative at that time is the winner.</li>
                                         <li>As a <b>Strategic Gambit</b> during the first turning point, each player secretly selects one of their three operations (critical, elimination or tactical) as their primary operation. Then, each player places a card with their choice face down, or uses a die or other method to indicate it.</li>
                                         <li>Each player can score a maximum of 6VP for each operation.</li>
                                     </ul>
@@ -224,8 +234,229 @@
                             </div>
                         </div>
                     </div>
+                    <div class="tab-pane fade" id="games-pane" role="tabpanel">
+                        <h3>Games</h3>
+                        <!-- Profile Management -->
+                        <div class="row align-items-center mb-3">
+                            <div class="col-md-4">
+                                <label for="profile-select" class="form-label">Select Profile:</label>
+                                <select class="form-select" id="profile-select"></select>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="new-profile-name" class="form-label">Create New Profile:</label>
+                                <div class="input-group">
+                                    <input type="text" class="form-control" id="new-profile-name" placeholder="Profile Name">
+                                    <button class="btn btn-outline-secondary" type="button" id="create-profile-btn">Create</button>
+                                </div>
+                            </div>
+                            <div class="col-md-4 d-flex align-items-end">
+                                <button id="createGameBtn" type="button" class="btn btn-primary ms-auto" data-bs-toggle="modal" data-bs-target="#createGameModal">New Game</button>
+                            </div>
+                        </div>
+                        <hr>
+                        <!-- Games Table -->
+                        <div id="games-table-container">
+                            <table class="table table-bordered table-hover" id="gamesTable">
+                                <thead>
+                                    <tr>
+                                        <th class="text-center" style="width: 10%;"><i class="bi bi-clock-history"></i></th>
+                                        <th class="text-center">Score</th>
+                                        <th class="text-center d-none d-md-table-cell align-middle">Opponent</th>
+                                        <th class="text-center" style="width: 10%;">Res</th>
+                                        <th class="text-center" style="width: 5%;"></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Game rows will be inserted here by JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" id="game-in-progress-pane" role="tabpanel">
+                        <div class="row mb-3">
+                            <div class="col-12">
+                                <h4 class="text-center mb-3">Game In Progress</h4>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3 align-items-center">
+                            <div class="col-md-3 text-center">
+                                <h5>Turning Point</h5>
+                            </div>
+                            <div class="col-md-6 text-center">
+                                <div class="btn-group" role="group">
+                                    <input type="radio" class="btn-check btntp" name="tp-radio" id="tp-radio1" data-tp="1" autocomplete="off" checked>
+                                    <label class="btn btn-outline-primary" for="tp-radio1">TP1</label>
+                                    <input type="radio" class="btn-check btntp" name="tp-radio" id="tp-radio2" data-tp="2" autocomplete="off">
+                                    <label class="btn btn-outline-primary" for="tp-radio2">TP2</label>
+                                    <input type="radio" class="btn-check btntp" name="tp-radio" id="tp-radio3" data-tp="3" autocomplete="off">
+                                    <label class="btn btn-outline-primary" for="tp-radio3">TP3</label>
+                                    <input type="radio" class="btn-check btntp" name="tp-radio" id="tp-radio4" data-tp="4" autocomplete="off">
+                                    <label class="btn btn-outline-primary" for="tp-radio4">TP4</label>
+                                </div>
+                            </div>
+                            <div class="col-md-3 text-center">
+                                <div class="display-4 fw-bold text-primary">
+                                    <span id="gip-digit-1">0</span> - <span id="gip-digit-2">0</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <!-- Player 1 Panel -->
+                            <div class="col-md-6 mb-3">
+                                <div class="card border-primary">
+                                    <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                                        <span id="gip-player1-name">Player 1</span>
+                                        <span class="badge bg-light text-primary" id="gip-player1-faction">Faction</span>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="row mb-2">
+                                            <div class="col-6">
+                                                <label class="form-label">CP</label>
+                                                <div class="input-group input-group-sm">
+                                                    <button class="btn btn-outline-primary gip-cp-btn" data-player="1" data-amount="-1" type="button">-</button>
+                                                    <input type="number" class="form-control text-center" id="gip-player1-cp" value="0" min="0">
+                                                    <button class="btn btn-outline-primary gip-cp-btn" data-player="1" data-amount="1" type="button">+</button>
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <label class="form-label">VP</label>
+                                                <input type="number" class="form-control text-center fs-4 fw-bold" id="gip-player1-vp" value="0" min="0">
+                                            </div>
+                                        </div>
+
+                                        <hr>
+                                        <h6>Tac Ops</h6>
+                                        <select class="form-select form-select-sm mb-2 gip-tacop-select" id="gip-player1-tacop1">
+                                            <option value="">Select Tac Op 1</option>
+                                            <optgroup label="Recon"><option value="Flank">Flank</option><option value="Retrieval">Retrieval</option></optgroup>
+                                            <optgroup label="Seek and Destroy"><option value="Dominate">Dominate</option><option value="Rout">Rout</option></optgroup>
+                                        </select>
+                                        <select class="form-select form-select-sm mb-2 gip-tacop-select" id="gip-player1-tacop2">
+                                            <option value="">Select Tac Op 2</option>
+                                            <optgroup label="Security"><option value="Envoy">Envoy</option><option value="Martyrs">Martyrs</option></optgroup>
+                                        </select>
+                                        <select class="form-select form-select-sm gip-tacop-select" id="gip-player1-tacop3">
+                                            <option value="">Select Tac Op 3</option>
+                                            <optgroup label="Infiltration"><option value="Plant Devices">Plant Devices</option><option value="Steal Intelligence">Steal Intelligence</option></optgroup>
+                                        </select>
+
+                                        <hr>
+                                        <h6>Scoring</h6>
+                                        <div class="table-responsive">
+                                            <table class="table table-sm">
+                                                <tbody>
+                                                    <tr><th>TP1 Objectives</th><td><input type="checkbox" class="form-check-input gip-score-check" data-player="1" data-points="2" id="p1-tp1-obj"></td></tr>
+                                                    <tr><th>TP2 Objectives</th><td><input type="checkbox" class="form-check-input gip-score-check" data-player="1" data-points="2" id="p1-tp2-obj"></td></tr>
+                                                    <tr><th>TP3 Objectives</th><td><input type="checkbox" class="form-check-input gip-score-check" data-player="1" data-points="2" id="p1-tp3-obj"></td></tr>
+                                                    <tr><th>TP4 Objectives</th><td><input type="checkbox" class="form-check-input gip-score-check" data-player="1" data-points="2" id="p1-tp4-obj"></td></tr>
+                                                    <tr><th>Kills</th><td><input type="number" class="form-control form-control-sm gip-score-input" data-player="1" id="p1-kills" min="0" value="0"></td></tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Player 2 Panel -->
+                            <div class="col-md-6 mb-3">
+                                <div class="card border-secondary">
+                                    <div class="card-header bg-secondary text-white d-flex justify-content-between align-items-center">
+                                        <span id="gip-player2-name">Opponent</span>
+                                        <span class="badge bg-light text-dark" id="gip-player2-faction">Faction</span>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="row mb-2">
+                                            <div class="col-6">
+                                                <label class="form-label">CP</label>
+                                                <div class="input-group input-group-sm">
+                                                    <button class="btn btn-outline-secondary gip-cp-btn" data-player="2" data-amount="-1" type="button">-</button>
+                                                    <input type="number" class="form-control text-center" id="gip-player2-cp" value="0" min="0">
+                                                    <button class="btn btn-outline-secondary gip-cp-btn" data-player="2" data-amount="1" type="button">+</button>
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <label class="form-label">VP</label>
+                                                <input type="number" class="form-control text-center fs-4 fw-bold" id="gip-player2-vp" value="0" min="0">
+                                            </div>
+                                        </div>
+
+                                        <hr>
+                                        <h6>Tac Ops</h6>
+                                        <select class="form-select form-select-sm mb-2 gip-tacop-select" id="gip-player2-tacop1">
+                                            <option value="">Select Tac Op 1</option>
+                                            <optgroup label="Recon"><option value="Flank">Flank</option><option value="Retrieval">Retrieval</option></optgroup>
+                                            <optgroup label="Seek and Destroy"><option value="Dominate">Dominate</option><option value="Rout">Rout</option></optgroup>
+                                        </select>
+                                        <select class="form-select form-select-sm mb-2 gip-tacop-select" id="gip-player2-tacop2">
+                                            <option value="">Select Tac Op 2</option>
+                                            <optgroup label="Security"><option value="Envoy">Envoy</option><option value="Martyrs">Martyrs</option></optgroup>
+                                        </select>
+                                        <select class="form-select form-select-sm gip-tacop-select" id="gip-player2-tacop3">
+                                            <option value="">Select Tac Op 3</option>
+                                            <optgroup label="Infiltration"><option value="Plant Devices">Plant Devices</option><option value="Steal Intelligence">Steal Intelligence</option></optgroup>
+                                        </select>
+
+                                        <hr>
+                                        <h6>Scoring</h6>
+                                        <div class="table-responsive">
+                                            <table class="table table-sm">
+                                                <tbody>
+                                                    <tr><th>TP1 Objectives</th><td><input type="checkbox" class="form-check-input gip-score-check" data-player="2" data-points="2" id="p2-tp1-obj"></td></tr>
+                                                    <tr><th>TP2 Objectives</th><td><input type="checkbox" class="form-check-input gip-score-check" data-player="2" data-points="2" id="p2-tp2-obj"></td></tr>
+                                                    <tr><th>TP3 Objectives</th><td><input type="checkbox" class="form-check-input gip-score-check" data-player="2" data-points="2" id="p2-tp3-obj"></td></tr>
+                                                    <tr><th>TP4 Objectives</th><td><input type="checkbox" class="form-check-input gip-score-check" data-player="2" data-points="2" id="p2-tp4-obj"></td></tr>
+                                                    <tr><th>Kills</th><td><input type="number" class="form-control form-control-sm gip-score-input" data-player="2" id="p2-kills" min="0" value="0"></td></tr>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="text-center mt-3">
+                            <button type="button" class="btn btn-success btn-lg" id="finishGameBtn">
+                                <i class="bi bi-check-circle me-2"></i>Finish Game
+                            </button>
+                        </div>
+                    </div>
                 </div>
             </main>
+        </div>
+    </div>
+
+    <!-- Create Game Modal -->
+    <div class="modal fade" id="createGameModal" tabindex="-1" aria-labelledby="createGameModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="createGameModalLabel">New Game</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body mb-3">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">1. Select your faction</label>
+                        <select id="create_match_faccion_player_1" class="form-select form-select-lg">
+                            <option value="blank" selected>Select a faction</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="opponent-name" class="form-label fw-semibold">2. Opponent's Name</label>
+                        <input type="text" class="form-control" id="opponent-name" placeholder="Enter opponent's name">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">3. Select opponent's faction</label>
+                        <select id="create_match_faccion_player_2" class="form-select form-select-lg">
+                            <option value="blank" selected>Select a faction</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" id="startGameBtn">Start Game</button>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -234,5 +465,6 @@
     <!-- Custom JS -->
     <script src="script.js"></script>
     <script src="rules.js"></script>
+    <script src="games.js"></script>
 </body>
 </html>
