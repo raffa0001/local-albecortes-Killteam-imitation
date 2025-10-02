@@ -273,154 +273,271 @@
                         </div>
                     </div>
                     <div class="tab-pane fade" id="game-in-progress-pane" role="tabpanel">
-                        <div class="row mb-3">
-                            <div class="col-12">
-                                <h4 class="text-center mb-3">Game In Progress</h4>
-                            </div>
-                        </div>
+    <div class="row mb-3">
+        <div class="col-12">
+            <h4 class="text-center mb-3">Game In Progress</h4>
+        </div>
+    </div>
 
-                        <div class="row mb-3 align-items-center">
-                            <div class="col-md-3 text-center">
-                                <h5>Turning Point</h5>
+    <!-- Turning Point Selection -->
+    <div class="row mb-3">
+        <div class="col-12 text-center">
+            <div class="btn-group" role="group">
+                <input type="radio" class="btn-check" name="tp-radio" id="tp1" data-tp="1" checked>
+                <label class="btn btn-outline-primary current-tp" for="tp1">TP1</label>
+                <input type="radio" class="btn-check" name="tp-radio" id="tp2" data-tp="2">
+                <label class="btn btn-outline-primary" for="tp2">TP2</label>
+                <input type="radio" class="btn-check" name="tp-radio" id="tp3" data-tp="3">
+                <label class="btn btn-outline-primary" for="tp3">TP3</label>
+                <input type="radio" class="btn-check" name="tp-radio" id="tp4" data-tp="4">
+                <label class="btn btn-outline-primary" for="tp4">TP4</label>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scoreboard -->
+    <div class="row mb-4">
+        <div class="col-12 text-center">
+            <div style="font-size: 3rem; font-weight: bold; color: #0d6efd;">
+                <span id="player1-total-score">0</span> - <span id="player2-total-score">0</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scoring Grid -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <table class="scoring-table">
+                <thead>
+                    <tr class="turning-point-header">
+                        <td style="width: 60px;"></td>
+                        <td class="tp-column tp1-col current-tp">TP1</td>
+                        <td class="tp-column tp2-col">TP2</td>
+                        <td class="tp-column tp3-col">TP3</td>
+                        <td class="tp-column tp4-col">TP4</td>
+                        <td class="tp-column" style="min-width: 200px;">Crit Tac Kill</td>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="scoring-row">
+                        <td class="scoring-label">Crit</td>
+                        <td class="tp-column">
+                            <div style="opacity: 0.5; font-size: 12px;">Crossed</div>
+                        </td>
+                        <td class="tp-column">
+                            <div class="skull-container" data-player="1" data-category="crit" data-tp="2">
+                                <div class="skull-grid" data-skull="1"></div>
+                                <div class="skull-grid" data-skull="2"></div>
                             </div>
-                            <div class="col-md-6 text-center">
-                                <div class="btn-group" role="group">
-                                    <input type="radio" class="btn-check btntp" name="tp-radio" id="tp-radio1" data-tp="1" autocomplete="off" checked>
-                                    <label class="btn btn-outline-primary" for="tp-radio1">TP1</label>
-                                    <input type="radio" class="btn-check btntp" name="tp-radio" id="tp-radio2" data-tp="2" autocomplete="off">
-                                    <label class="btn btn-outline-primary" for="tp-radio2">TP2</label>
-                                    <input type="radio" class="btn-check btntp" name="tp-radio" id="tp-radio3" data-tp="3" autocomplete="off">
-                                    <label class="btn btn-outline-primary" for="tp-radio3">TP3</label>
-                                    <input type="radio" class="btn-check btntp" name="tp-radio" id="tp-radio4" data-tp="4" autocomplete="off">
-                                    <label class="btn btn-outline-primary" for="tp-radio4">TP4</label>
+                        </td>
+                        <td class="tp-column">
+                            <div class="skull-container" data-player="1" data-category="crit" data-tp="3">
+                                <div class="skull-grid" data-skull="1"></div>
+                                <div class="skull-grid" data-skull="2"></div>
+                            </div>
+                        </td>
+                        <td class="tp-column">
+                            <div class="skull-container" data-player="1" data-category="crit" data-tp="4">
+                                <div class="skull-grid" data-skull="1"></div>
+                                <div class="skull-grid" data-skull="2"></div>
+                            </div>
+                        </td>
+                        <td class="tp-column"></td>
+                    </tr>
+                    <tr class="scoring-row">
+                        <td class="scoring-label">Tac</td>
+                        <td class="tp-column">
+                            <div style="opacity: 0.5; font-size: 12px;">Crossed</div>
+                        </td>
+                        <td class="tp-column">
+                            <div class="skull-container" data-player="1" data-category="tac" data-tp="2">
+                                <div class="skull-grid" data-skull="1"></div>
+                                <div class="skull-grid" data-skull="2"></div>
+                            </div>
+                        </td>
+                        <td class="tp-column">
+                            <div class="skull-container" data-player="1" data-category="tac" data-tp="3">
+                                <div class="skull-grid" data-skull="1"></div>
+                                <div class="skull-grid" data-skull="2"></div>
+                            </div>
+                        </td>
+                        <td class="tp-column">
+                            <div class="skull-container" data-player="1" data-category="tac" data-tp="4">
+                                <div class="skull-grid" data-skull="1"></div>
+                                <div class="skull-grid" data-skull="2"></div>
+                            </div>
+                        </td>
+                        <td class="tp-column"></td>
+                    </tr>
+                    <tr class="scoring-row">
+                        <td class="scoring-label">Kill</td>
+                        <td class="tp-column"></td>
+                        <td class="tp-column"></td>
+                        <td class="tp-column"></td>
+                        <td class="tp-column"></td>
+                        <td class="tp-column">
+                            <div class="kill-skulls-container">
+                                <div class="kill-skulls-main">
+                                    <div class="skull-grid kill-skull" data-skull="1"></div>
+                                    <div class="skull-grid kill-skull" data-skull="2"></div>
+                                    <div class="skull-grid kill-skull" data-skull="3"></div>
+                                    <div class="skull-grid kill-skull" data-skull="4"></div>
+                                    <div class="skull-grid kill-skull" data-skull="5"></div>
+                                </div>
+                                <div class="kill-skulls-sixth">
+                                    <div class="skull-grid kill-skull-sixth" data-skull="6"></div>
                                 </div>
                             </div>
-                            <div class="col-md-3 text-center">
-                                <div class="display-4 fw-bold text-primary">
-                                    <span id="gip-digit-1">0</span> - <span id="gip-digit-2">0</span>
-                                </div>
-                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Player Sections -->
+    <div class="row">
+        <!-- Player 1 -->
+        <div class="col-md-6">
+            <div class="player-section player1-section">
+                <div class="player1-header player-header">
+                    Player 1 - Novitiates
+                </div>
+                <div class="p-3">
+                    <!-- CP Counter -->
+                    <div class="cp-container">
+                        <button class="cp-btn" onclick="adjustCP(1, -1)">-</button>
+                        <div>
+                            <div style="font-size: 14px; text-align: center;">CP</div>
+                            <div class="cp-display" id="cp-p1">3</div>
                         </div>
-
-                        <div class="row">
-                            <!-- Player 1 Panel -->
-                            <div class="col-md-6 mb-3">
-                                <div class="card border-primary">
-                                    <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
-                                        <span id="gip-player1-name">Player 1</span>
-                                        <span class="badge bg-light text-primary" id="gip-player1-faction">Faction</span>
-                                    </div>
-                                    <div class="card-body">
-                                        <div class="row mb-2">
-                                            <div class="col-6">
-                                                <label class="form-label">CP</label>
-                                                <div class="input-group input-group-sm">
-                                                    <button class="btn btn-outline-primary gip-cp-btn" data-player="1" data-amount="-1" type="button">-</button>
-                                                    <input type="number" class="form-control text-center" id="gip-player1-cp" value="0" min="0">
-                                                    <button class="btn btn-outline-primary gip-cp-btn" data-player="1" data-amount="1" type="button">+</button>
-                                                </div>
-                                            </div>
-                                            <div class="col-6">
-                                                <label class="form-label">VP</label>
-                                                <input type="number" class="form-control text-center fs-4 fw-bold" id="gip-player1-vp" value="0" min="0">
-                                            </div>
-                                        </div>
-
-                                        <hr>
-                                        <h6>Tac Ops</h6>
-                                        <select class="form-select form-select-sm mb-2 gip-tacop-select" id="gip-player1-tacop1">
-                                            <option value="">Select Tac Op 1</option>
-                                            <optgroup label="Recon"><option value="Flank">Flank</option><option value="Retrieval">Retrieval</option></optgroup>
-                                            <optgroup label="Seek and Destroy"><option value="Dominate">Dominate</option><option value="Rout">Rout</option></optgroup>
-                                        </select>
-                                        <select class="form-select form-select-sm mb-2 gip-tacop-select" id="gip-player1-tacop2">
-                                            <option value="">Select Tac Op 2</option>
-                                            <optgroup label="Security"><option value="Envoy">Envoy</option><option value="Martyrs">Martyrs</option></optgroup>
-                                        </select>
-                                        <select class="form-select form-select-sm gip-tacop-select" id="gip-player1-tacop3">
-                                            <option value="">Select Tac Op 3</option>
-                                            <optgroup label="Infiltration"><option value="Plant Devices">Plant Devices</option><option value="Steal Intelligence">Steal Intelligence</option></optgroup>
-                                        </select>
-
-                                        <hr>
-                                        <h6>Scoring</h6>
-                                        <div class="table-responsive">
-                                            <table class="table table-sm">
-                                                <tbody>
-                                                    <tr><th>TP1 Objectives</th><td><input type="checkbox" class="form-check-input gip-score-check" data-player="1" data-points="2" id="p1-tp1-obj"></td></tr>
-                                                    <tr><th>TP2 Objectives</th><td><input type="checkbox" class="form-check-input gip-score-check" data-player="1" data-points="2" id="p1-tp2-obj"></td></tr>
-                                                    <tr><th>TP3 Objectives</th><td><input type="checkbox" class="form-check-input gip-score-check" data-player="1" data-points="2" id="p1-tp3-obj"></td></tr>
-                                                    <tr><th>TP4 Objectives</th><td><input type="checkbox" class="form-check-input gip-score-check" data-player="1" data-points="2" id="p1-tp4-obj"></td></tr>
-                                                    <tr><th>Kills</th><td><input type="number" class="form-control form-control-sm gip-score-input" data-player="1" id="p1-kills" min="0" value="0"></td></tr>
-                                                </tbody>
-                                            </table>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Player 2 Panel -->
-                            <div class="col-md-6 mb-3">
-                                <div class="card border-secondary">
-                                    <div class="card-header bg-secondary text-white d-flex justify-content-between align-items-center">
-                                        <span id="gip-player2-name">Opponent</span>
-                                        <span class="badge bg-light text-dark" id="gip-player2-faction">Faction</span>
-                                    </div>
-                                    <div class="card-body">
-                                        <div class="row mb-2">
-                                            <div class="col-6">
-                                                <label class="form-label">CP</label>
-                                                <div class="input-group input-group-sm">
-                                                    <button class="btn btn-outline-secondary gip-cp-btn" data-player="2" data-amount="-1" type="button">-</button>
-                                                    <input type="number" class="form-control text-center" id="gip-player2-cp" value="0" min="0">
-                                                    <button class="btn btn-outline-secondary gip-cp-btn" data-player="2" data-amount="1" type="button">+</button>
-                                                </div>
-                                            </div>
-                                            <div class="col-6">
-                                                <label class="form-label">VP</label>
-                                                <input type="number" class="form-control text-center fs-4 fw-bold" id="gip-player2-vp" value="0" min="0">
-                                            </div>
-                                        </div>
-
-                                        <hr>
-                                        <h6>Tac Ops</h6>
-                                        <select class="form-select form-select-sm mb-2 gip-tacop-select" id="gip-player2-tacop1">
-                                            <option value="">Select Tac Op 1</option>
-                                            <optgroup label="Recon"><option value="Flank">Flank</option><option value="Retrieval">Retrieval</option></optgroup>
-                                            <optgroup label="Seek and Destroy"><option value="Dominate">Dominate</option><option value="Rout">Rout</option></optgroup>
-                                        </select>
-                                        <select class="form-select form-select-sm mb-2 gip-tacop-select" id="gip-player2-tacop2">
-                                            <option value="">Select Tac Op 2</option>
-                                            <optgroup label="Security"><option value="Envoy">Envoy</option><option value="Martyrs">Martyrs</option></optgroup>
-                                        </select>
-                                        <select class="form-select form-select-sm gip-tacop-select" id="gip-player2-tacop3">
-                                            <option value="">Select Tac Op 3</option>
-                                            <optgroup label="Infiltration"><option value="Plant Devices">Plant Devices</option><option value="Steal Intelligence">Steal Intelligence</option></optgroup>
-                                        </select>
-
-                                        <hr>
-                                        <h6>Scoring</h6>
-                                        <div class="table-responsive">
-                                            <table class="table table-sm">
-                                                <tbody>
-                                                    <tr><th>TP1 Objectives</th><td><input type="checkbox" class="form-check-input gip-score-check" data-player="2" data-points="2" id="p2-tp1-obj"></td></tr>
-                                                    <tr><th>TP2 Objectives</th><td><input type="checkbox" class="form-check-input gip-score-check" data-player="2" data-points="2" id="p2-tp2-obj"></td></tr>
-                                                    <tr><th>TP3 Objectives</th><td><input type="checkbox" class="form-check-input gip-score-check" data-player="2" data-points="2" id="p2-tp3-obj"></td></tr>
-                                                    <tr><th>TP4 Objectives</th><td><input type="checkbox" class="form-check-input gip-score-check" data-player="2" data-points="2" id="p2-tp4-obj"></td></tr>
-                                                    <tr><th>Kills</th><td><input type="number" class="form-control form-control-sm gip-score-input" data-player="2" id="p2-kills" min="0" value="0"></td></tr>
-                                            </table>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="text-center mt-3">
-                            <button type="button" class="btn btn-success btn-lg" id="finishGameBtn">
-                                <i class="bi bi-check-circle me-2"></i>Finish Game
-                            </button>
-                        </div>
+                        <button class="cp-btn" onclick="adjustCP(1, 1)">+</button>
                     </div>
+
+                    <!-- Tac Op Selector -->
+                    <select class="tacop-select" id="tacop-p1">
+                        <option value="">Select a Tac Op</option>
+                        <optgroup label="Recon">
+                            <option value="170">Flank</option>
+                            <option value="173">Retrieval</option>
+                            <option value="178">Scout Enemy Movement</option>
+                        </optgroup>
+                        <optgroup label="Security">
+                            <option value="202">Envoy</option>
+                            <option value="199">Martyrs</option>
+                            <option value="194">Plant Banner</option>
+                        </optgroup>
+                    </select>
+
+                    <!-- Primary Selection -->
+                    <button class="primary-btn" id="primary-p1" onclick="openPrimaryModal(1)">
+                        <i class="bi bi-shield-fill-exclamation heartbeat-icon"></i> Primary
+                    </button>
+
+                    <!-- Enemy Operatives Selector -->
+                    <select class="enemy-ops-select" id="enemy-ops-p1" onchange="updateKillTarget(1)">
+                        <option value="0">Enemy operatives</option>
+                        <option value="5">Operatives to kill: 5</option>
+                        <option value="6">Operatives to kill: 6</option>
+                        <option value="7">Operatives to kill: 7</option>
+                        <option value="8">Operatives to kill: 8</option>
+                        <option value="9">Operatives to kill: 9</option>
+                        <option value="10">Operatives to kill: 10</option>
+                        <option value="11">Operatives to kill: 11</option>
+                        <option value="12">Operatives to kill: 12</option>
+                        <option value="13">Operatives to kill: 13</option>
+                        <option value="14">Operatives to kill: 14</option>
+                    </select>
+
+                    <!-- Kill Counter -->
+                    <div class="counter-container" id="kill-counter-p1" style="display: none;">
+                        <button class="counter-btn" onclick="adjustKillCount(1, -1)">-</button>
+                        <div>
+                            <div style="font-size: 12px; text-align: center;">Kills</div>
+                            <div class="counter-display" id="kill-count-p1">0</div>
+                        </div>
+                        <button class="counter-btn" onclick="adjustKillCount(1, 1)">+</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Player 2 -->
+        <div class="col-md-6">
+            <div class="player-section player2-section">
+                <div class="player2-header player-header">
+                    Player 2 - Battleclade
+                </div>
+                <div class="p-3">
+                    <!-- CP Counter -->
+                    <div class="cp-container">
+                        <button class="cp-btn" onclick="adjustCP(2, -1)">-</button>
+                        <div>
+                            <div style="font-size: 14px; text-align: center;">CP</div>
+                            <div class="cp-display" id="cp-p2">3</div>
+                        </div>
+                        <button class="cp-btn" onclick="adjustCP(2, 1)">+</button>
+                    </div>
+
+                    <!-- Tac Op Selector -->
+                    <select class="tacop-select" id="tacop-p2">
+                        <option value="">Select a Tac Op</option>
+                        <optgroup label="Recon">
+                            <option value="170">Flank</option>
+                            <option value="173">Retrieval</option>
+                            <option value="178">Scout Enemy Movement</option>
+                        </optgroup>
+                        <optgroup label="Infiltration">
+                            <option value="211">Plant Devices</option>
+                            <option value="216">Steal Intelligence</option>
+                            <option value="205">Track Enemy</option>
+                            <option value="208">Track Enemy</option>
+                        </optgroup>
+                    </select>
+
+                    <!-- Primary Selection -->
+                    <button class="primary-btn" id="primary-p2" onclick="openPrimaryModal(2)">
+                        <i class="bi bi-shield-fill-exclamation heartbeat-icon"></i> Primary
+                    </button>
+
+                    <!-- Enemy Operatives Selector -->
+                    <select class="enemy-ops-select" id="enemy-ops-p2" onchange="updateKillTarget(2)">
+                        <option value="0">Enemy operatives</option>
+                        <option value="5">Operatives to kill: 5</option>
+                        <option value="6">Operatives to kill: 6</option>
+                        <option value="7">Operatives to kill: 7</option>
+                        <option value="8">Operatives to kill: 8</option>
+                        <option value="9">Operatives to kill: 9</option>
+                        <option value="10">Operatives to kill: 10</option>
+                        <option value="11">Operatives to kill: 11</option>
+                        <option value="12">Operatives to kill: 12</option>
+                        <option value="13">Operatives to kill: 13</option>
+                        <option value="14">Operatives to kill: 14</option>
+                    </select>
+
+                    <!-- Kill Counter -->
+                    <div class="counter-container" id="kill-counter-p2" style="display: none;">
+                        <button class="counter-btn" onclick="adjustKillCount(2, -1)">-</button>
+                        <div>
+                            <div style="font-size: 12px; text-align: center;">Kills</div>
+                            <div class="counter-display" id="kill-count-p2">0</div>
+                        </div>
+                        <button class="counter-btn" onclick="adjustKillCount(2, 1)">+</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Finish Game Button -->
+    <div class="row mt-4">
+        <div class="col-12 text-center">
+            <button class="btn btn-success btn-lg" onclick="finishGame()">
+                <i class="bi bi-check-circle me-2"></i>Finish Game
+            </button>
+        </div>
+    </div>
+</div>
                 </div>
             </main>
         </div>
@@ -466,5 +583,42 @@
     <script src="script.js"></script>
     <script src="rules.js"></script>
     <script src="games.js"></script>
+    <!-- ADD this Primary Selection Modal before the closing </body> tag -->
+<div class="modal fade" id="primaryModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">Choose your primary</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-body-p">Choose how you want to approach this match: scoring <b>CRIT OP</b>, <b>TAC OP</b> or <b>KILL OP</b>. At the end of the match, you will earn half of the Victory Points achieved from your selection, rounded up.</p>
+                <div class="my-3 d-flex justify-content-center">
+                    <div class="btn-group btn-group-md" role="group">
+                        <input type="radio" class="btn-check" name="primaryRadio" id="primaryCrit" value="CRIT OP">
+                        <label class="btn btn-outline-primary" for="primaryCrit">CRIT OP</label>
+                        <input type="radio" class="btn-check" name="primaryRadio" id="primaryTac" value="TAC OP">
+                        <label class="btn btn-outline-primary" for="primaryTac">TAC OP</label>
+                        <input type="radio" class="btn-check" name="primaryRadio" id="primaryKill" value="KILL OP">
+                        <label class="btn btn-outline-primary" for="primaryKill">KILL OP</label>
+                    </div>
+                </div>
+                <div id="text_primaryCrit" class="alert alert-info d-none py-2 mt-3">
+                    <p class="modal-body-p"><b>CRIT OP:</b> Score VP by performing mission actions and controlling objective markers.</p>
+                </div>
+                <div id="text_primaryTac" class="alert alert-info d-none py-2 mt-3">
+                    <p class="modal-body-p"><b>TAC OP:</b> Score VP from a tac op they secretly select from one of their kill team's archetypes.</p>
+                </div>
+                <div id="text_primaryKill" class="alert alert-info d-none py-2 mt-3">
+                    <p class="modal-body-p"><b>KILL OP:</b> Score VP as enemy operatives are incapacitated.</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" onclick="savePrimary()">Accept</button>
+            </div>
+        </div>
+    </div>
+</div>
 </body>
 </html>

@@ -248,3 +248,234 @@ body.dark-mode .faction {
         padding: 0.2rem 0.4rem;
     }
 }
+:root {
+            --player1-color: #ae0707;
+            --player2-color: #103252;
+        }
+
+        .skull-grid {
+            display: inline-block;
+            margin: 2px;
+            width: 20px;
+            height: 20px;
+            border: 1px solid #666;
+            border-radius: 3px;
+            background: white;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.2s ease;
+        }
+
+        .skull-grid.lit-p1 {
+            background: var(--player1-color);
+            border-color: var(--player1-color);
+        }
+
+        .skull-grid.lit-p2 {
+            background: var(--player2-color);
+            border-color: var(--player2-color);
+        }
+
+        .skull-grid:before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 12px;
+            opacity: 0.7;
+        }
+
+        .skull-grid.lit-p1:before,
+        .skull-grid.lit-p2:before {
+            opacity: 1;
+            filter: brightness(0) invert(1);
+        }
+
+        .tp-column {
+            min-width: 80px;
+            text-align: center;
+            padding: 8px 4px;
+            border-right: 1px solid #dee2e6;
+        }
+
+        .tp-column:last-child {
+            border-right: none;
+        }
+
+        .scoring-row {
+            display: flex;
+            align-items: center;
+            min-height: 40px;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .scoring-label {
+            width: 60px;
+            font-weight: bold;
+            padding: 8px;
+            background: #f8f9fa;
+            border-right: 1px solid #dee2e6;
+        }
+
+        .kill-skulls-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .kill-skulls-main {
+            display: flex;
+            gap: 2px;
+        }
+
+        .kill-skulls-sixth {
+            margin-left: 20px;
+        }
+
+        .cp-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 10px 0;
+        }
+
+        .cp-btn {
+            background: #6c757d;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .cp-btn:hover {
+            background: #5a6268;
+        }
+
+        .cp-display {
+            font-size: 24px;
+            font-weight: bold;
+            min-width: 40px;
+            text-align: center;
+        }
+
+        .tacop-select {
+            width: 100%;
+            margin: 5px 0;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        .primary-btn, .enemy-ops-select {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .primary-btn:hover, .enemy-ops-select:hover {
+            background: #f8f9fa;
+        }
+
+        .counter-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 10px 0;
+        }
+
+        .counter-btn {
+            background: #6c757d;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 25px;
+            height: 25px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .counter-display {
+            font-size: 18px;
+            font-weight: bold;
+            min-width: 30px;
+            text-align: center;
+        }
+
+        .player-section {
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            margin: 10px 0;
+            background: white;
+        }
+
+        .player1-section {
+            border-color: var(--player1-color);
+        }
+
+        .player2-section {
+            border-color: var(--player2-color);
+        }
+
+        .player-header {
+            padding: 10px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .player1-header {
+            background: var(--player1-color);
+        }
+
+        .player2-header {
+            background: var(--player2-color);
+        }
+
+        .scoring-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .turning-point-header {
+            background: #e9ecef;
+            text-align: center;
+            padding: 10px;
+            font-weight: bold;
+            border-bottom: 2px solid #dee2e6;
+        }
+
+        .current-tp {
+            background: #cfe2ff !important;
+            border-color: #0d6efd !important;
+        }
+
+        body.dark-mode {
+            background-color: #212529;
+            color: #ffffff;
+        }
+
+        body.dark-mode .player-section {
+            background: #343a40;
+        }
+
+        body.dark-mode .scoring-label {
+            background: #495057;
+            color: white;
+        }
+
+        body.dark-mode .skull-grid {
+            background: #495057;
+            border-color: #666;
+        }
