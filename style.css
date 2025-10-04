@@ -684,3 +684,28 @@ body.dark-mode .faction {
         #FavTacops-switch:checked + .switch-label::after {
         transform: translateX(26px);
         }
+.crit-op[data-type="action"] {
+    border: 1px solid var(--bs-orange) !important;
+    border-radius: 5px;
+    margin-bottom: 1rem;
+}
+
+.crit-op[data-type="action"] .header {
+    background-color: var(--bs-orange);
+    color: white;
+    padding: 6px 10px 6px 6px;
+    text-transform: uppercase;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 600;
+}
+
+.crit-op[data-type="action"] .content {
+    padding: 1rem;
+}
+
+.crit-op[data-type="action"] .content em {
+    color: var(--bs-orange);
+    font-style: italic;
+}
