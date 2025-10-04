@@ -684,13 +684,23 @@ body.dark-mode .faction {
         #FavTacops-switch:checked + .switch-label::after {
         transform: translateX(26px);
         }
-.crit-op[data-type="action"] {
+.section {
+    font-weight: 500;
+    font-size: 20px;
+    margin-bottom: 5px;
+    margin-top: 15px;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--bs-dark-orange);
+    color: var(--bs-dark-orange);
+}
+
+.crit-op[data-type="action"], .tacop, .unique-actions-section {
     border: 1px solid var(--bs-orange) !important;
     border-radius: 5px;
     margin-bottom: 1rem;
 }
 
-.crit-op[data-type="action"] .header {
+.crit-op[data-type="action"] .header, .tacop .header, .unique-actions-section .header {
     background-color: var(--bs-orange);
     color: white;
     padding: 6px 10px 6px 6px;
@@ -701,11 +711,11 @@ body.dark-mode .faction {
     font-weight: 600;
 }
 
-.crit-op[data-type="action"] .content {
+.crit-op[data-type="action"] .content, .tacop .content, .unique-actions-section .content {
     padding: 1rem;
 }
 
-.crit-op[data-type="action"] .content em {
+.crit-op[data-type="action"] .content em, .tacop .content em, .unique-actions-section .content em {
     color: var(--bs-orange);
     font-style: italic;
 }
