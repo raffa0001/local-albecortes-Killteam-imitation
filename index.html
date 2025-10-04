@@ -505,7 +505,7 @@
                                 </div>
                             </div>
                             <div class="col-md-4 d-flex align-items-end">
-                                <button id="createGameBtn" type="button" class="btn btn-primary ms-auto" data-bs-toggle="modal" data-bs-target="#createGameModal">New Game</button>
+                                <button id="createGameBtn" type="button" class="btn btn-primary ms-auto">New Game</button>
                             </div>
                         </div>
                         <hr>
@@ -561,7 +561,8 @@
 
     <!-- Scoring Grid -->
     <div class="row mb-4">
-        <div class="col-12">
+        <div class="col-md-6">
+            <h5 class="text-center">Player 1</h5>
             <table class="scoring-table">
                 <thead>
                     <tr class="turning-point-header">
@@ -631,7 +632,95 @@
                         <td class="tp-column"></td>
                         <td class="tp-column"></td>
                         <td class="tp-column">
-                            <div class="kill-skulls-container">
+                            <div class="kill-skulls-container" data-player="1">
+                                <div class="kill-skulls-main">
+                                    <div class="skull-grid kill-skull" data-skull="1"></div>
+                                    <div class="skull-grid kill-skull" data-skull="2"></div>
+                                    <div class="skull-grid kill-skull" data-skull="3"></div>
+                                    <div class="skull-grid kill-skull" data-skull="4"></div>
+                                    <div class="skull-grid kill-skull" data-skull="5"></div>
+                                </div>
+                                <div class="kill-skulls-sixth">
+                                    <div class="skull-grid kill-skull-sixth" data-skull="6"></div>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="col-md-6">
+            <h5 class="text-center">Player 2</h5>
+            <table class="scoring-table">
+                <thead>
+                    <tr class="turning-point-header">
+                        <td style="width: 60px;"></td>
+                        <td class="tp-column tp1-col current-tp">TP1</td>
+                        <td class="tp-column tp2-col">TP2</td>
+                        <td class="tp-column tp3-col">TP3</td>
+                        <td class="tp-column tp4-col">TP4</td>
+                        <td class="tp-column" style="min-width: 200px;">Crit Tac Kill</td>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="scoring-row">
+                        <td class="scoring-label">Crit</td>
+                        <td class="tp-column">
+                            <div style="opacity: 0.5; font-size: 12px;">Crossed</div>
+                        </td>
+                        <td class="tp-column">
+                            <div class="skull-container" data-player="2" data-category="crit" data-tp="2">
+                                <div class="skull-grid" data-skull="1"></div>
+                                <div class="skull-grid" data-skull="2"></div>
+                            </div>
+                        </td>
+                        <td class="tp-column">
+                            <div class="skull-container" data-player="2" data-category="crit" data-tp="3">
+                                <div class="skull-grid" data-skull="1"></div>
+                                <div class="skull-grid" data-skull="2"></div>
+                            </div>
+                        </td>
+                        <td class="tp-column">
+                            <div class="skull-container" data-player="2" data-category="crit" data-tp="4">
+                                <div class="skull-grid" data-skull="1"></div>
+                                <div class="skull-grid" data-skull="2"></div>
+                            </div>
+                        </td>
+                        <td class="tp-column"></td>
+                    </tr>
+                    <tr class="scoring-row">
+                        <td class="scoring-label">Tac</td>
+                        <td class="tp-column">
+                            <div style="opacity: 0.5; font-size: 12px;">Crossed</div>
+                        </td>
+                        <td class="tp-column">
+                            <div class="skull-container" data-player="2" data-category="tac" data-tp="2">
+                                <div class="skull-grid" data-skull="1"></div>
+                                <div class="skull-grid" data-skull="2"></div>
+                            </div>
+                        </td>
+                        <td class="tp-column">
+                            <div class="skull-container" data-player="2" data-category="tac" data-tp="3">
+                                <div class="skull-grid" data-skull="1"></div>
+                                <div class="skull-grid" data-skull="2"></div>
+                            </div>
+                        </td>
+                        <td class="tp-column">
+                            <div class="skull-container" data-player="2" data-category="tac" data-tp="4">
+                                <div class="skull-grid" data-skull="1"></div>
+                                <div class="skull-grid" data-skull="2"></div>
+                            </div>
+                        </td>
+                        <td class="tp-column"></td>
+                    </tr>
+                    <tr class="scoring-row">
+                        <td class="scoring-label">Kill</td>
+                        <td class="tp-column"></td>
+                        <td class="tp-column"></td>
+                        <td class="tp-column"></td>
+                        <td class="tp-column"></td>
+                        <td class="tp-column">
+                            <div class="kill-skulls-container" data-player="2">
                                 <div class="kill-skulls-main">
                                     <div class="skull-grid kill-skull" data-skull="1"></div>
                                     <div class="skull-grid kill-skull" data-skull="2"></div>
@@ -787,7 +876,7 @@
     <!-- Finish Game Button -->
     <div class="row mt-4">
         <div class="col-12 text-center">
-            <button class="btn btn-success btn-lg" onclick="finishGame()">
+            <button id="finishGameBtn" class="btn btn-success btn-lg">
                 <i class="bi bi-check-circle me-2"></i>Finish Game
             </button>
         </div>

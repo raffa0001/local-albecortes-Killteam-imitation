@@ -479,6 +479,16 @@ body.dark-mode .faction {
             background: #495057;
             border-color: #666;
         }
+
+        body.dark-mode .skull-grid.lit-p1 {
+            background: var(--player1-color);
+            border-color: var(--player1-color);
+        }
+
+        body.dark-mode .skull-grid.lit-p2 {
+            background: var(--player2-color);
+            border-color: var(--player2-color);
+        }
         /* =================================================================== */
         /*  REVISED TacOps Card Styles (Replace the old block with this one)   */
         /* =================================================================== */

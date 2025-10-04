@@ -163,10 +163,10 @@ document.addEventListener('DOMContentLoaded', () => {
     function startGame() {
         const playerFaction = playerFactionSelect.value;
         const opponentFaction = opponentFactionSelect.value;
-        const opponentName = document.getElementById('opponent-name').value.trim() || 'Opponent';
+        const opponentName = document.getElementById('opponent-name').value.trim();
 
-        if (playerFaction === 'blank' || opponentFaction === 'blank') {
-            alert('Please select factions for both players.');
+        if (playerFaction === 'blank' || opponentFaction === 'blank' || !opponentName) {
+            alert('Please select factions for both players and enter an opponent name.');
             return;
         }
 
@@ -186,7 +186,7 @@ document.addEventListener('DOMContentLoaded', () => {
                           }
         };
 
-        saveGIPState();
+        localStorage.setItem(`kt_current_game_${currentProfile}`, JSON.stringify(currentGame));
         createGameModal.hide();
         initializeGIPView();
     }
@@ -351,7 +351,42 @@ document.addEventListener('DOMContentLoaded', () => {
     function finishGame() {
         if (!currentGame) return;
 
-        recalculateScores(); // Do a final calculation to ensure score is current
+        // Calculate final scores including primary bonuses
+        let player1Final = parseInt(document.getElementById('player1-total-score').textContent) || 0;
+        let player2Final = parseInt(document.getElementById('player2-total-score').textContent) || 0;
+        
+        if (gameState.player1.primary) {
+            let categoryScore = 0;
+            if (gameState.player1.primary === 'CRIT OP') {
+                [2, 3, 4].forEach(tp => {
+                    categoryScore += gameState.scores.player1.crit[`crit_${tp}`] || 0;
+                });
+            } else if (gameState.player1.primary === 'TAC OP') {
+                [2, 3, 4].forEach(tp => {
+                    categoryScore += gameState.scores.player1.tac[`tac_${tp}`] || 0;
+                });
+            } else if (gameState.player1.primary === 'KILL OP') {
+                categoryScore = calculateKillSkulls(gameState.player1.killTarget, gameState.player1.killCount);
+            }
+            player1Final += Math.ceil(categoryScore / 2);
+        }
+        
+        if (gameState.player2.primary) {
+            let categoryScore = 0;
+            if (gameState.player2.primary === 'CRIT OP') {
+                [2, 3, 4].forEach(tp => {
+                    categoryScore += gameState.scores.player2.crit[`crit_${tp}`] || 0;
+                });
+            } else if (gameState.player2.primary === 'TAC OP') {
+                [2, 3, 4].forEach(tp => {
+                    categoryScore += gameState.scores.player2.tac[`tac_${tp}`] || 0;
+                });
+            }
+            else if (gameState.player2.primary === 'KILL OP') {
+                categoryScore = calculateKillSkulls(gameState.player2.killTarget, gameState.player2.killCount);
+            }
+            player2Final += Math.ceil(categoryScore / 2);
+        }
 
         const finalGame = {
             id: currentGame.id,
@@ -359,8 +394,8 @@ document.addEventListener('DOMContentLoaded', () => {
             playerFaction: currentGame.playerFaction,
             opponentFaction: currentGame.opponentFaction,
             opponentName: currentGame.opponentName,
-            playerScore: parseInt(document.getElementById('gip-player1-vp').value),
-                          opponentScore: parseInt(document.getElementById('gip-player2-vp').value),
+            playerScore: player1Final,
+            opponentScore: player2Final,
         };
 
         let games = JSON.parse(localStorage.getItem(`kt_games_${currentProfile}`)) || [];
@@ -374,14 +409,41 @@ document.addEventListener('DOMContentLoaded', () => {
         gamesTab.show();
         renderGames();
 
-        alert(`Game finished and saved! Final score: ${finalGame.playerScore} - ${finalGame.opponentScore}`);
+        const result = player1Final > player2Final ? 'Player 1 Wins!' : 
+                      player2Final > player1Final ? 'Player 2 Wins!' : 
+                      'Draw!';
+
+        alert(`Game finished and saved! Final score: ${player1Final} - ${player2Final}\n\n${result}`);
     }
+
+    const createGameBtn = document.getElementById('createGameBtn');
 
     // --- Event Listeners ---
     profileSelect?.addEventListener('change', () => switchProfile(profileSelect.value));
     createProfileBtn?.addEventListener('click', createProfile);
     newProfileNameInput?.addEventListener('keypress', e => { if(e.key === 'Enter') createProfile(); });
     startGameBtn?.addEventListener('click', startGame);
+
+    createGameBtn?.addEventListener('click', () => {
+        if (currentGame) {
+            if (confirm("A game is in progress. Do you want to end it?")) {
+                if (confirm("Do you want to save the game before ending?")) {
+                    finishGame(); // This will save and clean up
+                    createGameModal.show(); // Show the modal to start a new game
+                } else {
+                    // Discard current game
+                    localStorage.removeItem(`kt_current_game_${currentProfile}`);
+                    currentGame = null;
+                    gipNavItem.style.display = 'none';
+                    gamesTab.show();
+                    createGameModal.show(); // Show the modal to start a new game
+                }
+            }
+        } else {
+            createGameModal.show();
+        }
+    });
+
     finishGameBtn?.addEventListener('click', finishGame);
 
     gamesTableBody?.addEventListener('click', e => {
@@ -454,11 +516,12 @@ function setupSkullClickHandlers() {
     document.querySelectorAll('.skull-container .skull-grid').forEach(skull => {
         skull.addEventListener('click', function() {
             const container = this.closest('.skull-container');
+            const player = container.dataset.player;
             const category = container.dataset.category;
             const tp = container.dataset.tp;
             const skullNum = parseInt(this.dataset.skull);
             
-            handleSkullClick(1, category, tp, skullNum); // Always player 1 for now
+            handleSkullClick(player, category, tp, skullNum);
         });
     });
 
@@ -500,7 +563,7 @@ function setupPrimaryModalHandlers() {
 function handleSkullClick(player, category, tp, skullNum) {
     const key = `${category}_${tp}`;
     const currentState = gameState.scores[`player${player}`][category][key] || 0;
-    const skulls = document.querySelectorAll(`.skull-container[data-category="${category}"][data-tp="${tp}"] .skull-grid`);
+    const skulls = document.querySelectorAll(`.skull-container[data-player="${player}"][data-category="${category}"][data-tp="${tp}"] .skull-grid`);
     
     if (skullNum === 1) {
         // First skull clicked
@@ -601,7 +664,7 @@ function updateKillSkulls(player) {
     let skullsToLight = calculateKillSkulls(killTarget, killCount);
     
     // Update the 5 main kill skulls
-    const mainSkulls = document.querySelectorAll('.kill-skull');
+    const mainSkulls = document.querySelectorAll(`.kill-skulls-container[data-player="${player}"] .kill-skull`);
     mainSkulls.forEach((skull, index) => {
         skull.classList.remove('lit-p1', 'lit-p2');
         if (index < skullsToLight) {
@@ -610,7 +673,7 @@ function updateKillSkulls(player) {
     });
     
     // Update the 6th skull (lights up when first skull is lit)
-    const sixthSkull = document.querySelector('.kill-skull-sixth');
+    const sixthSkull = document.querySelector(`.kill-skulls-container[data-player="${player}"] .kill-skull-sixth`);
     if (sixthSkull) {
         sixthSkull.classList.remove('lit-p1', 'lit-p2');
         if (skullsToLight > 0) {
@@ -732,50 +795,7 @@ function savePrimary() {
     }
 }
 
-function finishGame() {
-    // Calculate final scores including primary bonuses
-    let player1Final = parseInt(document.getElementById('player1-total-score').textContent) || 0;
-    let player2Final = parseInt(document.getElementById('player2-total-score').textContent) || 0;
-    
-    // Add primary bonuses (half of category score, rounded up)
-    if (gameState.player1.primary) {
-        let categoryScore = 0;
-        if (gameState.player1.primary === 'CRIT OP') {
-            [2, 3, 4].forEach(tp => {
-                categoryScore += gameState.scores.player1.crit[`crit_${tp}`] || 0;
-            });
-        } else if (gameState.player1.primary === 'TAC OP') {
-            [2, 3, 4].forEach(tp => {
-                categoryScore += gameState.scores.player1.tac[`tac_${tp}`] || 0;
-            });
-        } else if (gameState.player1.primary === 'KILL OP') {
-            categoryScore = calculateKillSkulls(gameState.player1.killTarget, gameState.player1.killCount);
-        }
-        player1Final += Math.ceil(categoryScore / 2);
-    }
-    
-    if (gameState.player2.primary) {
-        let categoryScore = 0;
-        if (gameState.player2.primary === 'CRIT OP') {
-            [2, 3, 4].forEach(tp => {
-                categoryScore += gameState.scores.player2.crit[`crit_${tp}`] || 0;
-            });
-        } else if (gameState.player2.primary === 'TAC OP') {
-            [2, 3, 4].forEach(tp => {
-                categoryScore += gameState.scores.player2.tac[`tac_${tp}`] || 0;
-            });
-        } else if (gameState.player2.primary === 'KILL OP') {
-            categoryScore = calculateKillSkulls(gameState.player2.killTarget, gameState.player2.killCount);
-        }
-        player2Final += Math.ceil(categoryScore / 2);
-    }
-    
-    const result = player1Final > player2Final ? 'Player 1 Wins!' : 
-                  player2Final > player1Final ? 'Player 2 Wins!' : 
-                  'Draw!';
-    
-    alert(`Game Finished!\n\nFinal Score: ${player1Final} - ${player2Final}\n\n${result}`);
-}
+
 
 // Handle Tac Op selection (only one can be selected)
 document.addEventListener('change', function(e) {
