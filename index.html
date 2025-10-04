@@ -141,7 +141,262 @@
                         </ul>
                     </div>
                     <div class="tab-pane fade" id="approved-ops-pane" role="tabpanel">...</div>
-                    <div class="tab-pane fade" id="tacops-pane" role="tabpanel">...</div>
+                    <div class="tab-pane fade" id="tacops-pane" role="tabpanel">
+                        <!-- TacOps Filter Controls -->
+                        <div class="row">
+                            <div class="col text-center p-3">
+                                <div class="form-control text-center p-3 border-0 bg-transparent">
+                                    <span>All</span>
+                                    <input type="checkbox" id="FavTacops-switch" class="ms-1 me-1">
+                                    <label class="switch-label" for="FavTacops-switch"></label>
+                                    <span class="p-2">Favorites</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="tacopsFilter" class="row ps-3 pe-3">
+                            <div class="col-md-6 offset-md-3 text-center p-3">
+                                <label for="tacopsFilterSelect" class="form-label">Filter by Archetype:</label>
+                                <select id="tacopsFilterSelect" class="form-select">
+                                    <option value="" selected="selected">All Archetypes</option>
+                                    <option value="security">Security</option>
+                                    <option value="seek-destroy">Seek and Destroy</option>
+                                    <option value="recon">Recon</option>
+                                    <option value="infiltration">Infiltration</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- TacOps Cards Container -->
+                        <div class="row justify-content-center">
+
+                            <!-- Recon Card -->
+                            <div class="col-xs-12 col-md-6 col-lg-4 text-center p-2 tacop-container">
+                                <div id="flank" class="tacop card recon recon-icon">
+                                    <div class="archetype position-relative">Recon<i class="gototacops bi bi-heart position-absolute"></i></div>
+                                    <div class="middle">
+                                        <h2 class="name">Flank</h2>
+                                        <div class="mission-container pt-0">
+                                            <div class="victory-points">
+                                                <div class="sub-header">Reveal</div>
+                                                As a <b>STRATEGIC GAMBIT</b>.
+                                            </div>
+                                            <div class="victory-points">
+                                                <div class="sub-header">Aditional Rules</div>
+                                                <!-- THIS IS THE CORRECTED TWO-COLUMN STRUCTURE -->
+                                                <div class="row g-3 tacop-columns">
+                                                    <div class="col-12 col-md-6">
+                                                        <p>Divide the killzone into two flanks (left and right) by drawing an imaginary line that’s just like the centreline, except it runs from the centre of each player’s killzone edge. An operative contests a flank while both wholly within it and within their opponent’s territory. Friendly operatives control a flank if the total APL stat of those contesting it is greater than that of enemy operatives.</p>
+                                                    </div>
+                                                    <div class="col-12 col-md-6 text-center">
+                                                        <img src="./resources/tacops_files/flank_tacop-1.png"" alt="Flank diagram (Recon)" class="img-fluid">
+                                                        <p class="small mt-2 mb-0">E.g., Player 1 controls this flank as the total APL of player 1’s operatives wholly within player 2’s territory is greater than that of player 2’s operatives wholly within player 1’s territory.</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="victory-points">
+                                                <div class="sub-header">Victory Points</div>
+                                                <ul>
+                                                    <li>After you reveal this op, at the end of each turning point after the first, for each flank friendly operatives control, you score 1VP.</li>
+                                                    <li>If friendly operatives also controlled that flank at the end of the previous turning point (excluding the first), you score 2VP instead.</li>
+                                                </ul>
+                                                <p>You cannot score more than 2VP from this op per turning point.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Retrieval Card -->
+                            <div class="col-xs-12 col-md-6 col-lg-4 text-center p-2 tacop-container">
+                                <div id="retrieval" class="tacop card recon recon-icon">
+                                    <div class="archetype position-relative">Recon<i class="gototacops bi bi-heart position-absolute"></i></div>
+                                    <div class="middle">
+                                        <h2 class="name">Retrieval</h2>
+                                        <div class="mission-container pt-0">
+                                            <div class="victory-points"><div class="sub-header">Reveal</div>The first time you score VP from this op.</div>
+                                            <div class="sub-header mt-3">Mission Action</div>
+                                            <div class="header"><div>Retrieve</div><div class="ap-box">1APL</div></div>
+                                            <div class="content"><ul><li><span class="icon-yes"></span>If the active operative controls an objective marker...</li><li><span class="icon-no"></span>An operative cannot perform this action...</li></ul></div>
+                                            <div class="victory-points"><div class="sub-header">Victory Points</div><ul><li>The first time each objective marker is searched... you score 1VP.</li><li>At the end of the battle, for each of your Retrieval mission markers... you score 1VP.</li></ul></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Scout Enemy Movement Card -->
+                            <div class="col-xs-12 col-md-6 col-lg-4 text-center p-2 tacop-container">
+                                <div id="scout-enemy-movement" class="tacop card recon recon-icon">
+                                    <div class="archetype position-relative">Recon<i class="gototacops bi bi-heart position-absolute"></i></div>
+                                    <div class="middle">
+                                        <h2 class="name">Scout Enemy Movement</h2>
+                                        <div class="mission-container pt-0">
+                                            <div class="victory-points"><div class="sub-header">Reveal</div>The first time a friendly operative performs the <b>Scout</b> action.</div>
+                                            <div class="sub-header mt-3">Mission Action</div>
+                                            <div class="header"><div>Scout</div><div class="ap-box">1APL</div></div>
+                                            <div class="content"><ul><li><span class="icon-yes"></span>Select one ready enemy operative visible...</li><li><span class="icon-no"></span>An operative cannot perform this action...</li></ul></div>
+                                            <div class="victory-points"><div class="sub-header">Victory Points</div><ul><li>At the end of each turning point after the first, for each monitored enemy operative... you score 1VP.</li></ul><p>You cannot score more than 2VP from this op per turning point.</p></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Sweep & Clear Card -->
+                            <div class="col-xs-12 col-md-6 col-lg-4 text-center p-2 tacop-container">
+                                <div id="sweep-clear" class="tacop card seek-destroy seek-destroy-icon">
+                                    <div class="archetype position-relative">Seek and Destroy<i class="gototacops bi bi-heart position-absolute"></i></div>
+                                    <div class="middle">
+                                        <h2 class="name">Sweep &amp; Clear</h2>
+                                        <div class="mission-container pt-0">
+                                            <div class="victory-points"><div class="sub-header">Reveal</div>The first time an enemy operative is incapacitated...</div>
+                                            <div class="victory-points"><div class="sub-header">Aditional Rules</div>When an enemy operative that contests an objective marker is incapacitated...</div>
+                                            <div class="sub-header mt-3">Mission Action</div>
+                                            <div class="header"><div>Clear</div><div class="ap-box">1APL</div></div>
+                                            <div class="content"><ul><li><span class="icon-yes"></span> An objective marker the active operative controls is cleared...</li><li><span class="icon-no"></span> An operative cannot perform this action...</li></ul></div>
+                                            <div class="victory-points"><div class="sub-header">Victory Points</div><ul><li>At the end of each turning point... if friendly operatives control any objective markers... you score 1VP.</li><li>If this is true and any of those objective markers are also <b>cleared</b>, you score 2VP instead.</li></ul><p>You cannot score more than 2VP from this op per turning point.</p></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Dominate Card -->
+                            <div class="col-xs-12 col-md-6 col-lg-4 text-center p-2 tacop-container">
+                                <div id="dominate" class="tacop card seek-destroy seek-destroy-icon">
+                                    <div class="archetype position-relative">Seek and Destroy<i class="gototacops bi bi-heart position-absolute"></i></div>
+                                    <div class="middle">
+                                        <h2 class="name">Dominate</h2>
+                                        <div class="mission-container pt-0">
+                                            <div class="victory-points"><div class="sub-header">Reveal</div>The first time an enemy operative is incapacitated by a friendly operative.</div>
+                                            <div class="victory-points"><div class="sub-header">Aditional Rules</div>Each time a friendly operative incapacitates an enemy operative...</div>
+                                            <div class="victory-points"><div class="sub-header">Victory Points</div><p>At the end of the third and fourth turning point, you can remove Dominate tokens... For each you remove, you score 1VP.</p><p>You cannot score more than 3VP from this op per turning point.</p></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Rout Card -->
+                            <div class="col-xs-12 col-md-6 col-lg-4 text-center p-2 tacop-container">
+                                <div id="rout" class="tacop card seek-destroy seek-destroy-icon">
+                                    <div class="archetype position-relative">Seek and Destroy<i class="gototacops bi bi-heart position-absolute"></i></div>
+                                    <div class="middle">
+                                        <h2 class="name">Rout</h2>
+                                        <div class="mission-container pt-0">
+                                            <div class="victory-points"><div class="sub-header">Reveal</div>The first time you score VP from this op.</div>
+                                            <div class="victory-points"><div class="sub-header">Victory Points</div><ul><li>Whenever a friendly operative incapacitates an enemy operative... you score 1VP; if... Wounds stat of 12 or more, you score 2VP instead.</li></ul><p>You cannot score more than 2VP from this op per turning point.</p></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Plant Banner Card -->
+                            <div class="col-xs-12 col-md-6 col-lg-4 text-center p-2 tacop-container">
+                                <div id="plant-banner" class="tacop card security security-icon">
+                                    <div class="archetype position-relative">Security<i class="gototacops bi bi-heart position-absolute"></i></div>
+                                    <div class="middle">
+                                        <h2 class="name">Plant Banner</h2>
+                                        <div class="mission-container pt-0">
+                                            <div class="victory-points"><div class="sub-header">Reveal</div>When you perform the <b>Plant Banner</b> action.</div>
+                                            <div class="sub-header mt-3">Mission Action</div>
+                                            <div class="header"><div>Plant Banner</div><div class="ap-box">1APL</div></div>
+                                            <div class="content"><ul><li><span class="icon-yes"></span> Place your Banner mission marker...</li><li><span class="icon-no"></span> An operative cannot perform this action...</li></ul></div>
+                                            <div class="victory-points"><div class="sub-header">Victory Points</div><ul><li>At the end of each turning point... if your Banner mission marker is wholly within your opponent’s territory... you score 1VP; if... no enemy operatives contest it, you score 2VP instead.</li></ul></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Martyrs Card -->
+                            <div class="col-xs-12 col-md-6 col-lg-4 text-center p-2 tacop-container">
+                                <div id="martyrs" class="tacop card security security-icon">
+                                    <div class="archetype position-relative">Security<i class="gototacops bi bi-heart position-absolute"></i></div>
+                                    <div class="middle">
+                                        <h2 class="name">Martyrs</h2>
+                                        <div class="mission-container pt-0">
+                                            <div class="victory-points"><div class="sub-header">Reveal</div>The first time a friendly operative is incapacitated...</div>
+                                            <div class="victory-points"><div class="sub-header">Aditional Rules</div>Whenever a friendly operative is incapacitated while contesting an objective marker...</div>
+                                            <div class="victory-points"><div class="sub-header">Victory Points</div><p>At the end of each turning point... if friendly operatives contest an objective marker... For each token you remove, you score 1VP; if friendly operatives also control that marker, you score 2VP instead.</p><p>You cannot score more than 2VP from this op per turning point.</p></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Envoy Card -->
+                            <div class="col-xs-12 col-md-6 col-lg-4 text-center p-2 tacop-container">
+                                <div id="envoy" class="tacop card security security-icon">
+                                    <div class="archetype position-relative">Security<i class="gototacops bi bi-heart position-absolute"></i></div>
+                                    <div class="middle">
+                                        <h2 class="name">Envoy</h2>
+                                        <div class="mission-container pt-0">
+                                            <div class="victory-points"><div class="sub-header">Reveal</div>The first time you select an envoy.</div>
+                                            <div class="victory-points"><div class="sub-header">Aditional Rules</div>As a <b>STRATEGIC GAMBIT</b>... select one friendly operative to be your envoy...</div>
+                                            <div class="victory-points"><div class="sub-header">Victory Points</div>At the end of each turning point... if your envoy is wholly within enemy territory... you score 1VP; if this is true and your envoy has not lost any wounds... you score 2VP instead.</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Track Enemy Card -->
+                            <div class="col-xs-12 col-md-6 col-lg-4 text-center p-2 tacop-container">
+                                <div id="track-enemy" class="tacop card infiltration infiltration-icon">
+                                    <div class="archetype position-relative">Infiltration<i class="gototacops bi bi-heart position-absolute"></i></div>
+                                    <div class="middle">
+                                        <h2 class="name">Track Enemy</h2>
+                                        <div class="mission-container pt-0">
+                                            <div class="victory-points"><div class="sub-header">Reveal</div>The first time you score VP from this op.</div>
+                                            <div class="victory-points"><div class="sub-header">Aditional Rules</div>An enemy operative is being tracked if...</div>
+                                            <div class="victory-points"><div class="sub-header">Victory Points</div>
+                                                <p>At the end of each turning point after the first:</p>
+                                                <ul>
+                                                    <li>If one enemy operative is being tracked, you score 1VP...</li>
+                                                    <li>If two or more enemy operatives are being tracked, you score 2VP.</li>
+                                                </ul>
+                                                <p>You cannot score more than 2VP from this op per turning point.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Plant Devices Card -->
+                            <div class="col-xs-12 col-md-6 col-lg-4 text-center p-2 tacop-container">
+                                <div id="plant-devices" class="tacop card infiltration infiltration-icon">
+                                    <div class="archetype position-relative">Infiltration<i class="gototacops bi bi-heart position-absolute"></i></div>
+                                    <div class="middle">
+                                        <h2 class="name">Plant Devices</h2>
+                                        <div class="mission-container pt-0">
+                                            <div class="victory-points"><div class="sub-header">Reveal</div>The first time a friendly operative performs the <b>Plant Device</b> action.</div>
+                                            <div class="sub-header mt-3">Mission Action</div>
+                                            <div class="header"><div>Plant Device</div><div class="ap-box">1APL</div></div>
+                                            <div class="content"><ul><li><span class="icon-yes"></span> One objective marker... gains one of your Device tokens.</li><li><span class="icon-no"></span> An operative cannot perform this action...</li></ul></div>
+                                            <div class="victory-points"><div class="sub-header">Victory Points</div>
+                                                <p>At the end of each turning point after the first:</p>
+                                                <ul>
+                                                    <li>If your opponent’s objective marker has one of your Device tokens, you score 1VP.</li>
+                                                    <li>For each other objective marker enemy operatives contest... you score 1VP.</li>
+                                                </ul>
+                                                <p>You cannot score more than 2VP from this op per turning point.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Steal Intelligence Card -->
+                            <div class="col-xs-12 col-md-6 col-lg-4 text-center p-2 tacop-container">
+                                <div id="steal-intelligence" class="tacop card infiltration infiltration-icon">
+                                    <div class="archetype position-relative">Infiltration<i class="gototacops bi bi-heart position-absolute"></i></div>
+                                    <div class="middle">
+                                        <h2 class="name">Steal Intelligence</h2>
+                                        <div class="mission-container pt-0">
+                                            <div class="victory-points"><div class="sub-header">Reveal</div>The first time an enemy operative is incapacitated.</div>
+                                            <div class="victory-points"><div class="sub-header">Aditional Rules</div>Whenever an enemy operative is incapacitated... place one of your Intelligence mission markers...</div>
+                                            <div class="victory-points"><div class="sub-header">Victory Points</div><p>At the end of each turning point after the first, if any friendly operatives are carrying... you score 1VP.</p><p>At the end of the battle, for each of your Intelligence mission markers... you score 1VP.</p></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div> <!-- End of TacOps Cards Container -->
+                    </div>
 
                     <!-- Faction Rules Pane -->
                     <div class="tab-pane fade show active" id="factions-pane" role="tabpanel">
@@ -583,6 +838,7 @@
     <script src="script.js"></script>
     <script src="rules.js"></script>
     <script src="games.js"></script>
+    <script src="tacops.js"></script>
     <!-- ADD this Primary Selection Modal before the closing </body> tag -->
 <div class="modal fade" id="primaryModal" tabindex="-1">
     <div class="modal-dialog">
