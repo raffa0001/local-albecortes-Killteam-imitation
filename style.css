@@ -613,13 +613,23 @@ body.dark-mode .faction {
             align-items: flex-start;
         }
 
-        .tacop .icon-yes::before, .tacop .icon-no::before {
-            font-family: 'bootstrap-icons';
-            font-size: 1.2rem;
+        .icon-yes, .icon-no {
+            display: inline-block;
+            width: 1em;
+            height: 1em;
+            background-repeat: no-repeat;
+            background-size: contain;
+            vertical-align: middle;
             margin-right: 10px;
         }
-        .tacop .icon-yes::before { content: "\F26A"; color: #198754; }
-        .tacop .icon-no::before { content: "\F62A"; color: #dc3545; }
+
+        .icon-yes {
+            background-image: url('resources/game_rules_files/yes.svg');
+        }
+
+        .icon-no {
+            background-image: url('resources/game_rules_files/no.svg');
+        }
 
         /* CSS for the two-column layout in the "Flank" card */
         .tacop-columns {
