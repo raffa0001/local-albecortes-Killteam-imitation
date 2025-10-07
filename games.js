@@ -508,6 +508,7 @@ function initializeEnhancedScoring() {
     setupPrimaryModalHandlers();
     updateKillSkulls(1);
     updateKillSkulls(2);
+    updateSixthKillSkull();
     calculateTotalScores();
 }
 
@@ -638,6 +639,7 @@ function updateKillTarget(player) {
         gameState[`player${player}`].killCount = 0;
         document.getElementById(`kill-count-p${player}`).textContent = '0';
         updateKillSkulls(player);
+        updateSixthKillSkull();
     } else {
         counter.style.display = 'none';
     }
@@ -651,6 +653,7 @@ function adjustKillCount(player, amount) {
     gameState[`player${player}`].killCount = newCount;
     document.getElementById(`kill-count-p${player}`).textContent = newCount;
     updateKillSkulls(player);
+    updateSixthKillSkull();
     calculateTotalScores();
 }
 
@@ -671,14 +674,22 @@ function updateKillSkulls(player) {
             skull.classList.add(`lit-p${player}`);
         }
     });
-    
-    // Update the 6th skull (lights up when first skull is lit)
-    const sixthSkull = document.querySelector(`.kill-skulls-container[data-player="${player}"] .kill-skull-sixth`);
-    if (sixthSkull) {
-        sixthSkull.classList.remove('lit-p1', 'lit-p2');
-        if (skullsToLight > 0) {
-            sixthSkull.classList.add(`lit-p${player}`);
-        }
+}
+
+function updateSixthKillSkull() {
+    const p1KillScore = calculateKillSkulls(gameState.player1.killTarget, gameState.player1.killCount);
+    const p2KillScore = calculateKillSkulls(gameState.player2.killTarget, gameState.player2.killCount);
+
+    const p1SixthSkull = document.querySelector('.kill-skulls-container[data-player="1"] .kill-skull-sixth');
+    const p2SixthSkull = document.querySelector('.kill-skulls-container[data-player="2"] .kill-skull-sixth');
+
+    p1SixthSkull.classList.remove('lit-p1', 'lit-p2');
+    p2SixthSkull.classList.remove('lit-p1', 'lit-p2');
+
+    if (p1KillScore > p2KillScore) {
+        p1SixthSkull.classList.add('lit-p1');
+    } else if (p2KillScore > p1KillScore) {
+        p2SixthSkull.classList.add('lit-p2');
     }
 }
 
