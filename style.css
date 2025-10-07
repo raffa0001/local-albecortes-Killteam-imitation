@@ -134,11 +134,6 @@ body.dark-mode .weapons-table th {
     width: 24px;
     height: 24px;
     vertical-align: middle;
-    /* Invert colors to make them visible in both modes */
-    filter: invert(50%);
-}
-body.dark-mode .weapon-icon {
-    filter: invert(100%);
 }
 
 .weapon-profile-row.multi-profile td:first-child {

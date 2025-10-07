@@ -463,9 +463,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 weaponProfiles.forEach(profile => {
                     const weapon = {
-                        name: profile.getAttribute('name').replace(/âŒ–|âš”/g, '').trim(),
+                        originalName: profile.getAttribute('name'),
+                        name: profile.getAttribute('name').replace(/\u2316|\u2694/g, '').trim(),
                                        stats: {},
-                                       type: profile.getAttribute('name').includes('âŒ–') ? 'ranged' : 'melee'
+                                       type: profile.getAttribute('name').includes('\u2316') ? 'ranged' : 'melee'
                     };
                     profile.querySelectorAll('characteristic').forEach(char => {
                         weapon.stats[char.getAttribute('name')] = char.textContent;
@@ -508,7 +509,22 @@ return operatives;
                 return acc;
             }, {});
 
-            const weaponsHtml = Object.entries(weaponGroups).map(([baseName, weapons]) => {
+            const weaponsHtml = Object.entries(weaponGroups)
+                .sort(([, weaponsA], [, weaponsB]) => {
+                    const nameA = weaponsA[0].originalName;
+                    const nameB = weaponsB[0].originalName;
+                    const isMeleeA = nameA.includes('\u2694');
+                    const isMeleeB = nameB.includes('\u2694');
+
+                    if (isMeleeA && !isMeleeB) {
+                        return 1;
+                    }
+                    if (!isMeleeA && isMeleeB) {
+                        return -1;
+                    }
+                    return 0;
+                })
+                .map(([baseName, weapons]) => {
                 if (weapons.length === 1) {
                     const w = weapons[0];
                     const profileNameMatch = w.name.match(/\(([^)]+)\)/);
@@ -516,14 +532,30 @@ return operatives;
             const isSubProfile = !!profileNameMatch;
 
             if (isSubProfile) {
-                return `<tr class="weapon-group-header"><td><i class="bi bi-${w.type === 'ranged' ? 'crosshair' : 'hammer'} weapon-icon"></i></td><td colspan="5">${baseName}</td></tr><tr class="weapon-profile-row multi-profile"><td></td><td class="weapon-name">${displayName}</td><td class="text-center">${w.stats.ATK || w.stats.A || '-'}</td><td class="text-center">${w.stats.HIT || w.stats['WS/BS'] || '-'}</td><td class="text-center">${w.stats.DMG || w.stats.D || '-'}</td><td>${w.stats.WR || w.stats.SR || w.stats['!'] || '-'}</td></tr>`;
+                return `<tr class="weapon-group-header"><td><img src="./resources/game_rules_files/${w.type === 'ranged' ? 'shoot.svg' : 'attack.svg'}" class="weapon-icon"></td><td colspan="5">${baseName}</td></tr><tr class="weapon-profile-row multi-profile"><td></td><td class="weapon-name">${displayName}</td><td class="text-center">${w.stats.ATK || w.stats.A || '-'}</td><td class="text-center">${w.stats.HIT || w.stats['WS/BS'] || '-'}</td><td class="text-center">${w.stats.DMG || w.stats.D || '-'}</td><td>${w.stats.WR || w.stats.SR || w.stats['!'] || '-'}</td></tr>`;
             } else {
-                return `<tr class="weapon-profile-row"><td><i class="bi bi-${w.type === 'ranged' ? 'crosshair' : 'hammer'} weapon-icon"></i></td><td class="weapon-name">${w.name}</td><td class="text-center">${w.stats.ATK || w.stats.A || '-'}</td><td class="text-center">${w.stats.HIT || w.stats['WS/BS'] || '-'}</td><td class="text-center">${w.stats.DMG || w.stats.D || '-'}</td><td>${w.stats.WR || w.stats.SR || w.stats['!'] || '-'}</td></tr>`;
+                return `<tr class="weapon-profile-row"><td><img src="./resources/game_rules_files/${w.type === 'ranged' ? 'shoot.svg' : 'attack.svg'}" class="weapon-icon"></td><td class="weapon-name">${w.name}</td><td class="text-center">${w.stats.ATK || w.stats.A || '-'}</td><td class="text-center">${w.stats.HIT || w.stats['WS/BS'] || '-'}</td><td class="text-center">${w.stats.DMG || w.stats.D || '-'}</td><td>${w.stats.WR || w.stats.SR || w.stats['!'] || '-'}</td></tr>`;
             }
                 } else {
-                    let groupHtml = `<tr class="weapon-group-header"><td><i class="bi bi-${weapons[0].type === 'ranged' ? 'crosshair' : 'hammer'} weapon-icon"></i></td><td colspan="5">${baseName} <span class="text-muted" style="font-size: 0.8em;">Select one of the profiles below to use:</span></td></tr>`;
+                    const uniqueProfiles = [];
+                    const seenProfiles = new Set();
 
                     weapons.forEach(w => {
+                        const profileString = JSON.stringify(w.stats);
+                        if (!seenProfiles.has(profileString)) {
+                            seenProfiles.add(profileString);
+                            uniqueProfiles.push(w);
+                        }
+                    });
+
+                    if (uniqueProfiles.length === 1) {
+                        const w = uniqueProfiles[0];
+                        return `<tr class="weapon-profile-row"><td><img src="./resources/game_rules_files/${w.type === 'ranged' ? 'shoot.svg' : 'attack.svg'}" class="weapon-icon"></td><td class="weapon-name">${w.name}</td><td class="text-center">${w.stats.ATK || w.stats.A || '-'}</td><td class="text-center">${w.stats.HIT || w.stats['WS/BS'] || '-'}</td><td class="text-center">${w.stats.DMG || w.stats.D || '-'}</td><td>${w.stats.WR || w.stats.SR || w.stats['!'] || '-'}</td></tr>`;
+                    }
+
+                    let groupHtml = `<tr class="weapon-group-header"><td><img src="./resources/game_rules_files/${weapons[0].type === 'ranged' ? 'shoot.svg' : 'attack.svg'}" class="weapon-icon"></td><td colspan="5">${baseName} <span class="text-muted" style="font-size: 0.8em;">Select one of the profiles below to use:</span></td></tr>`;
+
+                    uniqueProfiles.forEach(w => {
                         const profileName = w.name.match(/\(([^)]+)\)/) ? w.name.match(/\(([^)]+)\)/)[1] : w.name;
                         groupHtml += `<tr class="weapon-profile-row multi-profile"><td></td><td class="weapon-name">- ${profileName}</td><td class="text-center">${w.stats.ATK || w.stats.A || '-'}</td><td class="text-center">${w.stats.HIT || w.stats['WS/BS'] || '-'}</td><td class="text-center">${w.stats.DMG || w.stats.D || '-'}</td><td>${w.stats.WR || w.stats.SR || w.stats['!'] || '-'}</td></tr>`;
                     });
