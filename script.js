@@ -131,8 +131,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
         return `<img src="${imagePath}"
         alt="${operativeName}"
-        style="width: 100%; height: 200px; object-fit: cover; object-position: center;"
-        onerror="this.onerror=null; this.style.display='none'; this.parentElement.innerHTML='<div style=\\'height: 200px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display:flex; align-items:center; justify-content:center; color:white; font-style:italic; font-size: 1.2rem;\\'>${operativeName}</div>';">`;
+        class="header-image"
+        onerror="this.onerror=null; this.style.display='none'; this.parentElement.innerHTML='<div style=\'height: 200px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display:flex; align-items:center; justify-content:center; color:white; font-style:italic; font-size: 1.2rem;\'>${operativeName}</div>';">`;
     }
 
     // --- END OPERATIVE IMAGE FUNCTIONS ---
@@ -611,12 +611,12 @@ return operatives;
             // THIS IS THE KEY CHANGE - Using createOperativeImageHTML instead of placeholder
             return `
             <div id="operative-${op.id}" class="card-container col-12 col-lg-10 mt-4 mb-3 mx-auto">
-            <div class="card-header position-relative">${createOperativeImageHTML(op.name)}<div class="card-title"><span>${op.name}</span></div></div>
+            <div class="col-12 col-lg-7 card-header position-relative">${createOperativeImageHTML(op.name)}<div class="card-title"><span>${op.name}</span></div></div>
             <div class="card-stats d-flex flex-wrap">
-            <div class="stat-item col-6 col-md-3"><span class="stat-label">APL</span><div class="stat-icon-value"><span class="stat-icon">&#9679;</span> ${op.stats.APL || '?'}</div></div>
-            <div class="stat-item col-6 col-md-3"><span class="stat-label">Move</span><div class="stat-icon-value"><span class="stat-icon">&#9650;</span> ${op.stats.MOVE || '?'}</div></div>
-            <div class="stat-item col-6 col-md-3"><span class="stat-label">Save</span><div class="stat-icon-value"><span class="stat-icon">&#9632;</span> ${op.stats.SAVE || '?'}</div></div>
-            <div class="stat-item col-6 col-md-3"><span class="stat-label">Wounds</span><div class="stat-icon-value"><span class="stat-icon">&#10084;</span> ${op.stats.WOUNDS || '?'}</div></div>
+            <div class="stat-item col-6 col-md-3"><span class="stat-label">APL</span><div class="stat-icon-value"><img src="./resources/game_rules_files/apl.svg" class="stat-icon"> ${op.stats.APL || '?'}</div></div>
+            <div class="stat-item col-6 col-md-3"><span class="stat-label">Move</span><div class="stat-icon-value"><img src="./resources/game_rules_files/move.svg" class="stat-icon"> ${op.stats.MOVE || '?'}</div></div>
+            <div class="stat-item col-6 col-md-3"><span class="stat-label">Save</span><div class="stat-icon-value"><img src="./resources/game_rules_files/save.svg" class="stat-icon"> ${op.stats.SAVE || '?'}</div></div>
+            <div class="stat-item col-6 col-md-3"><span class="stat-label">Wounds</span><div class="stat-icon-value"><img src="./resources/game_rules_files/wounds.svg" class="stat-icon"> ${op.stats.WOUNDS || '?'}</div></div>
             </div>
             ${op.weapons.length > 0 ? `<div class="weapons-table"><table><thead><tr><th></th><th>Name</th><th class="text-center">A</th><th class="text-center">BS/WS</th><th class="text-center">D</th><th>SR</th></tr></thead><tbody>${weaponsHtml}</tbody></table></div>` : ''}
             ${op.abilities.length > 0 ? `<div class="abilities-section">${op.abilities.map(a => `<div class="ability-card"><h5>${a.name}</h5><p>${a.description}</p></div>`).join('')}</div>` : ''}
