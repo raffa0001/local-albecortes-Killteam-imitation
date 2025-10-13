@@ -92,6 +92,51 @@ document.addEventListener('DOMContentLoaded', () => {
         return key;
     }
 
+    // --- OPERATIVE IMAGE FUNCTIONS ---
+
+    /**
+     * Maps an operative name to its corresponding image filename
+     * @param {string} operativeName - The name of the operative from the datasheet
+     * @returns {string} - The image path
+     */
+    function getOperativeImagePath(operativeName) {
+        if (!operativeName) return null;
+
+        // The image files use the exact operative name with proper capitalization
+        // Examples: 'Space Marine Captain.png', 'Intercessor Sergeant.png', 'Assault Intercessor Warrior.png'
+
+        // Clean the operative name but preserve the original capitalization pattern
+        let cleanName = operativeName
+        .replace(/[^\w\s-']/g, '') // Remove special characters except spaces, hyphens, and apostrophes
+        .trim();
+
+        // Build the image path
+        let imagePath = `./resources/roster_images/${cleanName}.png`;
+
+        // Return the path - the browser will handle 404s gracefully with our onerror handler
+        return imagePath;
+    }
+
+    /**
+     * Creates an img element with fallback for missing images
+     * @param {string} operativeName - The name of the operative
+     * @returns {string} - HTML string for the image or placeholder
+     */
+    function createOperativeImageHTML(operativeName) {
+        const imagePath = getOperativeImagePath(operativeName);
+
+        if (!imagePath) {
+            return `<div style="height: 200px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display:flex; align-items:center; justify-content:center; color:white; font-style:italic; font-size: 1.2rem;">Operative Art</div>`;
+        }
+
+        return `<img src="${imagePath}"
+        alt="${operativeName}"
+        style="width: 100%; height: 200px; object-fit: cover; object-position: center;"
+        onerror="this.onerror=null; this.style.display='none'; this.parentElement.innerHTML='<div style=\\'height: 200px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display:flex; align-items:center; justify-content:center; color:white; font-style:italic; font-size: 1.2rem;\\'>${operativeName}</div>';">`;
+    }
+
+    // --- END OPERATIVE IMAGE FUNCTIONS ---
+
     async function initializeApp() {
         console.log('Initializing application...');
 
@@ -448,7 +493,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     operative.uniqueActions.push({
                         name: name,
                         cost: cost,
-                        description: actionChar.textContent.replace(/â—†/g, '<span class="text-danger">&diams;</span>').replace(/â–¶/g, '<span class="text-success">&diams;</span>')
+                        description: actionChar.textContent.replace(/Ã¢â€"â€ /g, '<span class="text-danger">&diams;</span>').replace(/Ã¢â€"Â¶/g, '<span class="text-success">&diams;</span>')
                     });
                 }
             });
@@ -464,7 +509,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 weaponProfiles.forEach(profile => {
                     const weapon = {
                         originalName: profile.getAttribute('name'),
-                        name: profile.getAttribute('name').replace(/\u2316|\u2694/g, '').trim(),
+                                       name: profile.getAttribute('name').replace(/\u2316|\u2694/g, '').trim(),
                                        stats: {},
                                        type: profile.getAttribute('name').includes('\u2316') ? 'ranged' : 'melee'
                     };
@@ -510,21 +555,21 @@ return operatives;
             }, {});
 
             const weaponsHtml = Object.entries(weaponGroups)
-                .sort(([, weaponsA], [, weaponsB]) => {
-                    const nameA = weaponsA[0].originalName;
-                    const nameB = weaponsB[0].originalName;
-                    const isMeleeA = nameA.includes('\u2694');
-                    const isMeleeB = nameB.includes('\u2694');
+            .sort(([, weaponsA], [, weaponsB]) => {
+                const nameA = weaponsA[0].originalName;
+                const nameB = weaponsB[0].originalName;
+                const isMeleeA = nameA.includes('\u2694');
+                const isMeleeB = nameB.includes('\u2694');
 
-                    if (isMeleeA && !isMeleeB) {
-                        return 1;
-                    }
-                    if (!isMeleeA && isMeleeB) {
-                        return -1;
-                    }
-                    return 0;
-                })
-                .map(([baseName, weapons]) => {
+                if (isMeleeA && !isMeleeB) {
+                    return 1;
+                }
+                if (!isMeleeA && isMeleeB) {
+                    return -1;
+                }
+                return 0;
+            })
+            .map(([baseName, weapons]) => {
                 if (weapons.length === 1) {
                     const w = weapons[0];
                     const profileNameMatch = w.name.match(/\(([^)]+)\)/);
@@ -563,9 +608,10 @@ return operatives;
                 }
             }).join('');
 
+            // THIS IS THE KEY CHANGE - Using createOperativeImageHTML instead of placeholder
             return `
             <div id="operative-${op.id}" class="card-container col-12 col-lg-10 mt-4 mb-3 mx-auto">
-            <div class="card-header position-relative"><div style="height: 200px; background: #6c757d; display:flex; align-items:center; justify-content:center; color:white; font-style:italic;">Operative Art</div><div class="card-title"><span>${op.name}</span></div></div>
+            <div class="card-header position-relative">${createOperativeImageHTML(op.name)}<div class="card-title"><span>${op.name}</span></div></div>
             <div class="card-stats d-flex flex-wrap">
             <div class="stat-item col-6 col-md-3"><span class="stat-label">APL</span><div class="stat-icon-value"><span class="stat-icon">&#9679;</span> ${op.stats.APL || '?'}</div></div>
             <div class="stat-item col-6 col-md-3"><span class="stat-label">Move</span><div class="stat-icon-value"><span class="stat-icon">&#9650;</span> ${op.stats.MOVE || '?'}</div></div>
