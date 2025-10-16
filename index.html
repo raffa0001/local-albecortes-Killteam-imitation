@@ -38,11 +38,7 @@
                                 <i class="bi bi-sort-numeric-down me-2"></i> Game Sequence
                             </button>
                         </li>
-                        <li class="nav-item" role="presentation">
-                            <button class="nav-link" id="approved-ops-tab" data-bs-toggle="pill" data-bs-target="#approved-ops-pane" type="button" role="tab">
-                                <i class="bi bi-map me-2"></i> Approved Ops
-                            </button>
-                        </li>
+                        
                         <li class="nav-item" role="presentation">
                             <button class="nav-link" id="tacops-tab" data-bs-toggle="pill" data-bs-target="#tacops-pane" type="button" role="tab">
                                 <i class="bi bi-bookmark-star me-2"></i> TacOps
@@ -140,7 +136,7 @@
                             </li>
                         </ul>
                     </div>
-                    <div class="tab-pane fade" id="approved-ops-pane" role="tabpanel">...</div>
+                    
                     <div class="tab-pane fade" id="tacops-pane" role="tabpanel">
                         <!-- TacOps Filter Controls -->
                         <div class="row">
@@ -506,6 +502,15 @@
                             </div>
                             <div class="col-md-4 d-flex align-items-end">
                                 <button id="createGameBtn" type="button" class="btn btn-primary ms-auto">New Game</button>
+                            </div>
+                        </div>
+                        <div class="row align-items-center mb-3">
+                            <div class="col-md-6">
+                                <button id="export-profile-btn" class="btn btn-secondary">Export Profile</button>
+                            </div>
+                            <div class="col-md-6">
+                                <input type="file" id="import-profile-input" style="display: none;" accept=".json">
+                                <label for="import-profile-input" class="btn btn-secondary">Import Profile</label>
                             </div>
                         </div>
                         <hr>

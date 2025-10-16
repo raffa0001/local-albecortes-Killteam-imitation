@@ -15,6 +15,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const opponentFactionSelect = document.getElementById('create_match_faccion_player_2');
     const finishGameBtn = document.getElementById('finishGameBtn');
     const gipPane = document.getElementById('game-in-progress-pane');
+    const exportProfileBtn = document.getElementById('export-profile-btn');
+    const importProfileInput = document.getElementById('import-profile-input');
 
     // Game In Progress (GIP) Elements
     const gipNavItem = document.getElementById('game-in-progress-nav-item');
@@ -55,16 +57,97 @@ document.addEventListener('DOMContentLoaded', () => {
     }).catch(error => console.error("Error loading initial game data:", error));
 
 
+    // --- Import/Export ---
+
+    function exportProfile() {
+        if (!currentProfile) {
+            alert("Please select a profile to export.");
+            return;
+        }
+
+        const profileData = {
+            profileName: currentProfile,
+            games: JSON.parse(localStorage.getItem(`kt_games_${currentProfile}`)) || [],
+            currentGame: JSON.parse(localStorage.getItem(`kt_current_game_${currentProfile}`)) || null
+        };
+
+        const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(profileData, null, 2));
+        const downloadAnchorNode = document.createElement('a');
+        downloadAnchorNode.setAttribute("href", dataStr);
+        downloadAnchorNode.setAttribute("download", `${currentProfile}_killteam_profile.json`);
+        document.body.appendChild(downloadAnchorNode); // required for firefox
+        downloadAnchorNode.click();
+        downloadAnchorNode.remove();
+    }
+
+    function importProfile(event) {
+        const file = event.target.files[0];
+        if (!file) {
+            return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            try {
+                const profileData = JSON.parse(e.target.result);
+                const { profileName, games, currentGame } = profileData;
+
+                if (!profileName) {
+                    alert("Invalid profile file: missing profile name.");
+                    return;
+                }
+
+                // Save the imported profile
+                let profiles = JSON.parse(localStorage.getItem('kt_profiles')) || [];
+                if (!profiles.includes(profileName)) {
+                    profiles.push(profileName);
+                    localStorage.setItem('kt_profiles', JSON.stringify(profiles));
+                }
+
+                if (games) {
+                    localStorage.setItem(`kt_games_${profileName}`, JSON.stringify(games));
+                }
+                if (currentGame) {
+                    localStorage.setItem(`kt_current_game_${profileName}`, JSON.stringify(currentGame));
+                }
+
+                // Reload profiles to update the UI and switch to the imported profile
+                loadProfiles(); 
+                profileSelect.value = profileName;
+                switchProfile(profileName);
+
+
+                alert(`Profile "${profileName}" imported successfully.`);
+
+            } catch (error) {
+                alert("Failed to import profile: " + error.message);
+            }
+        };
+        reader.readAsText(file);
+    }
+
     // --- Profile Management ---
 
     /**
      * Loads profiles from localStorage, populates the dropdown, and sets the active profile.
      */
     function loadProfiles() {
-        let profiles = JSON.parse(localStorage.getItem('kt_profiles')) || ['Default Profile'];
-        if (!localStorage.getItem('kt_profiles')) {
+        let profiles = [];
+        try {
+            const storedProfiles = localStorage.getItem('kt_profiles');
+            if (storedProfiles) {
+                profiles = JSON.parse(storedProfiles);
+            }
+        } catch (e) {
+            console.error("Error parsing profiles from localStorage", e);
+            profiles = [];
+        }
+
+        if (profiles.length === 0) {
+            profiles = ['Default Profile'];
             localStorage.setItem('kt_profiles', JSON.stringify(profiles));
         }
+
         profileSelect.innerHTML = '';
         profiles.forEach(profile => {
             const option = document.createElement('option');
@@ -423,6 +506,8 @@ document.addEventListener('DOMContentLoaded', () => {
     createProfileBtn?.addEventListener('click', createProfile);
     newProfileNameInput?.addEventListener('keypress', e => { if(e.key === 'Enter') createProfile(); });
     startGameBtn?.addEventListener('click', startGame);
+    exportProfileBtn?.addEventListener('click', exportProfile);
+    importProfileInput?.addEventListener('change', importProfile);
 
     createGameBtn?.addEventListener('click', () => {
         if (currentGame) {
@@ -477,6 +562,9 @@ document.addEventListener('DOMContentLoaded', () => {
             saveGIPState();
         }
     });
+
+    exportProfileBtn?.addEventListener('click', exportProfile);
+    importProfileInput?.addEventListener('change', importProfile);
 
     // --- Initialisation ---
     loadProfiles();

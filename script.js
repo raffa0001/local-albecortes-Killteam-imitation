@@ -99,7 +99,7 @@ document.addEventListener('DOMContentLoaded', () => {
      * @param {string} operativeName - The name of the operative from the datasheet
      * @returns {string} - The image path
      */
-    function getOperativeImagePath(operativeName) {
+    function getOperativeImagePath(operativeName, factionKey) {
         if (!operativeName) return null;
 
         // The image files use the exact operative name with proper capitalization
@@ -111,7 +111,7 @@ document.addEventListener('DOMContentLoaded', () => {
         .trim();
 
         // Build the image path
-        let imagePath = `./resources/roster_images/${cleanName}.png`;
+        let imagePath = `./resources/roster_images/${factionKey}/${cleanName}.png`;
 
         // Return the path - the browser will handle 404s gracefully with our onerror handler
         return imagePath;
@@ -122,8 +122,8 @@ document.addEventListener('DOMContentLoaded', () => {
      * @param {string} operativeName - The name of the operative
      * @returns {string} - HTML string for the image or placeholder
      */
-    function createOperativeImageHTML(operativeName) {
-        const imagePath = getOperativeImagePath(operativeName);
+    function createOperativeImageHTML(operativeName, factionKey) {
+        const imagePath = getOperativeImagePath(operativeName, factionKey);
 
         if (!imagePath) {
             return `<div style="height: 200px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display:flex; align-items:center; justify-content:center; color:white; font-style:italic; font-size: 1.2rem;">Operative Art</div>`;
@@ -226,7 +226,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (fileData) {
                     const parser = new DOMParser();
                     const xmlDoc = parser.parseFromString(fileData.content, "application/xml");
-                    renderOperatives(parseOperatives(xmlDoc));
+                    renderOperatives(parseOperatives(xmlDoc), factionKey);
                     renderEquipment(findEquipment(xmlDoc));
                 }
             };
@@ -242,7 +242,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         try {
-            const response = await fetch('test/factions page example.html');
+            const response = await fetch('resources/game_rules_files/factions page example.html');
             const htmlString = await response.text();
             const parser = new DOMParser();
             const doc = parser.parseFromString(htmlString, 'text/html');
@@ -538,7 +538,7 @@ document.addEventListener('DOMContentLoaded', () => {
 return operatives;
     }
 
-    function renderOperatives(operatives) {
+    function renderOperatives(operatives, factionKey) {
         if (!operatives || operatives.length === 0) {
             datacardsContainer.innerHTML = '<div class="alert alert-warning">No operatives found in this file.</div>';
             return;
@@ -611,7 +611,7 @@ return operatives;
             // THIS IS THE KEY CHANGE - Using createOperativeImageHTML instead of placeholder
             return `
             <div id="operative-${op.id}" class="card-container col-12 col-lg-10 mt-4 mb-3 mx-auto">
-            <div class="col-12 col-lg-7 card-header position-relative">${createOperativeImageHTML(op.name)}<div class="card-title"><span>${op.name}</span></div></div>
+            <div class="col-12 col-lg-7 card-header position-relative">${createOperativeImageHTML(op.name, factionKey)}<div class="card-title"><span>${op.name}</span></div></div>
             <div class="card-stats d-flex flex-wrap">
             <div class="stat-item col-6 col-md-3"><span class="stat-label">APL</span><div class="stat-icon-value"><img src="./resources/game_rules_files/apl.svg" class="stat-icon"> ${op.stats.APL || '?'}</div></div>
             <div class="stat-item col-6 col-md-3"><span class="stat-label">Move</span><div class="stat-icon-value"><img src="./resources/game_rules_files/move.svg" class="stat-icon"> ${op.stats.MOVE || '?'}</div></div>
